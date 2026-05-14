@@ -1,0 +1,197 @@
+import React, { useRef, useState } from "react";
+import SlickSlider from "react-slick";
+
+const Slider = SlickSlider.default || SlickSlider;
+
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
+// ✅ Make sure ALL these files actually exist in /assets
+import a from "./Image/11.jpeg";
+import c from "./Image/33.webp";
+import e from "./Image/55.webp";
+import f from "./Image/66.webp";
+import g from "./Image/77.webp";
+import I from "./Image/41.webp";
+import J from "./Image/42.webp";
+import K from "./Image/43.webp";
+import L from "./Image/44.webp";
+import M from "./Image/45.webp";
+import N from "./Image/apr1.webp";
+import O from "./Image/apr2.webp";
+import P from "./Image/apr3.webp";
+import Q from "./Image/apr4.webp";
+import R from "./Image/apr5.webp";
+import S from "./Image/apr6.webp";
+
+function Photos() {
+  const sliderRef = useRef(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [previewImage, setPreviewImage] = useState(null);
+
+  console.log(Slider);
+
+  const settings = {
+    dots: true,
+    infinite: true,
+    autoplay: true,
+    autoplaySpeed: 0,
+    speed: 14000,
+    cssEase: "linear",
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    arrows: true,
+    centerMode: true,
+    centerPadding: "0px",
+    pauseOnHover: false,
+    beforeChange: (_, next) => setCurrentSlide(next),
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+          centerMode: false,
+        },
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1,
+          centerMode: false,
+        },
+      },
+    ],
+  };
+
+  // FIXED: unique IDs (important!)
+  const photoData = [
+    { id: 1, url: a },
+    { id: 2, url: c },
+    { id: 3, url: e },
+    { id: 4, url: f },
+    { id: 5, url: g },
+    { id: 6, url: I },
+    { id: 7, url: J },
+    { id: 8, url: K },
+    { id: 9, url: L },
+    { id: 10, url: M },
+    { id: 11, url: N },
+    { id: 12, url: O },
+    { id: 13, url: P },
+    { id: 14, url: Q },
+    { id: 15, url: R },
+    { id: 16, url: S },
+  ];
+
+  const handleImageClick = (url) => {
+    if (window.innerWidth >= 1024) {
+      setPreviewImage(url);
+    }
+  };
+
+  return (
+    <div className="photo-section">
+      <style>{`
+        .photo-section {
+          width: 100%;
+          margin: 0 auto;
+          padding: 40px 0;
+        }
+
+        .photo-slider {
+          width: 85%;
+          margin: auto;
+        }
+
+        .photo-card {
+          position: relative;
+          width: 90%;
+          margin: 0 auto;
+          overflow: hidden;
+          border-radius: 16px;
+          background: #000;
+          transition: transform 0.3s ease;
+          aspect-ratio: 16 / 9;
+        }
+
+        .photo-card:hover {
+          transform: scale(1.03);
+        }
+
+        .slick-slide {
+          padding: 12px;
+        }
+
+        .photo-card img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 16px;
+        }
+
+        .slick-prev,
+        .slick-next {
+          z-index: 2;
+        }
+
+        .slick-prev:before,
+        .slick-next:before {
+          color: #000;
+          font-size: 28px;
+        }
+
+        .slick-dots li button:before {
+          color: #555;
+        }
+
+        .slick-dots li.slick-active button:before {
+          color: #000;
+        }
+      `}</style>
+
+      <div className="photo-slider">
+        <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-10 mt-10 text-center">
+          Event Highlights
+        </h2>
+
+        <Slider ref={sliderRef} {...settings}>
+          {photoData.map((photo, index) => (
+            <div key={photo.id}>
+              <div
+                className={`photo-card ${currentSlide === index ? "active-slide" : ""
+                  }`}
+              >
+                <img
+                  src={photo.url}
+                  alt={`Event ${photo.id}`}
+                  onClick={() => handleImageClick(photo.url)}
+                  className="cursor-pointer"
+                />
+              </div>
+            </div>
+          ))}
+        </Slider>
+
+        {/* Modal */}
+        {previewImage && (
+          <div className="hidden lg:flex fixed inset-0 bg-black/80 items-center justify-center z-50">
+            <button
+              onClick={() => setPreviewImage(null)}
+              className="absolute top-6 right-6 text-white text-3xl"
+            >
+              ✕
+            </button>
+
+            <img
+              src={previewImage}
+              alt="Preview"
+              className="max-h-[70vh] max-w-[75vw] rounded-2xl"
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default Photos;
