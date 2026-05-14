@@ -8,7 +8,7 @@ import n6 from "./Image/2.webp";
 import n7 from "./Image/4.webp";
 import n8 from "./Image/5.webp";
 import back1 from "./Image/Back1.png";
-// import back2 from "./Image/back2.png";
+import back2 from "./Image/back2.png";
 import logo from "./Image/MicroDegree.png";
 
 const slides = [
