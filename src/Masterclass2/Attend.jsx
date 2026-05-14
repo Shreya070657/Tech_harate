@@ -11,7 +11,7 @@ const Attend = () => {
     {
       id: 1,
       icon: <FaPodcast />,
-      title: "Learn from Top Industry Experts",
+      title: "Learn from Top Industry Expert",
       desc: "Join different sessions that cover modern technologies and help you understand how to apply them in real-world situations.",
     },
     {
