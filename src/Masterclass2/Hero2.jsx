@@ -8,7 +8,7 @@ import n6 from "./Image/2.webp";
 import n7 from "./Image/4.webp";
 import n8 from "./Image/5.webp";
 import back1 from "./Image/Back1.png";
-import back2 from "./Image/back2.png";
+// import back2 from "./Image/back2.png";
 import logo from "./Image/MicroDegree.png";
 
 const slides = [
@@ -66,6 +66,37 @@ export default function Hero2() {
         .nav-link:hover {
           background: #FFF0E8;
           border-radius: 6px;
+        }
+
+        /* Announcement banner: prevent wrapping and adjust mobile font sizes */
+        .banner-container {
+          overflow: hidden;
+        }
+
+        .banner-text {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-wrap: nowrap;
+        }
+
+        @media (max-width: 768px) {
+          .banner-text {
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 8px 12px;
+          }
+
+          /* Reduce container horizontal padding on smaller screens to keep text on one line */
+          .banner-container {
+            padding: 8px 6px;
+          }
         }
       `}</style>
 
@@ -152,14 +183,14 @@ export default function Hero2() {
 
       {/* ANNOUNCEMENT BAR */}
       <div
-        className="w-full text-center py-3 px-8"
+        className="w-full text-center py-3 px-8 banner-container"
         style={{
           backgroundColor: "rgb(9, 3, 67)",
           borderTop: "1px solid #FDDDD0",
           borderBottom: "1px solid #FDDDD0",
         }}
       >
-        <p className="text-lg font-bold text-white flex items-center justify-center gap-2">
+        <p className="text-lg font-bold text-white flex items-center justify-center gap-2 banner-text">
           <span>⏰ Next Tech Harate — 25 May 2026 | </span>
 
           <a

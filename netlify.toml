@@ -1,0 +1,15 @@
+# Netlify configuration for masterclass-sandbox
+# Build settings for Vite app and SPA fallback
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[dev]
+  command = "npm run dev"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = true
