@@ -5,8 +5,20 @@ import kt from "./Image/kt.jpg";
 
 export default function Malnad() {
   return (
-    <section className="w-full py-12 px-4 sm:px-6 lg:px-16 xl:px-24 bg-white">
-      <div className="max-w-[1400px] mx-auto bg-white rounded-[32px] shadow-sm p-5 sm:p-8 lg:p-10">
+    <section className="w-full py-6 sm:py-10 lg:py-16 px-4 sm:px-6 lg:px-16 xl:px-24">
+      
+      <div className="max-w-[1400px] mx-auto rounded-[32px] shadow-sm p-5 sm:p-8 lg:p-10">
+
+         <div style={{ position: 'relative', background: '#ece7de' }}>
+
+    {/* Top fade */}
+          <div style={{
+          position: 'absolute', top: 0, left: 0, right: 0,
+          height: '10px',
+          background: 'linear-gradient(to bottom, #ffffff, transparent)',
+          zIndex: 1,
+          pointerEvents: 'none'
+          }} />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
 
@@ -41,17 +53,17 @@ export default function Malnad() {
             <div className="w-full">
 
               {/* SMALL TITLE */}
-              <p className="text-sm sm:text-base lg:text-lg font-semibold text-orange-400 mb-3 tracking-wide">
+              <p className="font-semibold text-orange-400 mb-3 tracking-wide" style={{ fontSize: "clamp(12px, 1.3vw, 18px)", fontFamily: "'Inter', sans-serif" }}>
                 Participate in Communities
               </p>
 
               {/* MAIN HEADING */}
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-8">
+              <h2 className="font-bold leading-tight mb-8" style={{ fontSize: "clamp(24px, 4vw, 48px)", fontFamily: "'Sora', sans-serif" }}>
                 Where Tech Meets Tradition
               </h2>
 
               {/* FEATURE LIST */}
-              <div className="space-y-5 text-sm sm:text-base lg:text-xl">
+              <div className="space-y-5" style={{ fontSize: "clamp(14px, 1.5vw, 20px)", fontFamily: "'Inter', sans-serif" }}>
 
                 <div className="flex items-start gap-3">
                   <span className="text-orange-400 text-lg">✨</span>
@@ -88,6 +100,16 @@ export default function Malnad() {
             </div>
           </div>
 
+        </div>
+
+        {/* Bottom fade */}
+        <div style={{
+        position: 'absolute', bottom: 0, left: 0, right: 0,
+        height: '10px',
+        background: 'linear-gradient(to top, #ffffff, transparent)',
+        zIndex: 1,
+        pointerEvents: 'none'
+        }} />
         </div>
       </div>
     </section>

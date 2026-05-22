@@ -8,7 +8,7 @@ const Agenda = () => {
   ];
 
   return (
-    <section className="py-6 px-4">
+    <section className="py-6 sm:py-10 lg:py-16 px-4">
       <div className="max-w-7xl mx-auto bg-[#f5f6f8] rounded-[16px] shadow-lg p-5 sm:p-8 transition-all duration-300">
 
         {/* Header */}

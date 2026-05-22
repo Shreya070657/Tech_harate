@@ -2,13 +2,13 @@ import React from "react";
 
 function Wa() {
   return (
-    <section className="py-[80px] px-[20px]">
+    <section className="py-6 sm:py-10 lg:py-16 px-[20px]">
 
       <div className="max-w-[1250px] mx-auto">
 
         {/* Title */}
-        <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 text-center mb-10">
-          MicroDegree Tech Community
+        <h2 className="text-3xl sm:text-4xl text-[#06164F] font-bold text-center mb-10">
+          MicroDegree <span className="text-[#D68A2E]">Tech Community</span>
         </h2>
 
         {/* HEADER */}
@@ -37,7 +37,7 @@ function Wa() {
               href="https://whatsapp.com/channel/0029Vb7aofqChq6NT82ry32N"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#1EBE5D] text-white px-8 py-2.5 rounded-full font-semibold inline-flex items-center gap-2 transition-all duration-200 hover:bg-[#1ebe5d] hover:scale-[1.03]"
+              className="bg-[rgb(4,27,63)] text-white px-8 py-2.5 rounded-full font-semibold inline-flex items-center gap-2 transition-all duration-200 hover:bg-[#1E3A8A] hover:scale-[1.03]"
             >
               Join Community
             </a>

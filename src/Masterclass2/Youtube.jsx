@@ -1,35 +1,38 @@
 import React, { useState } from "react";
 import icon from './Image/channels4_profile.jpg'
+import BlankImage from './Image/BlankImage.png'
 
 function Youtube() {
   const videos = [
     {
-      id: "6bHmfIG0_ZE",
-      title: "ಇದು Human Voice or AI? 😱 100% Real ಅನಿಸುತ್ತೆ!",
-      url: "https://www.youtube.com/watch?v=6bHmfIG0_ZE"
+      title: "Truth about IT salaries in ಬೆಂಗಳೂರು",
+      url: "https://www.youtube.com/watch?v=ns7wDfE7m5I"
     },
     {
-      id: "BoEVcOVYH9Y",
-      title: "Gen AI Career ಶುರು ಮಾಡ್ಬೇಕಾ? ಈ Roadmap Follow ಮಾಡಿ",
-      url: "https://www.youtube.com/watch?v=BoEVcOVYH9Y"
+      title: "How to Become Top Software Engineer in 2026",
+      url: "https://youtu.be/O-YgVf5u1CY?si=X5nFQk0ihu7ZBazY"
     },
     {
-      id: "qV93GTEQQ20",
-      title: "DevOps Engineer ಆಗ್ಬೇಕಾ?🤯 ಈ Workflow ಮೊದಲು ತಿಳ್ಕೊಳ್ಳಿ",
-      url: "https://www.youtube.com/watch?v=qV93GTEQQ20"
+      title: "ಇದು ಗೊತ್ತಿದ್ರೆ Future Safe! | AI Layered Cake Explained",
+      url: "https://youtu.be/5h41ywp7j08"
     }
   ];
+
+  const getVideoId = (url) => {
+    const match = url.match(/(?:v=|youtu\.be\/)([^&?/]+)/);
+    return match ? match[1] : '';
+  };
 
   const [hoveredCard, setHoveredCard] = useState(null);
   const [playingCard, setPlayingCard] = useState(null);
 
   return (
-    <section className="bg-white py-16 px-4">
+    <section className="py-6 sm:py-10 lg:py-16 px-4">
       <div className="max-w-6xl mx-auto">
 
         {/* Heading */}
-        <h2 className="text-4xl md:text-5xl font-bold text-center text-slate-900 mb-12">
-          Checkout our YouTube Channel
+        <h2 className="text-4xl md:text-5xl text-[#06164F] font-bold text-center text-slate-900 mb-12">
+          Checkout our <span className="text-[#D68A2E]">YouTube Channel</span> 
         </h2>
 
         {/* Channel Info Card */}
@@ -45,10 +48,10 @@ function Youtube() {
             <div className="text-center md:text-left">
               <h3 className="text-2xl md:text-3xl font-bold mb-2">
                 <span style={{ color: '#1B3A6B' }} className="font-bold">Tech.</span>
-                <span style={{ color: '#E05A2B' }} className="font-bold italic">ಹರಟೆ</span>
-                <span className="text-gray-900"> by MicroDegree</span>
+                <span style={{ color: '#E05A2B' }} className="font-bold">ಹರಟೆ</span>
+                <span className="text-gray-999"> by MicroDegree</span>
               </h3>
-              <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+              <p className="text-gray-800 text-sm md:text-base leading-relaxed">
                 A community initiative where Kannada tech enthusiasts connect, learn, and grow together in emerging technologies.
               </p>
             </div>
@@ -72,18 +75,20 @@ function Youtube() {
 
         {/* Video Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {videos.map((video) => (
+          {videos.map((video) => {
+            const videoId = getVideoId(video.url);
+            return (
             <div
-              key={video.id}
+              key={videoId}
               className="bg-white rounded-xl overflow-hidden transition-all duration-300"
               style={{
-                boxShadow: hoveredCard === video.id
+                boxShadow: hoveredCard === videoId
                   ? '0 0 0 2px rgba(224, 90, 43, 0.2), 0 8px 24px rgba(224, 90, 43, 0.15)'
                   : '0 2px 8px rgba(0,0,0,0.1)',
-                transform: hoveredCard === video.id ? 'translateY(-5px)' : 'translateY(0)',
+                transform: hoveredCard === videoId ? 'translateY(-5px)' : 'translateY(0)',
                 transition: 'all 0.3s ease'
               }}
-              onMouseEnter={() => setHoveredCard(video.id)}
+              onMouseEnter={() => setHoveredCard(videoId)}
               onMouseLeave={() => setHoveredCard(null)}
             >
               {/* Video Thumbnail Container */}
@@ -94,9 +99,9 @@ function Youtube() {
                 <div className="relative w-full pt-[56.25%]">
 
                   {/* Thumbnail or Iframe */}
-                  {playingCard === video.id ? (
+                  {playingCard === videoId ? (
                     <iframe
-                      src={`https://www.youtube.com/embed/${video.id}?autoplay=1`}
+                      src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
                       allow="autoplay; encrypted-media"
                       allowFullScreen
                       className="absolute top-0 left-0 w-full h-full border-none"
@@ -104,7 +109,7 @@ function Youtube() {
                   ) : (
                     <div className="absolute inset-0">
                       <img
-                        src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+                        src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
                         alt={video.title}
                         className="w-full h-full object-cover"
                       />
@@ -112,16 +117,16 @@ function Youtube() {
                   )}
 
                   {/* Play Button - Only show when not playing */}
-                  {playingCard !== video.id && (
+                  {playingCard !== videoId && (
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        setPlayingCard(video.id);
+                        setPlayingCard(videoId);
                       }}
                       className="absolute inset-0 flex items-center justify-center hover:bg-black/10 transition-colors duration-300"
                     >
                       <div
-                        className={`bg-red-600 rounded-full p-4 transition-transform duration-300 ${hoveredCard === video.id ? "scale-125" : "scale-100"
+                        className={`bg-red-600 rounded-full p-4 transition-transform duration-300 ${hoveredCard === videoId ? "scale-125" : "scale-100"
                           }`}
                       >
                         <svg
@@ -158,7 +163,8 @@ function Youtube() {
                 </h4>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>

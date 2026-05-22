@@ -86,12 +86,11 @@ function Highlights() {
   };
 
   return (
-    <div className="photo-section">
+    <section className="photo-section py-6 sm:py-10 lg:py-16">
       <style>{`
         .photo-section {
           width: 100%;
           margin: 0 auto;
-          padding: 40px 0;
         }
 
         .photo-slider {
@@ -154,13 +153,12 @@ function Highlights() {
           {photoData.map((photo, index) => (
             <div key={photo.id}>
               <div
-                className={`photo-card ${
-                  currentSlide === index ? "active-slide" : ""
-                }`}
+                className={`photo-card ${currentSlide === index ? "active-slide" : ""
+                  }`}
               >
                 <img
                   src={photo.url}
-                  alt={`Event ${photo.id}`} 
+                  alt={`Event ${photo.id}`}
                   onClick={() => handleImageClick(photo.url)}
                   className="cursor-pointer"
                 />
@@ -187,7 +185,7 @@ function Highlights() {
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }
 

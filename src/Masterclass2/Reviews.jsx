@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import ReviewImage from "./Image/ReviewImage.png";
 
 const reviews = [
   {
@@ -127,15 +128,58 @@ const Reviews = () => {
               0 6px 18px rgba(255, 140, 0, 0.12);
             border: 1px solid rgba(255, 140, 0, 0.15);
           }
+
+        /* Top and bottom white fades that sit above the background image
+           but below the content */
+        .reviews-section {
+          position: relative;
+        }
+
+        .reviews-section::before,
+        .reviews-section::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 120px;
+          pointer-events: none;
+          z-index: 2;
+        }
+
+        /* top: white -> transparent */
+        .reviews-section::before {
+          top: 0;
+          background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0) 100%);
+        }
+
+        /* bottom: transparent -> white */
+        .reviews-section::after {
+          bottom: 0;
+          background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 100%);
+        }
+
+        /* ensure content sits above the fades */
+        .reviews-inner {
+          position: relative;
+          z-index: 10;
+        }
       `}</style>
 
-      <div className="w-full py-12 lg:py-16 px-5 bg-white overflow-hidden">
-        <div className="max-w-6xl mx-auto">
+      <section
+        className="w-95% py-10 sm:py-16 lg:py-26 px-5 bg-white overflow-hidden reviews-section"
+        style={{
+          backgroundImage: `linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.55)), url(${ReviewImage})`,
+          backgroundSize: "110% 100%",
+          backgroundPosition: "top 125% left 95%",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <div className="max-w-6xl mx-auto reviews-inner">
 
           {/* HEADING */}
           <div className="text-center mb-14">
-            <h2 className="text-4xl md:text-5xl font-bold text-[#0f172a] mb-4">
-              What Our Participants Say
+            <h2 className="text-4xl md:text-5xl font-bold text-[#06164F] mb-4">
+              What Our < span className="text-[#D68A2E]">Participants Say</span>
             </h2>
 
             <p className="text-lg text-gray-500">
@@ -169,7 +213,7 @@ const Reviews = () => {
 
             {/* CARDS WRAPPER */}
             <div
-              className="w-full overflow-hidden py-4"
+              className="w-full overflow-hidden py-6"
               onTouchStart={handlePointerDown}
               onTouchMove={handlePointerMove}
               onTouchEnd={handlePointerUp}
@@ -188,7 +232,7 @@ const Reviews = () => {
                 {reviews.map((review, idx) => (
                   <div
                     key={idx}
-                    className="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-4 flex"
+                    className="w-85% sm:w-1/2 lg:w-1/3 flex-shrink-0 px-4 flex"
                   >
                     {/* CARD */}
                     <div className="bg-white rounded-[28px] shadow-[0_8px_30px_rgba(0,0,0,0.05)] p-6 aspect-[1/0.92] w-full max-w-[320px] mx-auto flex flex-col review-card">
@@ -276,7 +320,7 @@ const Reviews = () => {
             ))}
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 };

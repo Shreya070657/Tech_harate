@@ -5,6 +5,7 @@ import img1 from "./Image/apr1.webp";
 import img2 from "./Image/apr2.webp";
 import img3 from "./Image/apr3.webp";
 import img4 from "./Image/Tech_may.jpg";
+import "./Details.css";
 
 const Details = () => {
   const navigate = useNavigate();
@@ -113,31 +114,46 @@ const Details = () => {
   }, []);
 
   return (
-    <div id="events" className="w-full bg-white px-4 py-6 sm:px-6 sm overflow-x-hidden">
-      <div className="max-w-6xl mx-auto w-full">
+    <div id="events" className="w-full px-5 sm:px-8 lg:px-12 py-6 sm:py-10 lg:py-16 overflow-x-hidden details-outer">
+      <div className="max-w-7xl mx-auto w-full flex flex-col items-start details-content relative z-10">
 
-        <h2 className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4 px-1">
-          Events
-        </h2>
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#E8D2A8] bg-[#F8EEDC] text-[#1B2B6B] text-base font-semibold mb-6 shadow-sm">
+          <span>Events</span>
+        </div>
+
+        {/* Heading */}
+        <h1 className="max-w-4xl text-[24px] sm:text-[36px] md:text-[42px] leading-[1.05] font-bold tracking-[-2px] text-[#111827]">
+
+          Where the community{" "}
+
+          <span className="text-[#D68A2E]">
+            comes together
+          </span>
+
+        </h1>
 
         {/* Toggle */}
-        <div className="flex justify-center mb-8 sm:mb-12 px-1">
-          <div className="flex w-full max-w-md sm:max-w-none sm:w-auto bg-gray-200 rounded-lg p-1.5 sm:p-2 gap-1 sm:gap-0">
+        <div className="mt-8 flex justify-start">
+          <div className="inline-flex items-center bg-[#ECECEC] rounded-full p-1.5 shadow-sm">
+
+            {/* Upcoming */}
             <button
               onClick={() => setActiveTab("upcoming")}
-              className={`flex-1 sm:flex-none px-3 py-2.5 sm:px-6 sm:py-2 rounded-md sm:rounded-lg text-sm sm:text-base font-semibold transition-colors ${activeTab === "upcoming"
-                ? "bg-blue-800 text-white"
-                : "text-gray-700"
+              className={`px-5 sm:px-6 py-2 rounded-full text-sm sm:text-base font-semibold transition-all duration-300 ${activeTab === "upcoming"
+                ? "bg-[rgb(4,27,63)] text-white shadow-sm"
+                : "text-[#6B7280] hover:text-black"
                 }`}
             >
               Upcoming Events
             </button>
 
+            {/* Previous */}
             <button
               onClick={() => setActiveTab("previous")}
-              className={`flex-1 sm:flex-none px-3 py-2.5 sm:px-6 sm:py-2 rounded-md sm:rounded-lg text-sm sm:text-base font-semibold transition-colors ${activeTab === "previous"
-                ? "bg-blue-800 text-white"
-                : "text-gray-700"
+              className={`px-5 sm:px-6 py-2 rounded-full text-sm sm:text-base font-semibold transition-all duration-300 ${activeTab === "previous"
+                ? "bg-[rgb(4,27,63)] text-white shadow-sm"
+                : "text-[#6B7280] hover:text-black"
                 }`}
             >
               Previous Events
@@ -145,254 +161,283 @@ const Details = () => {
           </div>
         </div>
 
-
         {/* UPCOMING VIEW */}
-{activeTab === "upcoming" && (
-  <div className="relative max-w-6xl w-full mx-auto mt-2 bg-white rounded-[22px] shadow-[0_6px_25px_rgba(0,0,0,0.08)] overflow-hidden border border-gray-100">
+        {activeTab === "upcoming" && (
+          <div className="relative max-w-6xl w-full mx-auto mt-6 bg-white rounded-[26px] shadow-[0_6px_25px_rgba(0,0,0,0.08)] overflow-hidden border border-gray-100 px-3 py-3">
 
-    <div className="grid grid-cols-1 lg:grid-cols-[0.68fr_1fr] items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-[0.72fr_1fr] items-center gap-6 lg:gap-8">
 
-      {/* LEFT SECTION */}
-      <div className="flex items-center justify-center p-0 h-full">
+              {/* LEFT SECTION */}
+              <div className="flex items-center justify-center p-0 h-full">
 
-        <div className="relative w-full h-full overflow-hidden">
+                <div className="relative w-full h-full overflow-hidden">
 
-          <img
-            src={img4}
-            alt="event"
-            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-          />
+                  <img
+                    src={img4}
+                    alt="event"
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
 
-        </div>
+                </div>
 
-      </div>
+              </div>
 
-      {/* RIGHT SECTION */}
-      <div className="p-3 sm:p-4">
+              {/* RIGHT SECTION */}
+              <div className="p-3 sm:p-4">
 
-        {/* Heading */}
-        <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] leading-tight mb-3">
-          Offline Meetup For Kannada IT Professionals
-        </h1>
+                {/* Heading */}
+                <h1 className="text-lg sm:text-[28px] font-bold text-[#0F172A] leading-snug mb-4">
+                  Offline Meetup For Kannada IT Professionals
+                </h1>
 
-        {/* COUNTDOWN */}
-        <div className="bg-gradient-to-r from-[#1D4ED8] via-[#7C3AED] to-[#F97316] rounded-xl px-3 py-2 mb-3 shadow-md">
+                {/* COUNTDOWN */}
+                <div className="bg-gradient-to-r from-[#06164F] via-[#243B7A] to-[#D68A2E] rounded-[16px] px-4 py-3 mb-3 shadow-md">
 
-          <div className="flex items-center justify-between text-white">
+                  <div className="flex items-center justify-between text-white">
 
-            {[
-              { label: "Days", value: timeLeft.days },
-              { label: "Hours", value: timeLeft.hours },
-              { label: "Minutes", value: timeLeft.minutes },
-              { label: "Seconds", value: timeLeft.seconds },
-            ].map((item, idx) => (
-              <React.Fragment key={item.label}>
+                    {[
+                      { label: "Days", value: timeLeft.days },
+                      { label: "Hours", value: timeLeft.hours },
+                      { label: "Minutes", value: timeLeft.minutes },
+                      { label: "Seconds", value: timeLeft.seconds },
+                    ].map((item, idx) => (
+                      <React.Fragment key={item.label}>
 
-                <div className="text-center flex-1">
+                        <div className="text-center flex-1">
 
-                  <h2 className="text-xl font-bold">
-                    {item.value}
-                  </h2>
+                          <h2 className="text-xl font-bold">
+                            {item.value}
+                          </h2>
 
-                  <p className="text-[9px] uppercase tracking-[1px] text-white/80">
-                    {item.label}
+                          <p className="text-[9px] uppercase tracking-[1px] text-white/80">
+                            {item.label}
+                          </p>
+
+                        </div>
+
+                        {idx !== 3 && (
+                          <span className="text-base font-bold opacity-60">
+                            :
+                          </span>
+                        )}
+
+                      </React.Fragment>
+                    ))}
+
+                  </div>
+                </div>
+
+                {/* DETAILS CARD */}
+                <div className="bg-[#FAFBFF] border border-gray-100 shadow-sm rounded-[16px] p-3 mb-3">
+
+                  {/* Guest Leader Talk */}
+                  <div className="mb-3">
+
+                    <h3 className="text-base font-bold text-[#111827] mb-2 flex items-center gap-2">
+                      🎤 Guest Leader Talk
+                    </h3>
+
+                    <div className="space-y-1 text-gray-700">
+
+                      <p className="text-sm leading-5">
+                        <span className="font-semibold text-black">
+                          Topic:
+                        </span>{" "}
+                        Daily Productivity Hack at Workplace Using AI Flows
+                      </p>
+
+                      <p className="text-sm">
+                        – By Shadakshari Soppimath
+                      </p>
+
+                      <p className="text-sm">
+                        Architect - Software Engineering
+                      </p>
+
+                      <p className="text-sm ">
+                        15+ Years Work Experience
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                  {/* Divider */}
+                  <div className="border-t border-gray-200 my-3"></div>
+
+                  {/* Workshop */}
+                  <div className="mb-3">
+
+                    <h3 className="text-base font-bold text-[#111827] mb-2 flex items-center gap-2">
+                      🛠 Hands On Workshop
+                    </h3>
+
+                    <div className="space-y-1 text-gray-700">
+
+                      <p className="text-sm leading-5">
+                        <span className="font-semibold text-black">
+                          Topic:
+                        </span>{" "}
+                        End-to-End DevOps CI/CD Pipeline with Automation
+                      </p>
+
+                      <p className="text-sm">
+                        By Expert Trainer @MicroDegree
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                  {/* Divider */}
+                  <div className="border-t border-gray-200 my-3"></div>
+
+                  {/* Networking */}
+                  <div>
+
+                    <h3 className="text-base font-bold text-[#111827] flex items-center gap-2">
+                      🤝 Networking Session
+                    </h3>
+
+                    <p className="text-sm text-gray-600 mt-1 leading-5">
+                      Connect, collaborate, and grow with Kannada IT professionals.
+                    </p>
+
+                  </div>
+
+                </div>
+
+                {/* BOTTOM ROW */}
+                <div className="flex flex-wrap items-center gap-3">
+
+                  {/* DATE CARD */}
+                  <div className="bg-[#EEF4FF] border border-[#D6E4FF] rounded-[14px] shadow-sm px-3 py-2 min-w-[145px]">
+
+                    <p className="text-[#2563EB] uppercase text-[9px] tracking-[2px] font-semibold">
+                      SATURDAY
+                    </p>
+
+                    <h2 className="text-xl font-bold text-[#0F172A] mt-1">
+                      23 May
+                    </h2>
+
+                    <p className="text-gray-500 text-xs mt-1">
+                      9:30 AM – 12:45 PM
+                    </p>
+
+                  </div>
+
+                  {/* REGISTER BUTTON */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      window.open(
+                        "https://tally.so/r/xXa4E9",
+                        "_blank"
+                      )
+                    }
+                    className="bg-[#1D4ED8] hover:bg-[#1E3A8A] transition-all duration-300 text-white text-lg font-semibold px-10 py-4 rounded-xl shadow-md hover:scale-105"
+                  >
+                    Register Now →
+                  </button>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === "previous" && (
+          <section className="mt-8 relative overflow-hidden rounded-[30px] px-5 sm:px-7 md:px-8 py-6 sm:py-7 md:py-8 shadow-[0_10px_35px_rgba(15,23,42,0.04)] border border-gray-200/60 w-full max-w-7xl mx-auto inner-card">
+
+            <div className="w-full relative z-10">
+
+              {/* HEADER */}
+              <header className="mb-6 flex items-center justify-between">
+
+                <div>
+
+                  <p className="text-[14px] sm:text-[12px] font-bold tracking-[0.30em] text-[#1D4ED8] uppercase mb-2">
+                    Previous Events
                   </p>
 
                 </div>
 
-                {idx !== 3 && (
-                  <span className="text-base font-bold opacity-60">
-                    :
-                  </span>
-                )}
-
-              </React.Fragment>
-            ))}
-
-          </div>
-        </div>
-
-        {/* DETAILS CARD */}
-        <div className="bg-[#FAFBFF] border border-gray-100 shadow-sm rounded-[16px] p-3 mb-3">
-
-          {/* Guest Leader Talk */}
-          <div className="mb-3">
-
-            <h3 className="text-base font-bold text-[#111827] mb-2 flex items-center gap-2">
-              🎤 Guest Leader Talk
-            </h3>
-
-            <div className="space-y-1 text-gray-700">
-
-              <p className="text-sm leading-5">
-                <span className="font-semibold text-black">
-                  Topic:
-                </span>{" "}
-                Daily Productivity Hack at Workplace Using AI Flows
-              </p>
-
-              <p className="text-sm">
-                – By Shadakshari Soppimath
-              </p>
-
-              <p className="text-sm">
-                Architect - Software Engineering
-              </p>
-
-              <p className="text-sm ">
-                15+ Years Work Experience
-              </p>
-
-            </div>
-
-          </div>
-
-          {/* Divider */}
-          <div className="border-t border-gray-200 my-3"></div>
-
-          {/* Workshop */}
-          <div className="mb-3">
-
-            <h3 className="text-base font-bold text-[#111827] mb-2 flex items-center gap-2">
-              🛠 Hands On Workshop
-            </h3>
-
-            <div className="space-y-1 text-gray-700">
-
-              <p className="text-sm leading-5">
-                <span className="font-semibold text-black">
-                  Topic:
-                </span>{" "}
-                End-to-End DevOps CI/CD Pipeline with Automation
-              </p>
-
-              <p className="text-sm">
-                By Expert Trainer @MicroDegree
-              </p>
-
-            </div>
-
-          </div>
-
-          {/* Divider */}
-          <div className="border-t border-gray-200 my-3"></div>
-
-          {/* Networking */}
-          <div>
-
-            <h3 className="text-base font-bold text-[#111827] flex items-center gap-2">
-              🤝 Networking Session
-            </h3>
-
-            <p className="text-sm text-gray-600 mt-1 leading-5">
-              Connect, collaborate, and grow with Kannada IT professionals.
-            </p>
-
-          </div>
-
-        </div>
-
-        {/* BOTTOM ROW */}
-        <div className="flex flex-wrap items-center gap-3">
-
-          {/* DATE CARD */}
-          <div className="bg-[#EEF4FF] border border-[#D6E4FF] rounded-[14px] shadow-sm px-3 py-2 min-w-[145px]">
-
-            <p className="text-[#2563EB] uppercase text-[9px] tracking-[2px] font-semibold">
-              SATURDAY
-            </p>
-
-            <h2 className="text-xl font-bold text-[#0F172A] mt-1">
-              23 May
-            </h2>
-
-            <p className="text-gray-500 text-xs mt-1">
-              9:30 AM – 12:45 PM
-            </p>
-
-          </div>
-
-          {/* REGISTER BUTTON */}
-          <button
-            type="button"
-            onClick={() =>
-              window.open(
-                "https://tally.so/r/xXa4E9",
-                "_blank"
-              )
-            }
-            className="bg-[#1D4ED8] hover:bg-[#1E3A8A] transition-all duration-300 text-white text-lg font-semibold px-10 py-4 rounded-xl shadow-md hover:scale-105"
-          >
-            Register Now →
-          </button>
-
-        </div>
-
-      </div>
-    </div>
-  </div>
-)}
-
-
-        {activeTab === "previous" && (
-          <section className="bg-[#f5f5f7] rounded-3xl px-4 sm:px-5 md:px-6 py-4 sm:py-5 md:py-6 shadow-sm border border-gray-200/70 max-w-7xl mr-auto -ml-6 sm:-ml-8 md:-ml-14">
-            <div className="w-full">
-              <header className="mb-3 sm:mb-4">
-                <p className="text-xs sm:text-sm font-bold tracking-[0.18em] text-black uppercase mb-0">
-                  Previous Events
-                </p>
               </header>
 
-              <div className="space-y-2.5 sm:space-y-3">
+              {/* EVENT LIST */}
+              <div className="space-y-4">
+
                 {previousEvents.map((event) => {
+
                   const isOpen = openEventId === event.id;
 
                   return (
+
                     <div
                       key={event.id}
-                      className={`group rounded-2xl sm:rounded-3xl bg-white border border-gray-200/80 shadow-[0_18px_45px_rgba(15,23,42,0.04)] transition-all duration-300 ease-out hover:shadow-[0_22px_60px_rgba(15,23,42,0.08)] hover:border-gray-300/80 hover:bg-blue-50/50 ${isOpen ? "ring-1 ring-[#ffa00]/50 border-[#ff7a00]/60" : ""
+                      className={`group rounded-[28px] inner-card border border-gray-200/80 shadow-[0_18px_45px_rgba(15,23,42,0.04)] transition-all duration-300 ease-out hover:shadow-[0_22px_60px_rgba(15,23,42,0.08)] hover:border-gray-300/80 ${isOpen
+                        ? "ring-1 ring-[#ff7a00]/40 border-[#ff7a00]/50"
+                        : ""
                         }`}
                     >
+
+                      {/* TOP BUTTON */}
                       <button
                         type="button"
                         onClick={() => handleToggleEvent(event.id)}
-                        className="w-full flex items-stretch gap-2.5 sm:gap-3 px-3 sm:px-3.5 md:px-4 py-2.5 sm:py-3"
+                        className="w-full flex items-start gap-3 sm:gap-4 px-4 sm:px-5 py-4 text-left"
                       >
-                        {/* Date badge */}
+
+                        {/* DATE BADGE */}
                         <div className="flex-shrink-0">
-                          <div className="rounded-xl sm:rounded-2xl border border-gray-200 bg-gray-700 px-2.5 py-2 sm:px-5 sm:py-2 text-center shadow-[0_8px_22px_rgba(15,23,42,0.04)]">
-                            <p className="text-[10px] uppercase tracking-[0.18em]  text-white mb-0.5">
+
+                          <div className="rounded-[24px] border border-gray-200 bg-[#1E293B] px-4 py-4 text-center shadow-sm min-w-[82px]">
+
+                            <p className="text-[10px] uppercase tracking-[0.18em] text-white mb-1">
                               {event.month}
                             </p>
-                            <p className="text-base sm:text-lg md:text-xl font-semibold text-orange-500 leading-none">
+
+                            <p className="text-2xl font-bold text-[#FF7A00] leading-none">
                               {event.date}
                             </p>
-                            <p className="mt-1 text-[10px] font-medium text-white uppercase tracking-[0.16em]">
+
+                            <p className="mt-1 text-[10px] font-medium text-white uppercase tracking-[0.14em]">
                               {event.weekday}
                             </p>
+
                           </div>
+
                         </div>
 
-                        {/* Main content */}
-                        <div className="flex-1 min-w-0 flex flex-col justify-center">
+                        {/* CONTENT */}
+                        <div className="flex-1 min-w-0 pt-1">
+
+                          {/* TITLE + ARROW */}
                           <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                              <h4 className="text-sm sm:text-base md:text-lg font-semibold text-gray-900 leading-snug line-clamp-2">
+
+                            <div className="flex-1">
+
+                              <h4 className="text-base sm:text-xl font-semibold text-[#111827] leading-snug">
                                 {event.title}
                               </h4>
+
                             </div>
 
-                            {/* Arrow icon */}
-                            <div className="flex-shrink-0 pl-1 sm:pl-1.5 flex items-center h-full">
+                            {/* ARROW */}
+                            <div className="flex-shrink-0 pt-1">
+
                               <span
-                                className={`inline-flex h-6 w-6 sm:h-6.5 text-black sm:w-6.5 items-center justify-center rounded-full border border-black bg-white shadow-[0_6px_16px_rgba(15,23,42,0.06)]  transition-all duration-300 ${isOpen
-                                  ? "rotate-90 bg-[#ff7a00]/5 text-[#ff7a00] border-[#ff7a00]/40"
-                                  : "group-hover:text-gray-700 group-hover:-translate-y-0.5"
+                                className={`inline-flex h-7 w-7 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm transition-all duration-300 ${isOpen
+                                  ? "rotate-90 bg-[#FFF4EB] text-[#FF7A00] border-[#FFB273]"
+                                  : "text-gray-500"
                                   }`}
                               >
+
                                 <svg
                                   xmlns="http://www.w3.org/2000/svg"
-                                  className="h-3 w-3"
+                                  className="h-3.5 w-3.5"
                                   viewBox="0 0 20 20"
                                   fill="currentColor"
                                 >
@@ -402,18 +447,24 @@ const Details = () => {
                                     clipRule="evenodd"
                                   />
                                 </svg>
+
                               </span>
+
                             </div>
+
                           </div>
 
-                          {/* Metadata row */}
-                          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] sm:text-sm text-gray-700">
-                            <span className="inline-flex items-center gap-1.5">
+                          {/* META */}
+                          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-600">
+
+                            {/* TIME */}
+                            <span className="inline-flex items-center gap-2">
+
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 viewBox="0 0 20 20"
                                 fill="currentColor"
-                                className="h-3.5 w-3.5 text-[#ff7a00]"
+                                className="h-4 w-4 text-[#FF7A00]"
                               >
                                 <path
                                   fillRule="evenodd"
@@ -421,15 +472,19 @@ const Details = () => {
                                   clipRule="evenodd"
                                 />
                               </svg>
-                              <span>{event.time}</span>
+
+                              {event.time}
+
                             </span>
 
-                            <span className="inline-flex items-center gap-1.5 text-gray-700">
+                            {/* LOCATION */}
+                            <span className="inline-flex items-center gap-2">
+
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 viewBox="0 0 20 20"
                                 fill="currentColor"
-                                className="h-3.5 w-3.5 text-sky-600"
+                                className="h-4 w-4 text-[#2563EB]"
                               >
                                 <path
                                   fillRule="evenodd"
@@ -437,42 +492,53 @@ const Details = () => {
                                   clipRule="evenodd"
                                 />
                               </svg>
-                              <span>{event.location}</span>
+
+                              {event.location}
+
                             </span>
+
                           </div>
+
                         </div>
+
                       </button>
 
-                      {/* Expanded content */}
+                      {/* EXPANDED CONTENT */}
                       <div
-                        className={`grid grid-cols-1 md:grid-cols-[1.2fr_0.9fr] gap-6 px-5 pb-5 overflow-hidden transition-all duration-300 ease-out ${isOpen
-                          ? "max-h-[700px] opacity-100 translate-y-0"
-                          : "max-h-0 opacity-0 -translate-y-1 pointer-events-none"
+                        className={`grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-6 px-5 pb-5 overflow-hidden transition-all duration-300 ${isOpen
+                          ? "max-h-[900px] opacity-100"
+                          : "max-h-0 opacity-0 pointer-events-none"
                           }`}
                       >
 
-                        {/* LEFT CONTENT */}
-                        <div className="flex flex-col justify-between">
+                        {/* LEFT */}
+                        <div>
 
-                          {/* Bullet Points */}
-                          <ul className="space-y-3 text-[18px] text-gray-700 leading-relaxed mt-4 pl-20">
+                          <ul className="space-y-3 text-gray-700 leading-relaxed pt-2">
+
                             {event.description.map((bullet) => (
-                              <li key={bullet} className="flex items-start gap-3">
 
-                                {/* Orange Dot */}
-                                <span className="mt-2 h-2 w-2 rounded-full bg-[#ff7a00]" />
+                              <li
+                                key={bullet}
+                                className="flex items-start gap-3"
+                              >
 
-                                <span>{bullet}</span>
+                                <span className="mt-2 h-2 w-2 rounded-full bg-[#FF7A00]" />
+
+                                <span className="text-sm sm:text-base">
+                                  {bullet}
+                                </span>
 
                               </li>
-                            ))}
-                          </ul>
 
+                            ))}
+
+                          </ul>
 
                         </div>
 
-                        {/* RIGHT IMAGE */}
-                        <div className="relative overflow-hidden rounded-3xl min-h-[260px] -translate-y-2">
+                        {/* IMAGE */}
+                        <div className="relative overflow-hidden rounded-[24px] min-h-[240px]">
 
                           <img
                             src={event.image}
@@ -480,21 +546,23 @@ const Details = () => {
                             className="absolute inset-0 h-full w-full object-cover hover:scale-105 transition duration-500"
                           />
 
-                          {/* Gradient Overlay */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
 
                         </div>
 
                       </div>
 
                     </div>
+
                   );
                 })}
+
               </div>
+
             </div>
+
           </section>
         )}
-
       </div>
     </div>
   );

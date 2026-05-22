@@ -3,7 +3,7 @@ import { FaCalendarAlt, FaClock } from "react-icons/fa";
 
 const PastEvents = () => {
   const events = [
-            {
+    {
       id: 3,
       title: "Building AI Agents with LangChain & Local LLMs",
       desc: "Configured Auto Scaling groups and optimized EC2 workload scaling.",
@@ -13,7 +13,7 @@ const PastEvents = () => {
       duration: "120 mins",
       time: "09:45 AM – 12:00 PM",
     },
-        {
+    {
       id: 2,
       title: "Build & Secure a production ready website on AWS and Build a RAG Application",
       desc: "Configured Auto Scaling groups and optimized EC2 workload scaling.",
@@ -36,19 +36,19 @@ const PastEvents = () => {
   ];
 
   return (
-    <section className="py-6 px-4">
-      
+    <section className="py-6 sm:py-10 lg:py-16 px-4">
+
       {/* MATCHING CONTAINER (Same as Upcoming Section) */}
       <div className="max-w-7xl mx-auto bg-[#f5f6f8] rounded-[16px] shadow-lg p-5 sm:p-8 md:p-10">
 
         {/* HEADER */}
         <div className="flex items-center gap-3 mb-6">
-                        <h2 className="text-xl sm:text-xl font-semibold text-gray-900 flex items-center gap-3 tracking-tight">
-                <span className="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100">
-                  <i className="fa-solid fa-clock text-blue-600 text-sm"></i>
-                </span>
-                Previous Events
-              </h2>
+          <h2 className="text-xl sm:text-xl font-semibold text-gray-900 flex items-center gap-3 tracking-tight">
+            <span className="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100">
+              <i className="fa-solid fa-clock text-blue-600 text-sm"></i>
+            </span>
+            Previous Events
+          </h2>
         </div>
 
         {/* EVENTS LIST */}
@@ -59,7 +59,7 @@ const PastEvents = () => {
               key={event.id}
               className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border border-gray-200 rounded-xl p-4 hover:shadow-sm transition bg-white"
             >
-              
+
               {/* LEFT SECTION */}
               <div className="flex gap-4">
 
@@ -75,7 +75,7 @@ const PastEvents = () => {
 
                 {/* CONTENT */}
                 <div className="max-w-[800px]">
-                  
+
                   {/* TITLE */}
                   <h3 className="text-left text-md sm:text-base font-semibold text-gray-900">
                     {event.title}

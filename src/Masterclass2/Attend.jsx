@@ -1,4 +1,6 @@
 import React from "react";
+import attend from "./Image/attend1.jpg";
+
 import {
   FaPodcast,
   FaRocket,
@@ -11,114 +13,151 @@ const Attend = () => {
     {
       id: 1,
       icon: <FaPodcast />,
-      title: "Learn from Top Industry Expert",
-      desc: "Join different sessions that cover modern technologies and help you understand how to apply them in real-world situations.",
+      title: "Learn from Top Industry Experts",
+      desc: "Join expert-led sessions that simplify modern technologies with practical real-world insights.",
     },
     {
       id: 2,
       icon: <FaRocket />,
       title: "Explore Cloud, DevOps & AI",
-      desc: "Understand these technologies through sessions where experts break down concepts and share practical knowledge from real industry use cases.",
+      desc: "Understand emerging industry technologies through practical demonstrations and live workflows.",
     },
     {
       id: 3,
       icon: <FaGraduationCap />,
       title: "Understand Your Career Path",
-      desc: "Select from structured tracks that help you learn the right skills and grow confidently in Cloud and AI careers.",
+      desc: "Choose structured learning tracks designed for growth in Cloud, AI, and DevOps careers.",
     },
     {
       id: 4,
       icon: <FaUsers />,
-      title: "Network with IT professionals",
-      desc: "Connect with professionals in the tech industry, share insights, and grow a network that can help you in your career journey.",
+      title: "Network with IT Professionals",
+      desc: "Connect with developers, engineers, and founders from Karnataka's growing tech community.",
     },
   ];
 
   return (
-    <section className="py-14 sm:py-20 px-4 overflow-hidden relative">
-      <div className="max-w-7xl mx-auto">
+    <section id="attend" className="relative w-full py-12 sm:py-16 lg:py-24 px-5 overflow-hidden bg-[#FAF7F2]">
+      
+      {/* Top fade */}
+    <div style={{
+      position: 'absolute', top: 0, left: 0, right: 0,
+      height: '80px',
+      background: 'linear-gradient(to bottom, #ffffff, transparent)',
+      zIndex: 1,
+      pointerEvents: 'none'
+    }} />
+
+    <div style={{
+      position: 'absolute', bottom: 0, left: 0, right: 0,
+      height: '80px',
+      background: 'linear-gradient(to top, #ffffff, transparent)',
+      zIndex: 1,
+      pointerEvents: 'none'
+    }} />
+
+      {/* Right Side Sticker */}
+      <img
+        src={attend}
+        alt="heritage"
+        className="
+          absolute
+          right-[-90px]
+          top-1/2
+          -translate-y-1/2
+          w-[550px]
+          sm:w-[850px]
+          lg:w-[1100px]
+          opacity-[0.4]
+          pointer-events-none
+          select-none
+        "
+        style={{
+          WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0), rgba(0,0,0,1) 50%)',
+          maskImage: 'linear-gradient(to top, rgba(0,0,0,0), rgba(0,0,0,1) 50%)',
+        }}
+      />
+
+      {/* Content */}
+      <div className="relative z-10 max-w-7xl mx-auto">
+        
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#E8D2A8] bg-[#F8EEDC] text-[#06164F] font-semibold mb-6 shadow-sm" style={{ fontSize: "clamp(12px, 1.2vw, 14px)", fontFamily: "'Inter', sans-serif" }}>
+          <span>Why Attend?</span>
+        </div>
 
         {/* Heading */}
-        <div className="mb-14 flex flex-col items-center text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold text-[#111827]">
-            Why Attend?
-          </h2>
+        <h2 className="max-w-4xl leading-[1.02] font-bold tracking-[-2px] text-[#06164F]" style={{ fontSize: "clamp(28px, 4.5vw, 52px)", fontFamily: "'Sora', sans-serif" }}>
+          Learn, connect and{" "}
+          <span className="text-[#D68A2E]">
+            grow together
+          </span>
+        </h2>
 
-          <div className="flex items-center justify-center gap-3 mt-4">
-            <div className="w-16 h-[2px] bg-orange-300"></div>
-            <div className="w-3 h-3 rotate-45 border-2 border-orange-400"></div>
-            <div className="w-16 h-[2px] bg-orange-300"></div>
-          </div>
+        {/* Divider */}
+        <div className="flex items-center gap-3 mt-8 mb-12">
+
+          <div className="w-16 h-[2px] bg-[#D68A2E]/40"></div>
+
+          <div className="w-3 h-3 rotate-45 border-2 border-[#D68A2E]"></div>
+
+          <div className="w-16 h-[2px] bg-[#D68A2E]/40"></div>
+
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-4 max-w-7xl mx-auto">
-          {features.map((item) => (
-            <div
-              key={item.id}
-              className="h-[220px] sm:h-[240px] w-full group"
-              style={{
-                perspective:
-                  typeof window !== "undefined" &&
-                    window.innerWidth >= 1024
-                    ? "1000px"
-                    : "none",
-              }}
-            >
+        <div className="flex justify-start">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[860px]">
+
+            {features.map((item) => (
+
               <div
-                className="relative w-full h-[220px] sm:h-[240px] transform-gpu transition-all duration-700 ease-in-out lg:group-hover:[transform:rotateY(180deg)]"
-                style={{ transformStyle: "preserve-3d" }}
+                key={item.id}
+                className="group relative bg-white/95 backdrop-blur-sm rounded-[28px] p-8 border border-transparent shadow-[0_15px_35px_rgba(15,23,42,0.08)] hover:-translate-y-3 hover:border-[#D68A2E]/20 hover:shadow-[0_25px_65px_rgba(15,23,42,0.14)] transition-all duration-500 overflow-hidden min-h-[300px]"
               >
-                {/* FRONT */}
-                <div
-                  className="absolute inset-0 bg-white rounded-2xl p-8 shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-orange-100 flex flex-col justify-center items-center text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(255,140,0,0.12)]"
-                  style={{
-                    backfaceVisibility: "hidden",
-                    WebkitBackfaceVisibility: "hidden",
-                  }}
-                >
-                  {/* Tiny Corner Accent */}
-                  <div className="absolute top-4 right-4 w-10 h-10 border-t border-r border-orange-200 rounded-tr-2xl opacity-60"></div>
 
-                  {/* Icon */}
-                  <div
-                    className={`text-4xl sm:text-5xl mb-5 transition-all duration-300 group-hover:scale-110 ${item.id === 1
-                      ? "text-purple-700"
+                {/* Glow */}
+                <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-gradient-to-br from-[#D68A2E]/20 to-transparent opacity-90 blur-2xl pointer-events-none"></div>
+
+                {/* Icon */}
+                <div
+                  className={`w-16 h-16 rounded-3xl flex items-center justify-center text-2xl mb-6 transition-all duration-300 group-hover:scale-110 ${
+                    item.id === 1
+                      ? "bg-[#EEF2FF] text-[#06164F]"
                       : item.id === 2
-                        ? "text-orange-700"
-                        : item.id === 3
-                          ? "text-emerald-700"
-                          : "text-sky-700"
-                      }`}
-                  >
-                    {item.icon}
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-xl md:text-2xl font-semibold text-[#111827] leading-snug max-w-[280px]">
-                    {item.title}
-                  </h3>
-                </div>
-
-                {/* BACK */}
-                <div
-                  className="absolute inset-0 bg-[#142C8E] text-white rounded-2xl p-6 flex items-center justify-center text-center shadow-2xl"
-                  style={{
-                    transform: "rotateY(180deg)",
-                    backfaceVisibility: "hidden",
-                    WebkitBackfaceVisibility: "hidden",
-                  }}
+                      ? "bg-[#FFF4E8] text-[#D68A2E]"
+                      : item.id === 3
+                      ? "bg-[#ECFDF3] text-[#059669]"
+                      : "bg-[#EFF6FF] text-[#2563EB]"
+                  }`}
                 >
-                  <p className="text-sm md:text-lg font-light tracking-wide leading-8 text-white/90">
-                    {item.desc}
-                  </p>
+                  {item.icon}
                 </div>
+
+                {/* Title */}
+                <h3 className="font-bold text-[#111827] leading-snug mb-4" style={{ fontSize: "clamp(16px, 2vw, 20px)", fontFamily: "'Sora', sans-serif" }}>
+                  {item.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-[#64748B] leading-7" style={{ fontSize: "clamp(13px, 1.5vw, 14px)", fontFamily: "'Inter', sans-serif" }}>
+                  {item.desc}
+                </p>
+
+                {/* Corner Accent */}
+                <div className="absolute bottom-0 right-0 w-20 h-20 bg-gradient-to-tl from-[#D68A2E]/10 to-transparent rounded-tl-full"></div>
+
               </div>
-            </div>
-          ))}
+
+            ))}
+
+          </div>
+
         </div>
 
       </div>
+
     </section>
   );
 };

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import FagImage from "./Image/faqimage.png";
 
 // FAQ Data (unchanged)
 const faqs = [
@@ -32,9 +33,35 @@ export default function Faq() {
   };
 
   const styles = `
+    .faq-section {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .faq-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.35);
+      z-index: 0;
+    }
+
+    .faq-fade-top,
+    .faq-fade-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 70px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .faq-fade-top { top: 0; background: linear-gradient(to bottom, #ffffff, transparent); }
+    .faq-fade-bottom { bottom: 0; background: linear-gradient(to top, #ffffff, transparent); }
+
     /* FAQ: modern stacked accordion */
-    .faq-heading { text-align: center; font-weight: 700; font-size: 2.25rem; line-height: 1.05; margin: 0 0 1rem 0; }
-    @media (min-width: 1024px) { .faq-heading { font-size: 3.75rem; } }
+    .faq-heading { text-align: center; font-weight: 700; font-size: clamp(24px, 4vw, 60px); line-height: 1.05; margin: 0 0 1rem 0; font-family: 'Sora', sans-serif; }
 
     .faq-list { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; padding: 0 0.5rem; }
 
@@ -43,30 +70,43 @@ export default function Faq() {
     .faq-card[data-open="true"] { border-color: #f97316; box-shadow: 0 10px 30px rgba(249,115,22,0.08); }
 
     .faq-header { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0.75rem 1rem; background: transparent; border: none; cursor: pointer; }
-    .faq-question { font-weight: 700; font-size: 1.05rem; margin: 0; color: #111827; }
+    .faq-question { font-weight: 700; font-size: clamp(14px, 1.5vw, 18px); margin: 0; color: #111827; font-family: 'Sora', sans-serif; }
 
     .faq-icon { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; transition: transform .3s ease; color: #374151; }
     .faq-card[data-open="true"] .faq-icon { transform: rotate(45deg); }
 
     .faq-content { overflow: hidden; max-height: 0; transition: max-height .35s ease, padding .25s ease; padding: 0 1rem; }
     .faq-card[data-open="true"] .faq-content { max-height: 400px; padding: 0 1rem 1rem 1rem; }
-    .faq-content p { margin: 0; }
+    .faq-content p { margin: 0; font-family: 'Inter', sans-serif; font-size: clamp(13px, 1.3vw, 16px); }
 
     /* Accessibility focus */
     .faq-header:focus { outline: 2px solid rgba(249,115,22,0.18); outline-offset: 2px; }
   `;
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-12 py-12 max-w-screen-xl mb-16">
+    <section
+      className="faq-section py-16"
+      style={{
+        position: "relative",
+        backgroundImage: `url(${FagImage})`,
+        backgroundSize: "cover",
+        backgroundPosition: "bottom center",  // ← change this
+        backgroundRepeat: "no-repeat",
+        }}
+    >
       <style>{styles}</style>
+      <div className="faq-overlay" />
+      <div className="faq-fade-top" />
+      <div className="faq-fade-bottom" />
+      <div className="container mx-auto px-4 max-w-screen-xl relative" style={{ zIndex: 1 }}>
 
-      {/* Header */}
-      <div className="w-full flex flex-col items-center text-center space-y-3 2xl:space-y-5 mb-10 mt-5">
-        <h2 className="faq-heading">Frequently Asked Questions</h2>
-      </div>
+        {/* Header */}
+        <div className="w-full flex flex-col items-center text-center space-y-3 2xl:space-y-5 mb-10 mt-5">
+          <h2 className="faq-heading text-[#06164F]">Frequently Asked <span className="text-[#D68A2E]">Questions</span></h2>
+        </div>
 
-      {/* FAQ Items */}
-      <div className="faq-list">
+        {/* FAQ Items */}
+        <div className="faq-list">
         {faqs.map((faq, index) => {
           const isOpen = openIndex === index;
           return (
@@ -93,6 +133,7 @@ export default function Faq() {
           );
         })}
       </div>
-    </div>
+      </div>
+    </section>
   );
 }

@@ -2,7 +2,7 @@ import React from "react";
 
 const Supportedby = () => {
   return (
-    <section className="py-16 px-6">
+    <section className="py-6 sm:py-10 lg:py-16 px-6">
       <div className="max-w-7xl mx-auto">
 
         {/* Heading */}

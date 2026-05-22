@@ -90,8 +90,37 @@ function Photos() {
   };
 
   return (
+    
     <div className="photo-section">
       <style>{`
+        .photo-section {
+  position: relative;
+  background: #f0eeeb;
+}
+
+.photo-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, #ffffff, transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.photo-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to top, #ffffff, transparent);
+  z-index: 1;
+  pointer-events: none;
+}
         .photo-section {
           width: 100%;
           margin: 0 auto;
@@ -150,10 +179,30 @@ function Photos() {
       `}</style>
 
       <div className="photo-slider">
-        <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-10 mt-10 text-center">
-          Event Highlights
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#E8D2A8] bg-[#F8EEDC] text-[#06164F] text-sm font-semibold mb-6 shadow-sm">
+          <span>Event Highlights</span>
+        </div>
+
+        {/* Heading */}
+        <h2 className="max-w-4xl text-[34px] sm:text-[52px] leading-[1.02] font-bold tracking-[-2px] text-[#06164F]">
+          Moments from the {""}
+          <span className="text-[#D68A2E]">
+            ಹರಟೆ
+          </span>
         </h2>
 
+        {/* Decorative Divider */}
+        <div className="flex items-center gap-3 mt-8 mb-12">
+
+          <div className="w-16 h-[2px] bg-[#D68A2E]/40"></div>
+
+          <div className="w-3 h-3 rotate-45 border-2 border-[#D68A2E]"></div>
+
+          <div className="w-16 h-[2px] bg-[#D68A2E]/40"></div>
+
+        </div>
+        
         <Slider ref={sliderRef} {...settings}>
           {photoData.map((photo, index) => (
             <div key={photo.id}>

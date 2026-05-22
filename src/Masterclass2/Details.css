@@ -1,0 +1,40 @@
+.details-outer {
+  position: relative;
+  background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('./Image/BlankImage.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #ffffff;
+  background-blend-mode: normal;
+}
+
+.details-outer::before,
+.details-outer::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 150px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.details-outer::before {
+  top: 0;
+  background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0) 100%);
+}
+
+.details-outer::after {
+  bottom: 0;
+  background: linear-gradient(0deg, #ffffff 0%, rgba(255,255,255,0) 100%);
+}
+
+.details-content {
+  position: relative;
+  z-index: 10;
+}
+
+.details-content .inner-card {
+  background-color: #ffffff !important;
+  background-image: none !important;
+}

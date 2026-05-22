@@ -1,74 +1,49 @@
-import React, { useEffect, useState, useRef } from "react";
-import n1 from "./Image/n1.webp";
-import n2 from "./Image/n2.webp";
-import n3 from "./Image/n3.webp";
-import n4 from "./Image/n4.webp";
-import n5 from "./Image/1.webp";
-import n6 from "./Image/2.webp";
-import n7 from "./Image/4.webp";
-import n8 from "./Image/5.webp";
-import back1 from "./Image/Back1.png";
-import back2 from "./Image/back2.png";
+import React, { useState, useEffect, useRef } from "react";
+import heroBackground from "./Image/Hero_background.png";
 import logo from "./Image/MicroDegree.png";
 
-const slides = [
-  { img: n1 },
-  { img: n2 },
-  { img: n3 },
-  { img: n4 },
-  { img: n5 },
-  { img: n6 },
-  { img: n7 },
-  { img: n8 },
-];
-
 export default function Hero2() {
-  const [current, setCurrent] = useState(0);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const intervalRef = useRef(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  const containerRef = useRef(null);
 
   useEffect(() => {
-    intervalRef.current = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 5000);
+    function handleClickOutside(e) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target)
+      ) {
+        setIsOpen(false);
+      }
+    }
 
-    return () => clearInterval(intervalRef.current);
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () =>
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside
+      );
   }, []);
 
-  const restart = () => {
-    clearInterval(intervalRef.current);
+  useEffect(() => {
+    function handleScroll() {
+      setIsScrolled(window.scrollY > 0);
+    }
 
-    intervalRef.current = setInterval(() => {
-      setCurrent((p) => (p + 1) % slides.length);
-    }, 5000);
-  };
+    window.addEventListener("scroll", handleScroll);
+
+    return () =>
+      window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <div>
       <style>{`
-        @keyframes slide-zoom {
-          0% { transform: scale(1); }
-          100% { transform: scale(1.05); }
-        }
 
-        .animate-slide-zoom {
-          animation: slide-zoom 5s ease-in-out forwards;
-        }
+        /* BANNER */
 
-        .nav-link {
-          transition: background 0.2s ease;
-          padding: 6px 12px;
-          display: inline-flex;
-          align-items: center;
-          color: rgb(4, 27, 63);
-        }
-
-        .nav-link:hover {
-          background: #FFF0E8;
-          border-radius: 6px;
-        }
-
-        /* Announcement banner: prevent wrapping and adjust mobile font sizes */
         .banner-container {
           overflow: hidden;
         }
@@ -77,304 +52,557 @@ export default function Hero2() {
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
+
           display: inline-flex;
           align-items: center;
           justify-content: center;
+
           flex-wrap: nowrap;
         }
 
         @media (max-width: 768px) {
+
           .banner-text {
             font-size: 14px;
             font-weight: 600;
+
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+
             padding: 8px 12px;
           }
 
-          /* Reduce container horizontal padding on smaller screens to keep text on one line */
           .banner-container {
-            padding: 8px 6px;
+            padding: 6px 6px;
           }
         }
+
+        /* BUTTON */
+
+        .resources-button {
+          background: #ffffff;
+
+          border: 2px solid #dfccbf;
+
+          color: #1a1a6e;
+
+          font-weight: 700;
+
+          border-radius: 999px;
+
+          padding: 8px 16px;
+
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+
+          cursor: pointer;
+
+          transition:
+            transform 120ms ease,
+            box-shadow 120ms ease;
+        }
+
+        .resources-button:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        .resources-button:focus {
+          outline: none;
+          box-shadow: 0 2px 6px rgba(224,123,57,0.12);
+        }
+
+        /* DROPDOWN */
+
+        .chevron {
+          display: inline-block;
+          transition: transform 180ms ease;
+        }
+
+        .chevron.open {
+          transform: rotate(180deg);
+        }
+
+        .dropdown-panel {
+          position: absolute;
+
+          right: 0;
+
+          margin-top: 8px;
+
+          width: 220px;
+
+          background: #ffffff;
+
+          border: 2px solid #dfccbf;
+
+          border-radius: 14px;
+
+          box-shadow: 0 8px 24px rgba(9,12,30,0.08);
+
+          opacity: 0;
+
+          transform: translateY(-8px);
+
+          pointer-events: none;
+
+          transition:
+            opacity 200ms ease,
+            transform 200ms ease;
+
+          z-index: 40;
+        }
+
+        .dropdown-panel.open {
+          opacity: 1;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+
+        .dropdown-item {
+          display: block;
+
+          padding: 10px 14px;
+
+          color: #1a1a6e;
+
+          text-decoration: none;
+
+          font-weight: 600;
+
+          transition:
+            background 160ms ease,
+            color 160ms ease;
+        }
+
+        .dropdown-item + .dropdown-item {
+          border-top: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .dropdown-item:hover {
+          color: #e07b39;
+          background: #ffffff;
+        }
+
       `}</style>
 
       {/* NAVBAR */}
+
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+
         <div className="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
-          
-          {/* Logo */}
-          <a href="https://www.microdegree.work/" className="flex items-center">
-            <img
-              src={logo}
-              alt="MicroDegree Logo"
-              loading="lazy"
-              className="max-w-[220px] h-auto object-contain"
-            />
+
+          {/* LOGO */}
+
+          <a href="/" className="flex flex-col items-start">
+
+            <div
+              style={{
+                display: "flex",
+                alignItems: "baseline",
+                gap: "1px",
+              }}
+            >
+
+              <span
+                style={{
+                  fontSize: "clamp(22px, 2.5vw, 28px)",
+                  fontWeight: "750",
+                  color: "#000092",
+                  fontFamily: "'Sora', sans-serif",
+                }}
+              >
+                Tech.
+              </span>
+
+              <span
+                style={{
+                  fontSize: "clamp(22px, 2.5vw, 28px)",
+                  fontWeight: "800",
+                  color: "#ff4700",
+                  fontFamily: "'Sora', sans-serif",
+                }}
+              >
+                ಹರಟೆ
+              </span>
+
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "5px",
+                marginTop: "-1px",
+                paddingLeft: "15px",
+              }}
+            >
+
+              <span
+                style={{
+                  fontSize: "clamp(10px, 1vw, 12px)",
+                  color: "#6b7280",
+                  fontWeight: "400",
+                  fontFamily: "'Inter', sans-serif",
+                }}
+              >
+                by
+              </span>
+
+              <img
+                src={logo}
+                alt="MicroDegree"
+                style={{
+                  height: "15px",
+                  width: "auto",
+                  objectFit: "contain",
+                  mixBlendMode: "multiply",
+                }}
+              />
+
+            </div>
+
           </a>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-3 flex-shrink-0">
-            <a
-              href="tel:08047109999"
-              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-[#F3F4F6] text-[#1B3A6B] font-semibold hover:bg-gray-300 hover:ring-2 hover:ring-[#1a56db] transition-all"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                />
-              </svg>
+          {/* RIGHT NAV */}
 
-              <span className="text-lg whitespace-nowrap">
-                0804-710-9999
+          <div className="flex items-center gap-4">
+
+            {/* CONTRIBUTE BUTTON */}
+
+            <a
+              href="#contribute"
+              className="resources-button"
+              style={{
+                textDecoration: "none",
+              }}
+            >
+
+              <span
+                style={{
+                  fontSize: "clamp(14px, 1.2vw, 16px)",
+                  fontWeight: 700,
+                  color: "#1a1a6e",
+                  fontFamily: "'Sora', sans-serif",
+                }}
+              >
+                Contribute
               </span>
+
             </a>
 
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setMobileOpen((v) => !v)}
-              className="md:hidden p-2 text-gray-700"
-              aria-label="Toggle menu"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
+            {/* RESOURCES */}
+
+            <div className="relative" ref={containerRef}>
+
+              <button
+                type="button"
+                onClick={() => setIsOpen((v) => !v)}
+                aria-haspopup="menu"
+                aria-expanded={isOpen}
+                className="resources-button"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-            </button>
+
+                <span
+                  style={{
+                    fontSize: "clamp(14px, 1.2vw, 16px)",
+                    fontWeight: 700,
+                    color: "#1a1a6e",
+                    fontFamily: "'Sora', sans-serif",
+                  }}
+                >
+                  Resources
+                </span>
+
+                <span
+                  className={`chevron ${
+                    isOpen ? "open" : ""
+                  }`}
+                  aria-hidden="true"
+                >
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    className="h-4 w-4"
+                  >
+
+                    <path
+                      fillRule="evenodd"
+                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                      clipRule="evenodd"
+                    />
+
+                  </svg>
+
+                </span>
+
+              </button>
+
+              {/* DROPDOWN */}
+
+              <div
+                role="menu"
+                className={`dropdown-panel ${
+                  isOpen ? "open" : ""
+                }`}
+                aria-hidden={!isOpen}
+              >
+
+                <a
+                  href="https://www.microdegree.work/it-salary-growth-calculator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dropdown-item"
+                  role="menuitem"
+                >
+                  Salary Calculators
+                </a>
+
+                <a
+                  href="https://www.microdegree.work/blog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dropdown-item"
+                  role="menuitem"
+                >
+                  Blogs
+                </a>
+
+              </div>
+
+            </div>
+
           </div>
+
         </div>
 
-        {/* Mobile Menu */}
-        {mobileOpen && (
-          <nav className="md:hidden bg-white border-t border-gray-100 py-3 px-5">
-            <ul className="flex flex-col gap-2">
-              <li className="pt-2 border-t border-gray-100">
-                <a
-                  href="tel:08047109999"
-                  className="flex items-center gap-2 px-3 py-2 rounded-md bg-[#F3F4F6] text-[#1B3A6B] font-semibold"
-                >
-                  📞 0804-710-9999
-                </a>
-              </li>
-            </ul>
-          </nav>
-        )}
       </header>
 
       {/* ANNOUNCEMENT BAR */}
+
       <div
-        className="w-full text-center py-3 px-8 banner-container"
+        className="w-full text-center px-8 banner-container"
         style={{
+          position: isScrolled ? "fixed" : "static",
+          top: isScrolled ? 0 : "auto",
+          left: isScrolled ? 0 : "auto",
+          right: isScrolled ? 0 : "auto",
+          width: isScrolled ? "100%" : "auto",
+          zIndex: isScrolled ? 40 : "auto",
+
           backgroundColor: "rgb(9, 3, 67)",
+
           borderTop: "1px solid #FDDDD0",
           borderBottom: "1px solid #FDDDD0",
+
+          paddingTop: "6px",
+          paddingBottom: "6px",
+
+          transition: "position 0.3s ease",
         }}
       >
-        <p className="text-lg font-bold text-white flex items-center justify-center gap-2 banner-text">
-          <span>⏰ Next Tech Harate — 25 May 2026 | </span>
+
+        <p
+          className="text-lg font-bold text-white flex items-center justify-center gap-2 banner-text"
+          style={{
+            fontFamily: "'Inter', sans-serif",
+          }}
+        >
+
+          <span>
+            ⏰ Next Tech Harate — 25 May 2026 |
+          </span>
 
           <a
             href="https://tally.so/r/xXa4E9"
             target="_blank"
             rel="noopener noreferrer"
             className="font-bold"
-            style={{ color: "#ff4400ff" }}
+            style={{
+              color: "#ff4400ff",
+              fontFamily: "'Inter', sans-serif",
+            }}
           >
             Register Now →
           </a>
+
         </p>
+
       </div>
 
-      {/* HERO SECTION */}
+      {/* HERO */}
+
       <main
-        className="relative overflow-hidden" style={{}}>
+        className="relative overflow-hidden flex items-center justify-center w-full"
+        style={{
+          backgroundImage: `url(${heroBackground})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundColor: "#ffffff",
 
-  {/* Back1 - Left side wallpaper */}
-  <img
-    src={back1}
-    alt=""
-    style={{
-      position: "absolute",
-      top: -20,
-      left: 0,
-      height: "110%",
-      width: "70%",
-      objectFit: "contain",
-      objectPosition: "left center",
-      opacity: 0.75,
-      pointerEvents: "none",
-      zIndex: 0,
-      maskImage: "linear-gradient(to right, black 60%, transparent 100%)",
-      WebkitMaskImage: "linear-gradient(to right, black 60%, transparent 100%)",
-    }}
-  />
+          minHeight: "620px",
+          width: "100%",
+        }}
+      >
 
-  {/* Back2 - Right side bottom wallpaper */}
-  <img
-    src={back2}
-    alt=""
-    style={{
-      position: "absolute",
-      bottom: -60,
-      right: -45,
-      height: "100%",
-      width: "25%",
-      objectFit: "contain",
-      objectPosition: "right bottom",
-      opacity: 0.8,
-      pointerEvents: "none",
-      zIndex: 0,
-      maskImage: "linear-gradient(to left, black 60%, transparent 100%)",
-      WebkitMaskImage: "linear-gradient(to left, black 60%, transparent 100%)",
-    }}
-    />
-        
+        {/* BOTTOM FADE */}
 
-        {/* Content */}
-        <div className="max-w-7xl mx-auto px-5 py-12 lg:py-20 relative z-10">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            
-            {/* Left Content */}
-            <div className="space-y-6">
-              
-              {/* Badge */}
-              <span className="inline-block px-4 py-2 rounded-full bg-[#1B3A6B] text-white font-bold text-base">
-                MicroDegree Presents
-              </span>
+        <div
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
 
-              {/* Heading */}
-              <h1 className="text-6xl font-bold text-[#000092]">
-                <i className="font-semibold">Tech.</i>
+            width: "100%",
+            height: "80px",
 
-                <span className="ml-2 text-[#ff4700]">
-                  ಹರಟೆ
-                </span>
-              </h1>
+            background:
+              "linear-gradient(to bottom, transparent, #ffffff)",
 
-              {/* Description */}
-              <p className="text-black text-base sm:text-lg leading-relaxed max-w-xl">
-                Tech Harate is a Kannada-first tech community where
-                Kannada IT professionals learn, build, grow, and unlock
-                better opportunities.
-              </p>
+            pointerEvents: "none",
 
-              {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                
-                <button
-            type="button"
-            onClick={() =>
-              window.open(
-                "https://tally.so/r/xXa4E9",
-                "_blank"
-              )
-            }
-            className="bg-[#1D4ED8] hover:bg-[#1E3A8A] transition-all duration-300 text-white text-lg font-semibold px-10 py-4 rounded-3xl shadow-md hover:scale-105"
+            zIndex: 1,
+          }}
+        />
+
+        {/* CONTENT */}
+
+        <div
+          className="max-w-4xl mx-auto px-5 py-16 relative flex flex-col items-center text-center"
+          style={{ zIndex: 2 }}
+        >
+
+          {/* HEADING */}
+
+          <h1
+            className="leading-tight select-none"
+            style={{
+              fontFamily: "'Sora', sans-serif",
+              fontSize: "clamp(36px, 6vw, 84px)",
+              fontWeight: "800",
+              lineHeight: 1.3,
+            }}
           >
-            Register For Free
-          </button>
 
-                <a
-                  href="#events"
-                  onClick={() => {
-                    window.dispatchEvent(
-                      new CustomEvent("activate-upcoming-tab")
-                    );
-                  }}
-                  className="inline-flex items-center gap-2 px-6 py-3 border-2 border-[#E05A2B] text-[#E05A2B] rounded-full font-bold hover:border-[#ff4700] hover:bg-white transition-all"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    />
-                  </svg>
+            <span
+              style={{
+                display: "block",
+                color: "#000092",
+              }}
+            >
+              ಕನ್ನಡದ First
+            </span>
 
-                  Upcoming Events
-                </a>
-              </div>
-            </div>
+            <span
+              style={{
+                display: "block",
+                color: "#ec5519ff",
+              }}
+            >
+              Tech Community
+            </span>
 
-            {/* Right Slideshow */}
-            <div className="w-full max-w-xl mx-auto">
-              
-              <div
-                className="relative rounded-lg overflow-hidden bg-gradient-to-b from-[#eef3fb] to-[#dde7f8] h-64 sm:h-80 lg:h-96"
-                onMouseEnter={() =>
-                  clearInterval(intervalRef.current)
-                }
-                onMouseLeave={() => restart()}
+          </h1>
+
+          {/* DIVIDER */}
+
+          <div className="flex items-center justify-center gap-4 w-full my-6">
+
+            <div className="h-[1px] w-20 sm:w-32 bg-gradient-to-r from-transparent to-[#f97316]"></div>
+
+            <span className="text-[#f97316] text-xl">
+              ✦
+            </span>
+
+            <div className="h-[1px] w-20 sm:w-32 bg-gradient-to-l from-transparent to-[#f97316]"></div>
+
+          </div>
+
+          {/* SUBTEXT */}
+
+          <p
+            className="max-w-2xl leading-relaxed mb-8"
+            style={{
+              color: "#363d4b",
+              fontSize: "clamp(16px, 2.2vw, 22px)",
+              fontWeight: "normal",
+              fontFamily: "'Inter', sans-serif",
+            }}
+          >
+            Kannada-first tech community where Kannada IT
+            professionals learn, build, grow, and unlock
+            better opportunities.
+          </p>
+
+          {/* CTA */}
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+
+            <button
+              type="button"
+              onClick={() =>
+                window.open(
+                  "https://tally.so/r/xXa4E9",
+                  "_blank"
+                )
+              }
+              className="bg-[rgb(4,27,63)] hover:bg-[#1E3A8A] transition-all duration-300 text-white font-semibold px-6 sm:px-8 py-3 rounded-2xl shadow-md hover:scale-105"
+              style={{
+                fontSize: "clamp(14px, 1.5vw, 18px)",
+                fontFamily: "'Inter', sans-serif",
+              }}
+            >
+              Register For Free
+            </button>
+
+            <a
+              href="#events"
+              onClick={() => {
+                window.dispatchEvent(
+                  new CustomEvent(
+                    "activate-upcoming-tab"
+                  )
+                );
+              }}
+              className="inline-flex items-center gap-2 px-4 sm:px-6 py-3 border-2 border-[#f97316] text-[#f97316] rounded-full font-bold hover:border-[#ea580c] shadow-md hover:scale-105 transition-all duration-350"
+              style={{
+                fontSize: "clamp(14px, 1.5vw, 16px)",
+                fontFamily: "'Inter', sans-serif",
+              }}
+            >
+
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
               >
-                {slides.map((s, i) => (
-                  <div
-                    key={i}
-                    className={`absolute inset-0 transition-opacity duration-1000 ${
-                      i === current ? "opacity-100" : "opacity-0"
-                    }`}
-                  >
-                    <img
-                      src={s.img}
-                      alt=""
-                      className={`w-full h-full object-cover ${
-                        i === current
-                          ? "animate-slide-zoom"
-                          : ""
-                      }`}
-                    />
 
-                    {/* Caption Overlay */}
-                    <div className="absolute left-0 right-0 bottom-0 p-4 bg-gradient-to-t from-black/60 via-black/30 to-transparent text-white">
-                      
-                      <div className="max-w-xs">
-                        <div className="text-sm font-bold">
-                          {s.kn}
-                        </div>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
 
-                        <div className="text-sm opacity-90 mt-1">
-                          {s.en}
-                        </div>
-                      </div>
+              </svg>
 
-                    </div>
-                  </div>
-                ))}
-              </div>
+              Upcoming Events
 
-            </div>
+            </a>
 
           </div>
 
         </div>
+
       </main>
+
     </div>
   );
 }
