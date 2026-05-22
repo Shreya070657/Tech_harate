@@ -45,9 +45,18 @@ export default function Hero2() {
         /* BANNER */
 
         .banner-container {
-          overflow: hidden;
-        }
+    padding: 6px 0 !important;
+  }
+  .banner-text {
+    font-size: 18px;
+    font-weight: 600;
+    padding: 2px 4px;
+    text-align: center;
+    width: 100%;
+    justify-content: center;
+  }
 
+<<<<<<< HEAD
         .banner-text {
           white-space: nowrap;
           overflow: hidden;
@@ -59,6 +68,8 @@ export default function Hero2() {
 
           flex-wrap: nowrap;
         }
+=======
+>>>>>>> 5d18fcf (Fix Netlify redirect so static assets are served)
 
         @media (max-width: 768px) {
 
@@ -77,6 +88,12 @@ export default function Hero2() {
             padding: 6px 6px;
           }
         }
+<<<<<<< HEAD
+=======
+        .nav-right-wrapper {
+    padding-right: 4px;
+  }
+>>>>>>> 5d18fcf (Fix Netlify redirect so static assets are served)
 
         /* BUTTON */
 
@@ -185,6 +202,39 @@ export default function Hero2() {
           color: #e07b39;
           background: #ffffff;
         }
+<<<<<<< HEAD
+=======
+        
+        /* ── MOBILE NAV BUTTON FIX ── */
+        @media (max-width: 520px) {
+          .resources-button {
+          padding: 6px 10px;
+        }
+        .nav-btn-label {
+          font-size: 13px !important;
+        }
+      }
+
+@media (max-width: 380px) {
+  .resources-button {
+    padding: 5px 8px;
+  }
+  .nav-btn-label {
+    font-size: 12px !important;
+  }
+}
+
+/* ── MOBILE HERO BACKGROUND FIX ── */
+@media (max-width: 768px) {
+  .hero-section {
+    background-size: 100% auto !important;
+    background-position: bottom center !important;
+    background-color: #fdf6ec !important;
+    min-height: unset !important;
+    padding-bottom: calc(100vw * 0.02) !important;
+  }
+}
+>>>>>>> 5d18fcf (Fix Netlify redirect so static assets are served)
 
       `}</style>
 
@@ -268,26 +318,19 @@ export default function Hero2() {
 
           {/* RIGHT NAV */}
 
-          <div className="flex items-center gap-4">
+          <div className="nav-right-wrapper flex items-center gap-3">
 
             {/* CONTRIBUTE BUTTON */}
 
             <a
-              href="#contribute"
+              href="https://tally.so/r/dWkYZd" target="_blank" rel="noopener noreferrer"
               className="resources-button"
               style={{
                 textDecoration: "none",
               }}
             >
 
-              <span
-                style={{
-                  fontSize: "clamp(14px, 1.2vw, 16px)",
-                  fontWeight: 700,
-                  color: "#1a1a6e",
-                  fontFamily: "'Sora', sans-serif",
-                }}
-              >
+              <span className="nav-btn-label" style={{ fontSize: "clamp(14px, 1.2vw, 16px)", fontWeight: 700, color: "#1a1a6e", fontFamily: "'Sora', sans-serif" }}>
                 Contribute
               </span>
 
@@ -305,14 +348,7 @@ export default function Hero2() {
                 className="resources-button"
               >
 
-                <span
-                  style={{
-                    fontSize: "clamp(14px, 1.2vw, 16px)",
-                    fontWeight: 700,
-                    color: "#1a1a6e",
-                    fontFamily: "'Sora', sans-serif",
-                  }}
-                >
+                <span className="nav-btn-label" style={{ fontSize: "clamp(14px, 1.2vw, 16px)", fontWeight: 700, color: "#1a1a6e", fontFamily: "'Sora', sans-serif" }}>
                   Resources
                 </span>
 
@@ -385,7 +421,7 @@ export default function Hero2() {
       {/* ANNOUNCEMENT BAR */}
 
       <div
-        className="w-full text-center px-8 banner-container"
+        className="w-full text-center banner-container"
         style={{
           position: isScrolled ? "fixed" : "static",
           top: isScrolled ? 0 : "auto",
@@ -437,7 +473,7 @@ export default function Hero2() {
       {/* HERO */}
 
       <main
-        className="relative overflow-hidden flex items-center justify-center w-full"
+        className="hero-section relative overflow-hidden flex items-center justify-center w-full"
         style={{
           backgroundImage: `url(${heroBackground})`,
           backgroundSize: "cover",
@@ -492,7 +528,7 @@ export default function Hero2() {
             <span
               style={{
                 display: "block",
-                color: "#000092",
+                color: "rgb(10, 38, 82)",
               }}
             >
               ಕನ್ನಡದ First

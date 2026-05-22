@@ -72,76 +72,77 @@ function VideoTestimonials({ showCTA = false }) {
 
   // -- Unified container for both desktop & mobile --
   return (
-    <section className="py-4 sm:py-6 lg:py-8 px-4" style={{ backgroundColor: "transparent" }}>
+    <section className="py-10 sm:py-14 lg:py-16 px-4 overflow-hidden" style={{ backgroundColor: "transparent" }}>
       <div className="mx-auto" style={{ maxWidth: 1250 }}>
         <div className="relative z-10 flex flex-col items-center text-center">
          {/* Title */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              textAlign: "center",
-              position: "relative",
-              zIndex: 2,
-            }}
-          >
-            {/* Badge */}
-            <span
+<div
   style={{
-    display: "inline-block",
-    border: "1.2px solid #E8D2A8",
-    borderRadius: 999,
-    padding: "10px 24px",
-    fontSize: "clamp(12px, 1.2vw, 14px)",
-    fontWeight: 600,
-    color: "#06164F",
-    marginBottom: 26,
-    background: "#F8EEDC",
-    fontFamily: "'Inter', sans-serif",
-    alignSelf: "flex-start", // places it to the left
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    textAlign: "center",
+    position: "relative",
+    zIndex: 2,
+    width: "100%",
+    padding: "0 12px",
   }}
 >
-  Testimonials
-</span>
+  {/* Badge */}
+  <span
+    style={{
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      border: "1.2px solid #E8D2A8",
+      borderRadius: 999,
+      padding: "10px 24px",
+      fontSize: "clamp(16px, 1.2vw, 14px)",
+      fontWeight: 700,
+      color: "#06164F",
+      marginBottom: 24,
+      background: "#F8EEDC",
+      fontFamily: "'Inter', sans-serif",
+    }}
+  >
+    Testimonials
+  </span>
 
-            {/* Heading */}
-            <h2
-              style={{
-                margin: 0,
-                lineHeight: 1.15,
-                fontSize: "clamp(32px, 5vw, 52px)",
-                fontWeight: 550,
-                letterSpacing: "-1px",
-                fontFamily: "'Sora', sans-serif",
-                textAlign: "center",
-              }}
-            >
-              <span style={{ color: "#06164F" }}>Tech.</span>
+  {/* Heading */}
+  <h2
+    style={{
+      margin: 0,
+      lineHeight: 1.15,
+      fontSize: "clamp(28px, 7vw, 62px)",
+      fontWeight: 650,
+      letterSpacing: "-1.5px",
+      fontFamily: "'Sora', sans-serif",
+      textAlign: "center",
+      maxWidth: "1200px",
+    }}
+  >
+    <span style={{ color: "#06164F" }}>Tech.</span>{" "}
 
-              <span
-                style={{
-                  color: "#D68A2E",
-                  marginLeft: 6,
-                }}
-              >
-                ಹರಟೆ
-              </span>
+    <span
+      style={{
+        color: "#D68A2E",
+      }}
+    >
+      ಹರಟೆ
+    </span>{" "}
 
-              <span
-                style={{
-                  color: "#06164F",
-                  marginLeft: 10,
-                  fontWeight: 550,
-                }}
-              >
-                ಭಾಗವಹಿಸುವವರ ಮಾತು
-              </span>
-            </h2>
-          </div>
+    <span
+      style={{
+        color: "#06164F",
+      }}
+    >
+      ಭಾಗವಹಿಸುವವರ ಮಾತು
+    </span>
+  </h2>
+</div>
           {/* Cards area */}
-          <div style={{ width: "65%",marginTop: 32 }}>
+          <div style={{ width: "100%", maxWidth: 1250, marginTop: 40 }}>
             {!isMobile ? (
               <div className="flex justify-center items-stretch" style={{ gap: 40 }}>
                 {videos.map((video) => {
@@ -161,7 +162,7 @@ function VideoTestimonials({ showCTA = false }) {
                         transform: hoveredCard === video.id ? "scale(1.03)" : "scale(1)",
                       }}
                     >
-                      <div style={{ aspectRatio: "1/1", background: "#e1b89d" }}>
+                      <div style={{ aspectRatio: "9/16", background: "#e1b89d" }}>
                         <video ref={videoRefs[video.id]} src={video.src} className="w-100% h-98% object-cover" />
                       </div>
 
@@ -180,36 +181,91 @@ function VideoTestimonials({ showCTA = false }) {
                 })}
               </div>
             ) : (
-              <div className="w-full flex items-center" style={{ gap: 12 }}>
-                <button onClick={handleMobilePrev} className="flex items-center justify-center bg-white/90 rounded-full shadow-sm" style={{ width: 36, height: 36 }}>
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
-                </button>
+             <div
+  className="w-full flex items-center justify-center"
+  style={{
+    gap: 8,
+    padding: "0 4px",
+  }}
+>
+  {/* Left Button */}
+  <button
+    onClick={handleMobilePrev}
+    className="flex items-center justify-center bg-white rounded-full shadow-sm"
+    style={{
+      width: 34,
+      height: 34,
+      flexShrink: 0,
+    }}
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+    >
+      <path
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M15 19l-7-7 7-7"
+      />
+    </svg>
+  </button>
 
-                <div style={{ overflow: "hidden", flex: 1 }}>
-                  <div style={{ display: "flex", gap: 16, padding: "0 8px", transform: `translateX(-${currentMobileIndex * (100)}%)`, transition: "transform 300ms ease" }}>
-                    {videos.map((video, idx) => (
-                      <div key={video.id} onClick={() => openModal(video.id)} style={{ flex: "0 0 78%", maxWidth: "78%", borderRadius: 12, overflow: "hidden", boxShadow: "0 6px 16px rgba(0,0,0,0.06)", cursor: "pointer" }}>
-                        <div style={{ aspectRatio: "9 / 14" }}>
-                          <video ref={videoRefs[video.id]} src={video.src} className="w-full h-full object-cover" />
-                        </div>
-                        <div style={{ padding: 10, background: "linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.45))" }}>
-                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                            <div>
-                              <div style={{ color: "#fff", fontSize: 12, fontWeight: 600 }}>{video.name}</div>
-                              <div style={{ color: "#fb923c", fontSize: 11 }}>{video.role}</div>
-                            </div>
-                            {/* <div style={{ background: "rgba(0,0,0,0.7)", color: "#fff", padding: "4px 6px", borderRadius: 999, fontSize: 11 }}>{video.duration}</div> */}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+  {/* Card */}
+  <div
+    style={{
+      width: "78vw",
+      maxWidth: 320,
+      borderRadius: 22,
+      overflow: "hidden",
+      boxShadow: "0 10px 30px rgba(0,0,0,0.12)",
+      background: "#fff",
+      flexShrink: 0,
+    }}
+    onClick={() => openModal(videos[currentMobileIndex].id)}
+  >
+    <div
+      style={{
+        aspectRatio: "9/16",
+      }}
+    >
+      <video
+        ref={videoRefs[videos[currentMobileIndex].id]}
+        src={videos[currentMobileIndex].src}
+        className="w-full h-full object-cover"
+      />
+    </div>
+  </div>
 
-                <button onClick={handleMobileNext} className="flex items-center justify-center bg-white/90 rounded-full shadow-sm" style={{ width: 36, height: 36 }}>
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
-                </button>
-              </div>
+  {/* Right Button */}
+  <button
+    onClick={handleMobileNext}
+    className="flex items-center justify-center bg-white rounded-full shadow-sm"
+    style={{
+      width: 34,
+      height: 34,
+      flexShrink: 0,
+    }}
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+    >
+      <path
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M9 5l7 7-7 7"
+      />
+    </svg>
+  </button>
+</div>
             )}
           </div>
 

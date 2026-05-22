@@ -54,8 +54,9 @@ export default function ContributorSection() {
 
           <button
             className="bg-[rgb(4,27,63)] hover:bg-[#1E3A8A] transition-all duration-300 text-white text-lg sm:text-xl font-semibold px-10 py-5 rounded-full shadow-[0_15px_35px_rgba(29,78,216,0.25)] hover:scale-105"
-          >
+          ><a href="https://tally.so/r/dWkYZd" target="_blank" rel="noopener noreferrer">
             Apply to contribute →
+          </a>
           </button>
 
         </div>

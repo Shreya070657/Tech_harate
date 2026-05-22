@@ -163,6 +163,11 @@ const Reviews = () => {
           position: relative;
           z-index: 10;
         }
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> 5d18fcf (Fix Netlify redirect so static assets are served)
       `}</style>
 
       <section
@@ -232,10 +237,10 @@ const Reviews = () => {
                 {reviews.map((review, idx) => (
                   <div
                     key={idx}
-                    className="w-85% sm:w-1/2 lg:w-1/3 flex-shrink-0 px-4 flex"
+                    className="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-8 sm:px-4 flex"
                   >
                     {/* CARD */}
-                    <div className="bg-white rounded-[28px] shadow-[0_8px_30px_rgba(0,0,0,0.05)] p-6 aspect-[1/0.92] w-full max-w-[320px] mx-auto flex flex-col review-card">
+                    <div className="bg-white rounded-[28px] shadow-[0_8px_30px_rgba(0,0,0,0.05)] p-6 w-full max-w-[320px] mx-auto flex flex-col review-card">
 
                       {/* TOP */}
                       <div>
