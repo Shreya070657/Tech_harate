@@ -450,7 +450,7 @@ export default function Hero2() {
         >
 
           <span>
-            ⏰ Next Tech Harate — 25 May 2026 |
+            ⏰ Next Tech.ಹರಟೆ - 23rd May 2026
           </span>
 
           <a

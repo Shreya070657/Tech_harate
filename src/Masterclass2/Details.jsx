@@ -336,7 +336,7 @@ const Details = () => {
                         "_blank"
                       )
                     }
-                    className="bg-[#1D4ED8] hover:bg-[#1E3A8A] transition-all duration-300 text-white text-lg font-semibold px-10 py-4 rounded-xl shadow-md hover:scale-105"
+                    className="bg-[rgb(4,27,63)] hover:bg-[#1E3A8A] transition-all duration-300 text-white text-lg font-semibold px-10 py-4 rounded-xl shadow-md hover:scale-105"
                   >
                     Register Now →
                   </button>

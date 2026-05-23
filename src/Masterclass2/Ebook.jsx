@@ -72,7 +72,7 @@ const Ebook = () => {
           {/* TEXT */}
           <div className="max-w-xl text-center md:text-left">
 
-            <h2 className="text-4xl lg:text-6xl font-bold text-[#000095] leading-tight">
+            <h2 className="text-4xl lg:text-6xl font-bold text-[#06164F] leading-tight">
               Checkout our FREE Ebook
             </h2>
 

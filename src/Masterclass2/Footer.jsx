@@ -28,8 +28,7 @@ function Footer() {
                 {/* Logo */}
                 <div className="space-y-1">
                   <h2 className="text-2xl font-bold text-white">
-                    Tech.Harate
-                    <sup className="text-xs">®</sup>
+                    Tech.ಹರಟೆ
                   </h2>
                 </div>
 
@@ -252,8 +251,7 @@ function Footer() {
               {/* Logo */}
               <div>
                 <h2 className="text-2xl font-bold text-white">
-                  Tech.Harate
-                  <sup className="text-xs">®</sup>
+                  Tech.ಹರಟೆ
                 </h2>
               </div>
 
@@ -326,7 +324,7 @@ function Footer() {
               </h2>
 
               {/* Phone */}
-              <div className="flex items-center justify-center space-x-3">
+              {/* <div className="flex items-center justify-center space-x-3">
 
                 <PhoneIcon className="w-4 h-4 text-pink-500 mt-0.5" />
 
@@ -334,7 +332,7 @@ function Footer() {
                   0804-710-9999
                 </p>
 
-              </div>
+              </div> */}
 
               {/* Email */}
               <div className="flex items-center justify-center space-x-3">
