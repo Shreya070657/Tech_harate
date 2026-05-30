@@ -125,7 +125,7 @@ function Footer() {
                     Blogs
                   </a>
 
-                  
+
                 </div>
 
                 <div className="h-px w-16 bg-gray-700/40 mx-auto" />
@@ -148,7 +148,7 @@ function Footer() {
 
                 </div>
 
-                
+
 
               </div>
             </div>
@@ -214,23 +214,23 @@ function Footer() {
                 Terms & Conditions
               </a>
 
-              <a
+              {/* <a
                 href="https://www.microdegree.work/refund-and-course-rescheduling-policy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-white transition"
               >
                 Refund Policy
-              </a>
+              </a> */}
 
-              <a
+              {/* <a
                 href="https://www.microdegree.work/Legal"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-white transition"
               >
                 Legal & Privacy
-              </a>
+              </a> */}
 
             </div>
           </div>
@@ -401,25 +401,25 @@ function Footer() {
 
               <span>·</span>
 
-              <a
+              {/* <a
                 href="https://www.microdegree.work/refund-and-course-rescheduling-policy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-white transition"
               >
                 Refund Policy
-              </a>
+              </a> */}
 
               <span>·</span>
 
-              <a
+              {/* <a
                 href="https://www.microdegree.work/Legal"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-white transition"
               >
                 Legal & Privacy
-              </a>
+              </a> */}
 
             </div>
 

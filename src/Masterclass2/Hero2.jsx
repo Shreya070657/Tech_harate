@@ -56,20 +56,6 @@ export default function Hero2() {
     justify-content: center;
   }
 
-<<<<<<< HEAD
-        .banner-text {
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-
-          flex-wrap: nowrap;
-        }
-=======
->>>>>>> 5d18fcf (Fix Netlify redirect so static assets are served)
 
         @media (max-width: 768px) {
 
@@ -88,12 +74,9 @@ export default function Hero2() {
             padding: 6px 6px;
           }
         }
-<<<<<<< HEAD
-=======
         .nav-right-wrapper {
     padding-right: 4px;
   }
->>>>>>> 5d18fcf (Fix Netlify redirect so static assets are served)
 
         /* BUTTON */
 
@@ -202,13 +185,11 @@ export default function Hero2() {
           color: #e07b39;
           background: #ffffff;
         }
-<<<<<<< HEAD
-=======
         
         /* ── MOBILE NAV BUTTON FIX ── */
         @media (max-width: 520px) {
           .resources-button {
-          padding: 6px 10px;
+          padding: 5px 10px;
         }
         .nav-btn-label {
           font-size: 13px !important;
@@ -217,10 +198,10 @@ export default function Hero2() {
 
 @media (max-width: 380px) {
   .resources-button {
-    padding: 5px 8px;
+    padding: 4px 7px;
   }
   .nav-btn-label {
-    font-size: 12px !important;
+    font-size: 11px !important;
   }
 }
 
@@ -234,7 +215,6 @@ export default function Hero2() {
     padding-bottom: calc(100vw * 0.02) !important;
   }
 }
->>>>>>> 5d18fcf (Fix Netlify redirect so static assets are served)
 
       `}</style>
 
@@ -242,7 +222,7 @@ export default function Hero2() {
 
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
 
-        <div className="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4 overflow-hidden">
 
           {/* LOGO */}
 
@@ -323,10 +303,16 @@ export default function Hero2() {
             {/* CONTRIBUTE BUTTON */}
 
             <a
-              href="https://tally.so/r/dWkYZd" target="_blank" rel="noopener noreferrer"
-              className="resources-button"
+              href="https://tally.so/r/Bz2BrN" target="_blank" rel="noopener noreferrer"
               style={{
                 textDecoration: "none",
+                display: "inline-flex",
+                alignItems: "center",
+                padding: "6px 12px",
+                border: "1.5px solid #e07b39",
+                borderRadius: "999px",
+                background: "#ffffff",
+                cursor: "pointer",
               }}
             >
 
@@ -345,7 +331,17 @@ export default function Hero2() {
                 onClick={() => setIsOpen((v) => !v)}
                 aria-haspopup="menu"
                 aria-expanded={isOpen}
-                className="resources-button"
+                className=""
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "4px",
+                  padding: "6px 12px",
+                  border: "1.5px solid #e07b39",
+                  borderRadius: "999px",
+                  background: "#ffffff",
+                  cursor: "pointer",
+                }}
               >
 
                 <span className="nav-btn-label" style={{ fontSize: "clamp(14px, 1.2vw, 16px)", fontWeight: 700, color: "#1a1a6e", fontFamily: "'Sora', sans-serif" }}>
@@ -353,9 +349,8 @@ export default function Hero2() {
                 </span>
 
                 <span
-                  className={`chevron ${
-                    isOpen ? "open" : ""
-                  }`}
+                  className={`chevron ${isOpen ? "open" : ""
+                    }`}
                   aria-hidden="true"
                 >
 
@@ -382,9 +377,8 @@ export default function Hero2() {
 
               <div
                 role="menu"
-                className={`dropdown-panel ${
-                  isOpen ? "open" : ""
-                }`}
+                className={`dropdown-panel ${isOpen ? "open" : ""
+                  }`}
                 aria-hidden={!isOpen}
               >
 
@@ -450,7 +444,7 @@ export default function Hero2() {
         >
 
           <span>
-            ⏰ Next Tech.ಹರಟೆ - 23rd May 2026
+            ⏰ Next Tech.ಹರಟೆ - 27th June 2026
           </span>
 
           <a

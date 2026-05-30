@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import img1 from "./Image/apr1.webp";
 import img2 from "./Image/apr2.webp";
 import img3 from "./Image/apr3.webp";
-import img4 from "./Image/Tech_may.jpg";
+import img4 from "./Image/Tech_Harate_Jun.jpeg";
 import "./Details.css";
 
 const Details = () => {
@@ -67,7 +67,7 @@ const Details = () => {
     setOpenEventId((current) => (current === id ? null : id));
   };
 
-  const targetDate = new Date("2026-05-23T09:30:00").getTime();
+  const targetDate = new Date("2026-06-27T09:30:00").getTime();
 
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -243,19 +243,19 @@ const Details = () => {
                         <span className="font-semibold text-black">
                           Topic:
                         </span>{" "}
-                        Daily Productivity Hack at Workplace Using AI Flows
+                        How to Avoid Layoffs in 90 Days
                       </p>
 
                       <p className="text-sm">
-                        – By Shadakshari Soppimath
+                        – By Gaurav Kamath
                       </p>
 
                       <p className="text-sm">
-                        Architect - Software Engineering
+                        Founder, MicroDegree
                       </p>
 
                       <p className="text-sm ">
-                        15+ Years Work Experience
+                        10+ Years of Industry Experience
                       </p>
 
                     </div>
@@ -269,7 +269,7 @@ const Details = () => {
                   <div className="mb-3">
 
                     <h3 className="text-base font-bold text-[#111827] mb-2 flex items-center gap-2">
-                      🛠 Hands On Workshop
+                      🛠 Hands On Workshop 1
                     </h3>
 
                     <div className="space-y-1 text-gray-700">
@@ -278,11 +278,11 @@ const Details = () => {
                         <span className="font-semibold text-black">
                           Topic:
                         </span>{" "}
-                        End-to-End DevOps CI/CD Pipeline with Automation
+                        Building Smart Search with MongoDB & Python using Natural Language
                       </p>
 
                       <p className="text-sm">
-                        By Expert Trainer @MicroDegree
+                        By Darshan Bhat
                       </p>
 
                     </div>
@@ -296,12 +296,23 @@ const Details = () => {
                   <div>
 
                     <h3 className="text-base font-bold text-[#111827] flex items-center gap-2">
-                      🤝 Networking Session
+                      🛠 Hands On Workshop 1
                     </h3>
 
-                    <p className="text-sm text-gray-600 mt-1 leading-5">
-                      Connect, collaborate, and grow with Kannada IT professionals.
-                    </p>
+                    <div className="space-y-1 text-gray-700">
+
+                      <p className="text-sm leading-5">
+                        <span className="font-semibold text-black">
+                          Topic:
+                        </span>{" "}
+                        Cloud Computing Practicals
+                      </p>
+
+                      <p className="text-sm">
+                        By Shashikiran
+                      </p>
+
+                    </div>
 
                   </div>
 
@@ -318,7 +329,7 @@ const Details = () => {
                     </p>
 
                     <h2 className="text-xl font-bold text-[#0F172A] mt-1">
-                      23 May
+                      27 June
                     </h2>
 
                     <p className="text-gray-500 text-xs mt-1">

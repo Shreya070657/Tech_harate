@@ -45,7 +45,7 @@ const Masterclass2 = () => {
         }}
       >*/}
 
-        {/* Palace Image 
+      {/* Palace Image 
         <img
           src={mysorePalace}
           alt="Mysore Palace"
@@ -57,7 +57,7 @@ const Masterclass2 = () => {
           }}
         />*/}
 
-        {/* Top fade 
+      {/* Top fade 
         <div
           style={{
             position: 'absolute',
@@ -71,7 +71,7 @@ const Masterclass2 = () => {
           }}
         />*/}
 
-        {/* Bottom fade 
+      {/* Bottom fade 
         <div
           style={{
             position: 'absolute',
@@ -85,7 +85,7 @@ const Masterclass2 = () => {
           }}
         />*/}
 
-        {/* Left fade 
+      {/* Left fade 
         <div
           style={{
             position: 'absolute',
@@ -99,7 +99,7 @@ const Masterclass2 = () => {
           }}
         />*/}
 
-        {/* Right fade 
+      {/* Right fade 
         <div
           style={{
             position: 'absolute',
@@ -131,8 +131,8 @@ const Masterclass2 = () => {
 
       <Youtube />
 
-      <Webinar />
-      
+      {/* <Webinar /> */}
+
       <Ebook />
 
       <Wa />
@@ -142,7 +142,7 @@ const Masterclass2 = () => {
       <Faq />
 
       <Newsletter />
-      
+
       <Footer />
 
     </div>
