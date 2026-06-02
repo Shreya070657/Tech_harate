@@ -196,25 +196,25 @@ export default function Hero2() {
         }
       }
 
-@media (max-width: 380px) {
-  .resources-button {
-    padding: 4px 7px;
-  }
-  .nav-btn-label {
-    font-size: 11px !important;
-  }
-}
+        @media (max-width: 380px) {
+          .resources-button {
+          padding: 4px 7px;
+        }
+        .nav-btn-label {
+          font-size: 11px !important;
+          }
+        }
 
-/* ── MOBILE HERO BACKGROUND FIX ── */
-@media (max-width: 768px) {
-  .hero-section {
-    background-size: 100% auto !important;
-    background-position: bottom center !important;
-    background-color: #fdf6ec !important;
-    min-height: unset !important;
-    padding-bottom: calc(100vw * 0.02) !important;
-  }
-}
+        /* ── MOBILE HERO BACKGROUND FIX ── */
+        @media (max-width: 768px) {
+          .hero-section {
+            background-size: 100% auto !important;
+            background-position: bottom center !important;
+            background-color: #fdf6ec !important;
+            min-height: unset !important;
+            padding-bottom: calc(100vw * 0.02) !important;
+          }
+        }
 
       `}</style>
 
@@ -222,7 +222,7 @@ export default function Hero2() {
 
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
 
-        <div className="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4 overflow-visible">
 
           {/* LOGO */}
 
@@ -360,13 +360,11 @@ export default function Hero2() {
                     fill="currentColor"
                     className="h-4 w-4"
                   >
-
                     <path
                       fillRule="evenodd"
                       d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
                       clipRule="evenodd"
                     />
-
                   </svg>
 
                 </span>
