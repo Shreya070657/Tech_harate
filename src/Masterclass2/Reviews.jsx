@@ -163,11 +163,8 @@ const Reviews = () => {
           position: relative;
           z-index: 10;
         }
-<<<<<<< HEAD
-=======
 
 
->>>>>>> 5d18fcf (Fix Netlify redirect so static assets are served)
       `}</style>
 
       <section

@@ -1,11 +1,62 @@
 import React from "react";
+import EbookBg from "./Image/Contribg.png";
 
 export default function ContributorSection() {
   return (
-    <section id="contributor" className="w-full py-20 px-6  rounded-[40px] overflow-hidden relative">
+    <section
+      id="contributor"
+      className="contributor-section relative overflow-hidden w-full py-16 lg:py-24 px-5"
+      style={{
+        backgroundImage: `
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.2) 0%,
+            rgba(255, 255, 255, 0.21) 45%,
+            rgba(255, 255, 255, 0.27) 100%
+          ),
+          url(${EbookBg})
+        `,
+        backgroundSize: "105% auto",
+        backgroundPosition: "70% center",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
+      <style>{`
+        @media (max-width: 640px) {
+          .contributor-section {
+            background-image: none !important;
+            background-color: #FAF3EC !important;
+          }
+        }
+      `}</style>
 
-      {/* Background Glow */}
-      <div className="absolute right-[-100px] top-[-100px] w-[450px] h-[450px] bg-[#F5D9A8] opacity-30 blur-3xl rounded-full"></div>
+      {/* Top fade */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "160px",
+          background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)",
+          pointerEvents: "none",
+          zIndex: 1,
+        }}
+      />
+
+      {/* Bottom fade */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "160px",
+          background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)",
+          pointerEvents: "none",
+          zIndex: 1,
+        }}
+      />
 
       <div className="relative z-10 max-w-6xl mx-auto">
 
@@ -22,47 +73,35 @@ export default function ContributorSection() {
           </span>
         </h1>
 
-        {/* Description */}
-        <p className="mt-6 text-lg sm:text-xl leading-8 text-[#28313d] max-w-4xl">
-          Tech Harate is built by the community, for the community.
-          If you want to teach, host, or just lend a hand
-          at the next meetup — we'd love to hear from you.
-        </p>
+        {/* Underline */}
+        <div className="flex items-center gap-3 mt-8 mb-8">
+          <div className="w-16 h-[2px] bg-[#D68A2E]/40"></div>
 
-        {/* Role Chips 
-        <div className="flex flex-wrap gap-4 mt-10">
+          <div className="w-3 h-3 rotate-45 border-2 border-[#D68A2E]"></div>
 
-          {[
-            "🎤 Speakers",
-            "🤍 Volunteers",
-            "🎨 Designers",
-            "💻 Developers",
-            "👑 Community Leads",
-          ].map((item) => (
-            <div
-              key={item}
-              className="px-6 py-3 bg-white rounded-full shadow-sm border border-gray-200 text-[#1B2B6B] font-medium text-base sm:text-lg hover:shadow-md hover:-translate-y-1 transition-all duration-300"
-            >
-              {item}
-            </div>
-          ))}
-
+          <div className="w-16 h-[2px] bg-[#D68A2E]/40"></div>
         </div>
 
-        {/* CTA Section */}
-        <div className="flex flex-col md:flex-row md:items-center gap-5 mt-12">
+        {/* Description */}
+        <p className="text-lg sm:text-xl leading-8 text-[#28313d] max-w-3xl">
+          Tech Harate is built by the community, for the community.
+          If you want to teach, host, or just lend a hand at the next meetup —
+          we'd love to hear from you.
+        </p>
 
-          <button
-            className="bg-[rgb(4,27,63)] hover:bg-[#1E3A8A] transition-all duration-300 text-white text-lg sm:text-xl font-semibold px-10 py-5 rounded-full shadow-[0_15px_35px_rgba(29,78,216,0.25)] hover:scale-105"
-          ><a href="https://tally.so/r/Bz2BrN" target="_blank" rel="noopener noreferrer">
-              Apply to contribute →
-            </a>
-          </button>
-
+        {/* CTA */}
+        <div className="mt-12">
+          <a
+            href="https://tally.so/r/dWkYZd"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center bg-[#041B3F] hover:bg-[#1E3A8A] transition-all duration-300 text-white text-lg sm:text-xl font-semibold px-10 py-5 rounded-full shadow-[0_15px_35px_rgba(29,78,216,0.20)] hover:scale-105"
+          >
+            Apply to contribute →
+          </a>
         </div>
 
       </div>
-
     </section>
   );
 }

@@ -5,20 +5,38 @@ import kt from "./Image/kt.jpg";
 
 export default function Malnad() {
   return (
-    <section className="w-full py-6 sm:py-10 lg:py-16 px-4 sm:px-6 lg:px-16 xl:px-24">
-      
-      <div className="max-w-[1400px] mx-auto rounded-[32px] shadow-sm p-5 sm:p-8 lg:p-10">
-
-         <div style={{ position: 'relative', background: '#ece7de' }}>
-
-    {/* Top fade */}
-          <div style={{
-          position: 'absolute', top: 0, left: 0, right: 0,
-          height: '10px',
-          background: 'linear-gradient(to bottom, #ffffff, transparent)',
+    <section className="w-full py-6 sm:py-10 lg:py-16 px-4 sm:px-6 lg:px-16 xl:px-24 relative overflow-hidden" style={{ backgroundColor: "#FAF3EC" }}>
+      {/* Top fade */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "160px",
+          background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)",
+          pointerEvents: "none",
           zIndex: 1,
-          pointerEvents: 'none'
-          }} />
+        }}
+      />
+
+      {/* Bottom fade */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "160px",
+          background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)",
+          pointerEvents: "none",
+          zIndex: 1,
+        }}
+      />
+
+      <div className="max-w-[1400px] mx-auto rounded-[32px] shadow-sm p-5 sm:p-8 lg:p-10 relative z-10">
+
+         <div style={{ position: 'relative' }}>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
 
@@ -101,15 +119,6 @@ export default function Malnad() {
           </div>
 
         </div>
-
-        {/* Bottom fade */}
-        <div style={{
-        position: 'absolute', bottom: 0, left: 0, right: 0,
-        height: '10px',
-        background: 'linear-gradient(to top, #ffffff, transparent)',
-        zIndex: 1,
-        pointerEvents: 'none'
-        }} />
         </div>
       </div>
     </section>

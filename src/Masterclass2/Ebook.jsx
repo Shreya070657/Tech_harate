@@ -1,134 +1,135 @@
-import React, { useState } from 'react';
-import ebookImg from './Image/Ebook.webp';
-import EbookBg from './Image/EbookImage.png';
+import React from 'react';
+
+import Ebookbg1 from './Image/0calls.png';
+import Ebookbg2 from './Image/restart-guide.png';
+import Ebookbg3 from './Image/Ebook.webp';
+
+const ebooks = [
+  {
+    id: 1,
+    image: Ebookbg2,
+    file: '/Ebooks/restart-career.pdf',
+  },
+  {
+    id: 2,
+    image: Ebookbg1,
+    file: '/Ebooks/100-applications.pdf',
+  },
+  {
+    id: 3,
+    image: Ebookbg3,
+    file: '/Ebooks/survive-IT.pdf',
+  },
+];
 
 const Ebook = () => {
-  const [showForm, setShowForm] = useState(false);
-
   return (
     <section
       id="ebook"
-      className="w-full py-6 sm:py-10 lg:py-16 px-5 overflow-hidden relative"
-      style={{
-  backgroundColor: '#ffffff',
-  backgroundImage: `linear-gradient(to right, #ffffff 35%, rgba(255,255,255,0.15) 65%), url(${EbookBg})`,
-  backgroundSize: 'cover',
-  backgroundPosition: 'right center, center',
-  backgroundRepeat: 'no-repeat',
-}}
+      className="w-full py-12 lg:py-20 px-5 relative"
     >
-
-      {/* top/bottom fades */}
-      <div
-        className="absolute left-0 right-0 top-0 h-[100px] pointer-events-none z-[1]"
-        style={{ background: 'linear-gradient(to bottom, #ffffff, rgba(255,255,255,0))' }}
-      />
-      <div
-        className="absolute left-0 right-0 bottom-0 h-[100px] pointer-events-none z-[1]"
-        style={{ background: 'linear-gradient(to top, #ffffff, rgba(255,255,255,0))' }}
-      />
-
       <style>{`
-        .ebook-shadow {
-          box-shadow: 0 0 20px 5px rgba(255, 255, 255, 1);
-          transition: all 0.3s ease;
+        .ebook-card {
+          transition: all 0.35s ease;
+          box-shadow: 0 10px 35px rgba(0,0,0,0.08);
         }
 
-        .ebook-container:hover .ebook-shadow {
-          box-shadow: 0 0 20px 5px rgba(129, 206, 234, 0.9);
-          transform: scale(1.03) rotate(-1deg);
+        .ebook-card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 20px 50px rgba(4,27,63,0.12);
+        }
+
+        .ebook-image-wrap {
+          overflow: hidden;
+          border-radius: 22px;
+        }
+
+        .ebook-image {
+          transition: transform 0.4s ease;
+        }
+
+        .ebook-card:hover .ebook-image {
+          transform: scale(1.03);
         }
 
         .ebook-btn {
           background-color: rgb(4,27,63);
-          border: 2px solid transparent;
           transition: all 0.3s ease;
         }
 
         .ebook-btn:hover {
-          background-color: #1E3A8A;
-          border-color: #1E3A8A;
+          background-color: #102B73;
           transform: translateY(-2px);
         }
       `}</style>
 
-      {/* MAIN CARD */}
-      <div className="max-w-7xl mx-auto relative z-[2]">
+      <div className="max-w-6xl mx-auto relative z-[2]">
 
-        {/* LEFT SIDE */}
-        <div className="flex flex-col md:flex-row items-center gap-12 ebook-container">
+        {/* HEADER */}
+        <div className="flex flex-col items-center text-center">
 
-          {/* IMAGE */}
-          <div className="relative">
-            <div className="ebook-shadow rounded-[28px] overflow-hidden transform rotate-[-2deg]">
-              <img
-                src={ebookImg}
-                alt="FREE Ebook Cover"
-                className="w-64 sm:w-72 lg:w-80 h-auto rounded-[28px]"
-              />
-            </div>
-          </div>
-
-          {/* TEXT */}
-          <div className="max-w-xl text-center md:text-left">
-
-            <h2 className="text-4xl lg:text-6xl font-bold text-[#06164F] leading-tight">
-              Checkout our FREE Ebook
-            </h2>
-
-            <p className="mt-6 text-gray-600 text-lg lg:text-2xl leading-relaxed">
-              2026 IT industry alli survive & grow agbekaa?
-              <br />
-              ಕನ್ನಡಿಗರಿಗಾಗಿ future-ready IT career guide.
-            </p>
-
-            {/* BUTTON */}
-            <button
-              onClick={() => setShowForm(true)}
-              className="ebook-btn mt-8 inline-flex items-center px-10 py-4 text-white rounded-full font-bold text-xl shadow-lg"
-            >
-              ⬇ Get Your Ebook Now
-            </button>
-          </div>
-        </div>
-        {/* SLIDE-IN FORM */}
-        <div
-          className={`fixed inset-0 z-50 transition-all duration-500 ${showForm
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-            }`}
-        >
-          {/* BACKDROP */}
-          <div
-            onClick={() => setShowForm(false)}
-            className="absolute inset-0 bg-black/25 backdrop-blur-[2px]"
-          />
-
-          {/* RIGHT SLIDE PANEL */}
-          <div
-            className={`absolute top-[5%] right-0 h-[90vh] w-full sm:w-[430px] bg-white shadow-[-10px_0_50px_rgba(0,0,0,0.15)] transition-all duration-500 ease-in-out overflow-hidden rounded-l-[30px] ${showForm ? "translate-x-0" : "translate-x-full"
-              }`}
+          <h2
+            className="max-w-4xl leading-[1.02] font-bold tracking-[-2px] text-[#06164F]"
+            style={{
+              fontSize: "clamp(28px, 4.5vw, 52px)",
+              fontFamily: "'Sora', sans-serif",
+            }}
           >
-            {/* CLOSE BUTTON */}
-            <button
-              onClick={() => setShowForm(false)}
-              className="absolute top-5 right-5 z-50 w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 transition-all flex items-center justify-center text-gray-600 text-2xl"
-            >
-              ×
-            </button>
+            Check our{" "}
+            <span className="text-[#D68A2E]">
+              Free Ebooks
+            </span>
+          </h2>
 
-            {/* FORM */}
-            <div className="h-full overflow-hidden pt-3">
-              <iframe
-                src="https://tally.so/r/w4roLY?transparentBackground=1"
-                title="Ebook Form"
-                className="w-full h-full border-0"
-                scrolling="yes"
-                allowFullScreen
-              />
-            </div>
+          {/* Underline */}
+          <div className="flex items-center gap-3 mt-8 mb-8">
+            <div className="w-16 h-[2px] bg-[#D68A2E]/40"></div>
+
+            <div className="w-3 h-3 rotate-45 border-2 border-[#D68A2E]"></div>
+
+            <div className="w-16 h-[2px] bg-[#D68A2E]/40"></div>
           </div>
+
         </div>
+
+        {/* EBOOK GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          {ebooks.map((ebook) => (
+            <div
+              key={ebook.id}
+              className="ebook-card bg-white rounded-[28px] p-4 border border-gray-100 flex flex-col"
+            >
+
+              {/* IMAGE */}
+              <div className="ebook-image-wrap">
+                <img
+                  src={ebook.image}
+                  alt="ebook"
+                  className="ebook-image w-full aspect-[4/5] object-cover"
+                />
+              </div>
+
+              {/* BUTTON */}
+              <div className="pt-5">
+
+                <a
+                  href={ebook.file}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ebook-btn inline-flex items-center justify-center gap-2 w-full px-5 py-4 text-white rounded-full font-semibold text-lg"
+                >
+                  ⬇ Download Ebook
+                </a>
+
+              </div>
+
+            </div>
+          ))}
+
+        </div>
+
       </div>
     </section>
   );

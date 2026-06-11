@@ -2,9 +2,36 @@ import React from "react";
 
 function Wa() {
   return (
-    <section className="py-6 sm:py-10 lg:py-16 px-[20px]">
+    <section className="py-6 sm:py-10 lg:py-16 px-[20px] relative overflow-hidden" style={{ backgroundColor: "#FAF3EC" }}>
+      {/* Top fade */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "160px",
+          background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)",
+          pointerEvents: "none",
+          zIndex: 1,
+        }}
+      />
 
-      <div className="max-w-[1250px] mx-auto">
+      {/* Bottom fade */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "160px",
+          background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)",
+          pointerEvents: "none",
+          zIndex: 1,
+        }}
+      />
+
+      <div className="max-w-[1250px] mx-auto relative z-10">
 
         {/* Title */}
         <h2 className="text-3xl sm:text-4xl text-[#06164F] font-bold text-center mb-10">

@@ -86,7 +86,35 @@ function Highlights() {
   };
 
   return (
-    <section className="photo-section py-6 sm:py-10 lg:py-16">
+    <section className="photo-section py-6 sm:py-10 lg:py-16 relative overflow-hidden" style={{ backgroundColor: "#FAF3EC" }}>
+      {/* Top fade */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "160px",
+          background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)",
+          pointerEvents: "none",
+          zIndex: 1,
+        }}
+      />
+
+      {/* Bottom fade */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "160px",
+          background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)",
+          pointerEvents: "none",
+          zIndex: 1,
+        }}
+      />
+
       <style>{`
         .photo-section {
           width: 100%;
@@ -144,7 +172,7 @@ function Highlights() {
         }
       `}</style>
 
-      <div className="photo-slider">
+      <div className="photo-slider relative z-10">
         <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-10 mt-10 text-center">
           Event Highlights
         </h2>

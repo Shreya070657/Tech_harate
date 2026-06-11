@@ -6,22 +6,22 @@ const faqs = [
   {
     question: "Who can attend this Session?",
     answer:
-      "This Session is designed for All the Working IT Professionals with 1 to 20 Years of experience who want to enhance their generative AI skills.",
+    "This session is designed for IT professionals, students, and tech enthusiasts who want to enhance their Cloud & DevOps and Generative AI skills with practical real-world knowledge. Professionals with 1 to 20 years of experience can attend to understand how AI is transforming modern workplaces and careers. Whether you are from Development, Testing, Cloud, DevOps, or Support backgrounds, this session will help you stay relevant in the evolving tech industry. No advanced AI background is required."
   },
   {
     question: "Is this Session beginner friendly?",
     answer:
-      "Yes, the session is designed to be understandable for both beginners and experienced professionals.",
+    "Yes, this session is beginner friendly and designed in a practical, easy-to-understand format. Whether you are new to tech or already working in the IT industry, the concepts will be explained using real-world examples and live demonstrations. Experienced professionals can also benefit by understanding current AI trends, modern tools, and practical industry use cases."
   },
   {
     question: "Will there be hands-on learning",
     answer:
-      "Yes, Many sessions include practical hands on",
+      "Yes, many sessions include practical hands-on learning with live demonstrations and real-world workflows. Participants will get exposure to industry tools, implementation approaches, and guided activities that help in understanding concepts more effectively. The focus is on practical learning rather than only theory.",
   },
   {
     question: "Is this an Online or Offline event?",
     answer:
-      "This is an exclusive Offline Masterclass",
+      "This is an exclusive offline masterclass designed for in-person learning, networking, and practical interaction. Participants will have the opportunity to connect directly with industry professionals, engage in live discussions, and experience hands-on sessions in a collaborative environment.",
   },
 ];
 

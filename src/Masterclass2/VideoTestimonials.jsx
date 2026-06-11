@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Testimonial1 from "./Image/Testimonial1.mp4";
 import Testimonial2 from "./Image/Testimonial2.mp4";
 import Testimonial3 from "./Image/Testimonial3.mp4";
+import Testimonial4 from "./Image/Testimonial4.mp4";
 import Watermark from "./Image/Back1.png";
 
 function VideoTestimonials({ showCTA = false }) {
@@ -9,12 +10,15 @@ function VideoTestimonials({ showCTA = false }) {
     video1: useRef(null),
     video2: useRef(null),
     video3: useRef(null),
+    video4: useRef(null),
   };
 
   const videos = [
     { id: "video1", src: Testimonial3 },
     { id: "video2", src: Testimonial1 },
     { id: "video3", src: Testimonial2 },
+    { id: "video4", src: Testimonial4 },
+
   ];
 
   const [hoveredCard, setHoveredCard] = useState(null);
@@ -72,75 +76,103 @@ function VideoTestimonials({ showCTA = false }) {
 
   // -- Unified container for both desktop & mobile --
   return (
-    <section className="py-10 sm:py-14 lg:py-16 px-4 overflow-hidden" style={{ backgroundColor: "transparent" }}>
-      <div className="mx-auto" style={{ maxWidth: 1250 }}>
+    <section className="py-10 sm:py-14 lg:py-16 px-4 overflow-hidden relative" style={{ backgroundColor: "#FAF3EC" }}>
+      {/* Top fade */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "160px",
+          background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)",
+          pointerEvents: "none",
+          zIndex: 1,
+        }}
+      />
+
+      {/* Bottom fade */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "160px",
+          background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)",
+          pointerEvents: "none",
+          zIndex: 1,
+        }}
+      />
+
+      <div className="mx-auto relative z-10" style={{ maxWidth: 1250 }}>
         <div className="relative z-10 flex flex-col items-center text-center">
-         {/* Title */}
-<div
-  style={{
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    textAlign: "center",
-    position: "relative",
-    zIndex: 2,
-    width: "100%",
-    padding: "0 12px",
-  }}
->
-  {/* Badge */}
-  <span
-    style={{
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-      border: "1.2px solid #E8D2A8",
-      borderRadius: 999,
-      padding: "10px 24px",
-      fontSize: "clamp(16px, 1.2vw, 14px)",
-      fontWeight: 700,
-      color: "#06164F",
-      marginBottom: 24,
-      background: "#F8EEDC",
-      fontFamily: "'Inter', sans-serif",
-    }}
-  >
-    Testimonials
-  </span>
+          {/* Title */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              textAlign: "center",
+              position: "relative",
+              zIndex: 2,
+              width: "100%",
+              padding: "0 12px",
+            }}
+          >
+            {/* Badge */}
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                border: "1.2px solid #E8D2A8",
+                borderRadius: 999,
+                padding: "10px 24px",
+                fontSize: "clamp(16px, 1.2vw, 14px)",
+                fontWeight: 700,
+                color: "#06164F",
+                marginBottom: 24,
+                background: "#F8EEDC",
+                fontFamily: "'Inter', sans-serif",
+              }}
+            >
+              Testimonials
+            </span>
 
-  {/* Heading */}
-  <h2
-    style={{
-      margin: 0,
-      lineHeight: 1.15,
-      fontSize: "clamp(28px, 7vw, 62px)",
-      fontWeight: 650,
-      letterSpacing: "-1.5px",
-      fontFamily: "'Sora', sans-serif",
-      textAlign: "center",
-      maxWidth: "1200px",
-    }}
-  >
-    <span style={{ color: "#06164F" }}>Tech.</span>{" "}
+            {/* Heading */}
+            <h2
+              style={{
+                margin: 0,
+                lineHeight: 1.15,
+                fontSize: "clamp(28px, 7vw, 62px)",
+                fontWeight: 650,
+                letterSpacing: "-1.5px",
+                fontFamily: "'Sora', sans-serif",
+                textAlign: "center",
+                maxWidth: "1200px",
+              }}
+            >
+              <span style={{ color: "#06164F" }}>Tech.</span>{" "}
 
-    <span
-      style={{
-        color: "#D68A2E",
-      }}
-    >
-      ಹರಟೆ
-    </span>{" "}
+              <span
+                style={{
+                  color: "#D68A2E",
+                }}
+              >
+                ಹರಟೆ
+              </span>{" "}
 
-    <span
-      style={{
-        color: "#06164F",
-      }}
-    >
-      ಭಾಗವಹಿಸುವವರ ಮಾತು
-    </span>
-  </h2>
-</div>
+              <span
+                style={{
+                  color: "#06164F",
+                }}
+              >
+                ಭಾಗವಹಿಸಿದವರ ಮಾತು
+              </span>
+            </h2>
+          </div>
           {/* Cards area */}
           <div style={{ width: "100%", maxWidth: 1250, marginTop: 40 }}>
             {!isMobile ? (
@@ -181,91 +213,91 @@ function VideoTestimonials({ showCTA = false }) {
                 })}
               </div>
             ) : (
-             <div
-  className="w-full flex items-center justify-center"
-  style={{
-    gap: 8,
-    padding: "0 4px",
-  }}
->
-  {/* Left Button */}
-  <button
-    onClick={handleMobilePrev}
-    className="flex items-center justify-center bg-white rounded-full shadow-sm"
-    style={{
-      width: 34,
-      height: 34,
-      flexShrink: 0,
-    }}
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-4 h-4"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-    >
-      <path
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M15 19l-7-7 7-7"
-      />
-    </svg>
-  </button>
+              <div
+                className="w-full flex items-center justify-center"
+                style={{
+                  gap: 8,
+                  padding: "0 4px",
+                }}
+              >
+                {/* Left Button */}
+                <button
+                  onClick={handleMobilePrev}
+                  className="flex items-center justify-center bg-white rounded-full shadow-sm"
+                  style={{
+                    width: 34,
+                    height: 34,
+                    flexShrink: 0,
+                  }}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </button>
 
-  {/* Card */}
-  <div
-    style={{
-      width: "78vw",
-      maxWidth: 320,
-      borderRadius: 22,
-      overflow: "hidden",
-      boxShadow: "0 10px 30px rgba(0,0,0,0.12)",
-      background: "#fff",
-      flexShrink: 0,
-    }}
-    onClick={() => openModal(videos[currentMobileIndex].id)}
-  >
-    <div
-      style={{
-        aspectRatio: "9/16",
-      }}
-    >
-      <video
-        ref={videoRefs[videos[currentMobileIndex].id]}
-        src={videos[currentMobileIndex].src}
-        className="w-full h-full object-cover"
-      />
-    </div>
-  </div>
+                {/* Card */}
+                <div
+                  style={{
+                    width: "78vw",
+                    maxWidth: 320,
+                    borderRadius: 22,
+                    overflow: "hidden",
+                    boxShadow: "0 10px 30px rgba(0,0,0,0.12)",
+                    background: "#fff",
+                    flexShrink: 0,
+                  }}
+                  onClick={() => openModal(videos[currentMobileIndex].id)}
+                >
+                  <div
+                    style={{
+                      aspectRatio: "9/16",
+                    }}
+                  >
+                    <video
+                      ref={videoRefs[videos[currentMobileIndex].id]}
+                      src={videos[currentMobileIndex].src}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
 
-  {/* Right Button */}
-  <button
-    onClick={handleMobileNext}
-    className="flex items-center justify-center bg-white rounded-full shadow-sm"
-    style={{
-      width: 34,
-      height: 34,
-      flexShrink: 0,
-    }}
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-4 h-4"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-    >
-      <path
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M9 5l7 7-7 7"
-      />
-    </svg>
-  </button>
-</div>
+                {/* Right Button */}
+                <button
+                  onClick={handleMobileNext}
+                  className="flex items-center justify-center bg-white rounded-full shadow-sm"
+                  style={{
+                    width: 34,
+                    height: 34,
+                    flexShrink: 0,
+                  }}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </button>
+              </div>
             )}
           </div>
 

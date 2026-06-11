@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import img1 from "./Image/apr1.webp";
 import img2 from "./Image/apr2.webp";
 import img3 from "./Image/apr3.webp";
-import img4 from "./Image/Tech_Harate_Jun.jpeg";
+import img4 from "./Image/techharatemay.jpeg";
 import "./Details.css";
 
 const Details = () => {
@@ -13,6 +13,20 @@ const Details = () => {
   const [openEventId, setOpenEventId] = useState(null);
 
   const previousEvents = [
+    {
+      id: 5,
+      date: "23",
+      month: "MAY",
+      weekday: "SAT",
+      title: "End-to-End DevOps CI/CD Pipeline with Automation",
+      description: [
+        "Guest Leader Talk: Daily Productivity Hack at Workplace using AI Flows",
+        "Networking Session",
+      ],
+      time: "9:30 AM – 12:45 PM",
+      location: "Jayanagar, Bengaluru",
+      image: img1,
+    },
     {
       id: 1,
       date: "18",
@@ -161,6 +175,58 @@ const Details = () => {
           </div>
         </div>
 
+        {/* UPCOMING VIEW 2 */}
+        {/*{activeTab === "upcoming" && (
+        <div className="relative max-w-5xl w-full mx-auto mt-8 overflow-hidden rounded-[32px] border border-[#E7E5E4] bg-white shadow-[0_10px_40px_rgba(15,23,42,0.06)]">
+
+          
+          <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-[#D68A2E]/10 blur-3xl rounded-full pointer-events-none"></div>
+
+          <div className="relative z-10 px-6 sm:px-10 py-12 sm:py-16 text-center">
+
+            
+            <h2 className="text-[30px] sm:text-[44px] md:text-[56px] font-bold leading-[1.05] tracking-[-2px] text-[#0F172A] max-w-4xl mx-auto">
+              Stay tuned for our{" "}
+              <span className="text-[#D68A2E]">
+                upcoming events
+              </span>
+            </h2>
+
+           
+            <p className="mt-6 text-[15px] sm:text-[18px] leading-8 text-[#64748B] max-w-2xl mx-auto">
+              We’re preparing more hands-on workshops, expert talks,
+              networking meetups, and practical sessions for Kannada IT professionals.
+            </p>
+            
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+
+               
+              <button
+                type="button"
+                onClick={() =>
+                  window.open(
+                    "https://chat.whatsapp.com/",
+                    "_blank"
+                  )
+                }
+                className="bg-[rgb(4,27,63)] hover:bg-[#102B63] text-white px-8 py-4 rounded-2xl font-semibold text-base transition-all duration-300 hover:scale-105 shadow-md"
+              >
+                Join Community →
+              </button>
+              
+              <button
+                type="button"
+                onClick={() => setActiveTab("previous")}
+                className="border border-gray-300 hover:border-[#D68A2E] hover:text-[#D68A2E] px-8 py-4 rounded-2xl font-semibold text-base text-[#111827] transition-all duration-300"
+              >
+                View Previous Events
+              </button>
+
+            </div>
+          </div>
+        </div>
+      )} */}
+
         {/* UPCOMING VIEW */}
         {activeTab === "upcoming" && (
           <div className="relative max-w-6xl w-full mx-auto mt-6 bg-white rounded-[26px] shadow-[0_6px_25px_rgba(0,0,0,0.08)] overflow-hidden border border-gray-100 px-3 py-3">
@@ -243,19 +309,15 @@ const Details = () => {
                         <span className="font-semibold text-black">
                           Topic:
                         </span>{" "}
-                        How to Avoid Layoffs in 90 Days
+                        Agile Careers in the AI & Cloud Era
                       </p>
 
                       <p className="text-sm">
-                        – By Gaurav Kamath
+                        – By Maharudrappa
                       </p>
 
                       <p className="text-sm">
-                        Founder, MicroDegree
-                      </p>
-
-                      <p className="text-sm ">
-                        10+ Years of Industry Experience
+                        Release Train Engineer (RTE)
                       </p>
 
                     </div>
@@ -292,11 +354,11 @@ const Details = () => {
                   {/* Divider */}
                   <div className="border-t border-gray-200 my-3"></div>
 
-                  {/* Networking */}
+                  {/* Workshop 2 */}
                   <div>
 
                     <h3 className="text-base font-bold text-[#111827] flex items-center gap-2">
-                      🛠 Hands On Workshop 1
+                      🛠 Hands On Workshop 2
                     </h3>
 
                     <div className="space-y-1 text-gray-700">
@@ -333,7 +395,7 @@ const Details = () => {
                     </h2>
 
                     <p className="text-gray-500 text-xs mt-1">
-                      9:30 AM – 12:45 PM
+                      9:30 AM – 03:30 PM
                     </p>
 
                   </div>
@@ -343,13 +405,13 @@ const Details = () => {
                     type="button"
                     onClick={() =>
                       window.open(
-                        "https://tally.so/r/xXa4E9",
+                        "https://tally.so/r/5BGPJd",
                         "_blank"
                       )
                     }
                     className="bg-[rgb(4,27,63)] hover:bg-[#1E3A8A] transition-all duration-300 text-white text-lg font-semibold px-10 py-4 rounded-xl shadow-md hover:scale-105"
                   >
-                    Register Now →
+                    Join Community →
                   </button>
 
                 </div>
@@ -360,16 +422,16 @@ const Details = () => {
         )}
 
         {activeTab === "previous" && (
-          <section className="mt-8 relative overflow-hidden rounded-[30px] px-5 sm:px-7 md:px-8 py-6 sm:py-7 md:py-8 shadow-[0_10px_35px_rgba(15,23,42,0.04)] border border-gray-200/60 w-full max-w-7xl mx-auto inner-card">
+          <section className="mt-6 relative overflow-hidden rounded-[24px] px-4 sm:px-5 md:px-6 py-4 sm:py-5 shadow-[0_10px_35px_rgba(15,23,42,0.04)] border border-gray-200/60 w-full max-w-7xl mx-auto inner-card">
 
             <div className="w-full relative z-10">
 
               {/* HEADER */}
-              <header className="mb-6 flex items-center justify-between">
+              <header className="mb-3 flex items-center justify-between">
 
                 <div>
 
-                  <p className="text-[14px] sm:text-[12px] font-bold tracking-[0.30em] text-[#1D4ED8] uppercase mb-2">
+                  <p className="text-[11px] font-bold tracking-[0.30em] text-[#1D4ED8] uppercase">
                     Previous Events
                   </p>
 
@@ -378,7 +440,7 @@ const Details = () => {
               </header>
 
               {/* EVENT LIST */}
-              <div className="space-y-4">
+              <div className="space-y-2.5">
 
                 {previousEvents.map((event) => {
 
@@ -388,7 +450,7 @@ const Details = () => {
 
                     <div
                       key={event.id}
-                      className={`group rounded-[28px] inner-card border border-gray-200/80 shadow-[0_18px_45px_rgba(15,23,42,0.04)] transition-all duration-300 ease-out hover:shadow-[0_22px_60px_rgba(15,23,42,0.08)] hover:border-gray-300/80 ${isOpen
+                      className={`group rounded-[20px] inner-card border border-gray-200/80 shadow-[0_18px_45px_rgba(15,23,42,0.04)] transition-all duration-300 ease-out hover:shadow-[0_22px_60px_rgba(15,23,42,0.08)] hover:border-gray-300/80 ${isOpen
                         ? "ring-1 ring-[#ff7a00]/40 border-[#ff7a00]/50"
                         : ""
                         }`}
@@ -398,23 +460,23 @@ const Details = () => {
                       <button
                         type="button"
                         onClick={() => handleToggleEvent(event.id)}
-                        className="w-full flex items-start gap-3 sm:gap-4 px-4 sm:px-5 py-4 text-left"
+                        className="w-full flex items-start gap-2.5 sm:gap-3 px-3 sm:px-4 py-2.5 text-left"
                       >
 
                         {/* DATE BADGE */}
                         <div className="flex-shrink-0">
 
-                          <div className="rounded-[24px] border border-gray-200 bg-[#1E293B] px-4 py-4 text-center shadow-sm min-w-[82px]">
+                          <div className="rounded-[16px] border border-gray-200 bg-[#1E293B] px-2.5 py-2 text-center shadow-sm min-w-[64px]">
 
-                            <p className="text-[10px] uppercase tracking-[0.18em] text-white mb-1">
+                            <p className="text-[8px] uppercase tracking-[0.14em] text-white">
                               {event.month}
                             </p>
 
-                            <p className="text-2xl font-bold text-[#FF7A00] leading-none">
+                            <p className="text-lg font-bold text-[#FF7A00] leading-none">
                               {event.date}
                             </p>
 
-                            <p className="mt-1 text-[10px] font-medium text-white uppercase tracking-[0.14em]">
+                            <p className="text-[8px] font-medium text-white uppercase tracking-[0.12em]">
                               {event.weekday}
                             </p>
 
@@ -423,24 +485,24 @@ const Details = () => {
                         </div>
 
                         {/* CONTENT */}
-                        <div className="flex-1 min-w-0 pt-1">
+                        <div className="flex-1 min-w-0">
 
                           {/* TITLE + ARROW */}
-                          <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-start justify-between gap-2">
 
                             <div className="flex-1">
 
-                              <h4 className="text-base sm:text-xl font-semibold text-[#111827] leading-snug">
+                              <h4 className="text-sm sm:text-base font-semibold text-[#111827] leading-snug">
                                 {event.title}
                               </h4>
 
                             </div>
 
                             {/* ARROW */}
-                            <div className="flex-shrink-0 pt-1">
+                            <div className="flex-shrink-0">
 
                               <span
-                                className={`inline-flex h-7 w-7 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm transition-all duration-300 ${isOpen
+                                className={`inline-flex h-6 w-6 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm transition-all duration-300 ${isOpen
                                   ? "rotate-90 bg-[#FFF4EB] text-[#FF7A00] border-[#FFB273]"
                                   : "text-gray-500"
                                   }`}
@@ -466,16 +528,16 @@ const Details = () => {
                           </div>
 
                           {/* META */}
-                          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-600">
+                          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-600">
 
                             {/* TIME */}
-                            <span className="inline-flex items-center gap-2">
+                            <span className="inline-flex items-center gap-1.5">
 
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 viewBox="0 0 20 20"
                                 fill="currentColor"
-                                className="h-4 w-4 text-[#FF7A00]"
+                                className="h-3.5 w-3.5 text-[#FF7A00]"
                               >
                                 <path
                                   fillRule="evenodd"
@@ -489,13 +551,13 @@ const Details = () => {
                             </span>
 
                             {/* LOCATION */}
-                            <span className="inline-flex items-center gap-2">
+                            <span className="inline-flex items-center gap-1.5">
 
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 viewBox="0 0 20 20"
                                 fill="currentColor"
-                                className="h-4 w-4 text-[#2563EB]"
+                                className="h-3.5 w-3.5 text-[#2563EB]"
                               >
                                 <path
                                   fillRule="evenodd"
@@ -516,8 +578,8 @@ const Details = () => {
 
                       {/* EXPANDED CONTENT */}
                       <div
-                        className={`grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-6 px-5 pb-5 overflow-hidden transition-all duration-300 ${isOpen
-                          ? "max-h-[900px] opacity-100"
+                        className={`grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-4 px-3 sm:px-4 pb-3 overflow-hidden transition-all duration-300 ${isOpen
+                          ? "max-h-[600px] opacity-100"
                           : "max-h-0 opacity-0 pointer-events-none"
                           }`}
                       >
@@ -525,18 +587,18 @@ const Details = () => {
                         {/* LEFT */}
                         <div>
 
-                          <ul className="space-y-3 text-gray-700 leading-relaxed pt-2">
+                          <ul className="space-y-1.5 text-gray-700 leading-snug pt-1">
 
                             {event.description.map((bullet) => (
 
                               <li
                                 key={bullet}
-                                className="flex items-start gap-3"
+                                className="flex items-start gap-2"
                               >
 
-                                <span className="mt-2 h-2 w-2 rounded-full bg-[#FF7A00]" />
+                                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#FF7A00] flex-shrink-0" />
 
-                                <span className="text-sm sm:text-base">
+                                <span className="text-xs sm:text-sm">
                                   {bullet}
                                 </span>
 
@@ -549,7 +611,7 @@ const Details = () => {
                         </div>
 
                         {/* IMAGE */}
-                        <div className="relative overflow-hidden rounded-[24px] min-h-[240px]">
+                        <div className="relative overflow-hidden rounded-[16px] min-h-[160px] max-h-[200px]">
 
                           <img
                             src={event.image}

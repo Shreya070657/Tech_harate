@@ -104,9 +104,9 @@ function Footer() {
                     Become a Contributor
                   </a>
 
-                  <a href="#webinar" className="text-sm text-gray-400 block hover:text-white transition">
+                  {/* <a href="#webinar" className="text-sm text-gray-400 block hover:text-white transition">
                     Online webinar
-                  </a>
+                  </a> */}
 
                   <a href="https://www.microdegree.work/it-salary-growth-calculator" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-400 block hover:text-white transition">
                     Salary Calculator

@@ -1,10 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import heroBackground from "./Image/Hero_background.png";
 import logo from "./Image/MicroDegree.png";
-
 export default function Hero2() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isContributeHovered, setIsContributeHovered] = useState(false);
+  const [isResourcesHovered, setIsResourcesHovered] = useState(false);
+  const [isHamburgerHovered, setIsHamburgerHovered] = useState(false);
+  const [hoveredItemIndex, setHoveredItemIndex] = useState(null);
 
   const containerRef = useRef(null);
 
@@ -45,16 +48,31 @@ export default function Hero2() {
         /* BANNER */
 
         .banner-container {
-    padding: 6px 0 !important;
-  }
-  .banner-text {
-    font-size: 18px;
-    font-weight: 600;
-    padding: 2px 4px;
-    text-align: center;
-    width: 100%;
-    justify-content: center;
-  }
+          padding: 6px 0 !important;
+        }
+        .banner-text {
+          font-size: 18px;
+          font-weight: 600;
+          padding: 2px 4px;
+          text-align: center;
+          width: 100%;
+          justify-content: center;
+        }
+
+        .newsletter-hint {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-top: 12px;
+          font-size: 13px;
+          color: #6b7280; /* or your muted text color */
+          justify-content: center;
+        }
+
+        .newsletter-hint svg {
+          color: #c94f0c; /* your brand orange */
+          flex-shrink: 0;
+        }
 
 
         @media (max-width: 768px) {
@@ -220,7 +238,7 @@ export default function Hero2() {
 
       {/* NAVBAR */}
 
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-50" ref={containerRef}>
 
         <div className="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4 overflow-visible">
 
@@ -304,109 +322,238 @@ export default function Hero2() {
 
             <a
               href="https://tally.so/r/Bz2BrN" target="_blank" rel="noopener noreferrer"
+              onMouseEnter={() => setIsContributeHovered(true)}
+              onMouseLeave={() => setIsContributeHovered(false)}
               style={{
                 textDecoration: "none",
                 display: "inline-flex",
                 alignItems: "center",
-                padding: "6px 12px",
-                border: "1.5px solid #e07b39",
+                gap: "6px",
+                padding: "8px 18px",
+                border: "none",
                 borderRadius: "999px",
-                background: "#ffffff",
+                background: isContributeHovered ? "#041b3f" : "#e8f0fe",
+                color: isContributeHovered ? "#ffffff" : "#041b3f",
+                fontSize: "clamp(14px, 1.2vw, 16px)",
+                fontWeight: 700,
+                fontFamily: "'Inter', sans-serif",
                 cursor: "pointer",
+                whiteSpace: "nowrap",
+                transition: "background 0.18s, color 0.18s, box-shadow 0.18s",
+                boxShadow: isContributeHovered ? "0 2px 10px rgba(26, 86, 219, 0.2)" : "none",
               }}
             >
 
-              <span className="nav-btn-label" style={{ fontSize: "clamp(14px, 1.2vw, 16px)", fontWeight: 700, color: "#1a1a6e", fontFamily: "'Sora', sans-serif" }}>
-                Contribute
+              <span className="nav-btn-label" style={{ color: "inherit", fontFamily: "inherit", fontWeight: "inherit" }}>
+                Apply as a Contributor
               </span>
 
             </a>
 
             {/* RESOURCES */}
 
-            <div className="relative" ref={containerRef}>
+            <div className="relative">
 
+              {/* DESKTOP BUTTON */}
               <button
                 type="button"
                 onClick={() => setIsOpen((v) => !v)}
+                onMouseEnter={() => setIsResourcesHovered(true)}
+                onMouseLeave={() => setIsResourcesHovered(false)}
                 aria-haspopup="menu"
                 aria-expanded={isOpen}
-                className=""
+                className="hidden md:inline-flex"
                 style={{
-                  display: "inline-flex",
                   alignItems: "center",
-                  gap: "4px",
-                  padding: "6px 12px",
-                  border: "1.5px solid #e07b39",
+                  gap: "6px",
+                  padding: "8px 18px",
+                  border: "none",
                   borderRadius: "999px",
-                  background: "#ffffff",
+                  background: isResourcesHovered ? "#041b3f" : "#e8f0fe",
+                  color: isResourcesHovered ? "#ffffff" : "#041b3f",
+                  fontSize: "clamp(14px, 1.2vw, 16px)",
+                  fontWeight: 700,
+                  fontFamily: "'Inter', sans-serif",
                   cursor: "pointer",
+                  whiteSpace: "nowrap",
+                  transition: "background 0.18s, color 0.18s, box-shadow 0.18s",
+                  boxShadow: isResourcesHovered ? "0 2px 10px rgba(26, 86, 219, 0.2)" : "none",
                 }}
               >
 
-                <span className="nav-btn-label" style={{ fontSize: "clamp(14px, 1.2vw, 16px)", fontWeight: 700, color: "#1a1a6e", fontFamily: "'Sora', sans-serif" }}>
+                <span className="nav-btn-label" style={{ color: "inherit", fontFamily: "inherit", fontWeight: "inherit" }}>
                   Resources
                 </span>
 
-                <span
-                  className={`chevron ${isOpen ? "open" : ""
-                    }`}
-                  aria-hidden="true"
-                >
-
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    className="h-4 w-4"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-
-                </span>
+                <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"
+                  style={{ transition: "transform 0.2s", transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}>
+                  <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+                </svg>
 
               </button>
 
-              {/* DROPDOWN */}
-
-              <div
-                role="menu"
-                className={`dropdown-panel ${isOpen ? "open" : ""
-                  }`}
-                aria-hidden={!isOpen}
+              {/* MOBILE HAMBURGER BUTTON */}
+              <button
+                type="button"
+                onClick={() => setIsOpen((v) => !v)}
+                onMouseEnter={() => setIsHamburgerHovered(true)}
+                onMouseLeave={() => setIsHamburgerHovered(false)}
+                aria-haspopup="menu"
+                aria-expanded={isOpen}
+                className="inline-flex md:hidden"
+                style={{
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: "8px 12px",
+                  border: "none",
+                  borderRadius: "999px",
+                  background: isHamburgerHovered ? "#041b3f" : "#e8f0fe",
+                  color: isHamburgerHovered ? "#ffffff" : "#041b3f",
+                  cursor: "pointer",
+                  transition: "background 0.18s, color 0.18s, box-shadow 0.18s",
+                  boxShadow: isHamburgerHovered ? "0 2px 10px rgba(4, 27, 63, 0.2)" : "none",
+                }}
               >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  {isOpen ? (
+                    <>
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </>
+                  ) : (
+                    <>
+                      <line x1="3" y1="12" x2="21" y2="12" />
+                      <line x1="3" y1="6" x2="21" y2="6" />
+                      <line x1="3" y1="18" x2="21" y2="18" />
+                    </>
+                  )}
+                </svg>
+              </button>
 
-                <a
-                  href="https://www.microdegree.work/it-salary-growth-calculator"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="dropdown-item"
-                  role="menuitem"
+              {/* DROPDOWN */}
+              {isOpen && (
+                <div
+                  role="menu"
+                  style={{
+                    position: "absolute",
+                    top: "calc(100% + 8px)",
+                    right: 0,
+                    background: "#ffffff",
+                    border: "0.5px solid #d1d5db",
+                    borderRadius: "12px",
+                    boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
+                    minWidth: "235px",
+                    zIndex: 100,
+                    overflow: "hidden",
+                    animation: "popIn 0.15s ease",
+                  }}
                 >
-                  Salary Calculators
-                </a>
 
-                <a
-                  href="https://www.microdegree.work/blog"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="dropdown-item"
-                  role="menuitem"
-                >
-                  Blogs
-                </a>
+                  <a
+                    href="https://www.microdegree.work/it-salary-growth-calculator"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "10px",
+                      padding: "12px 16px",
+                      textDecoration: "none",
+                      color: "#041b3f",
+                      fontSize: 13,
+                      fontWeight: 500,
+                      borderBottom: "0.5px solid #f0f0f0",
+                      transition: "background 0.15s",
+                      background: hoveredItemIndex === 0 ? "#e8f0fe" : "transparent"
+                    }}
+                    onMouseEnter={() => setHoveredItemIndex(0)}
+                    onMouseLeave={() => setHoveredItemIndex(null)}
+                    role="menuitem"
+                  >
+                    <div
+                      style={{
+                        width: 30,
+                        height: 30,
+                        borderRadius: 7,
+                        background: "#e8f0fe",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 15,
+                        flexShrink: 0,
+                        color: "#041b3f",
+                      }}
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+                        <line x1="8" y1="6" x2="16" y2="6" />
+                        <line x1="16" y1="14" x2="16" y2="18" />
+                        <path d="M16 10h.01" />
+                        <path d="M12 10h.01" />
+                        <path d="M8 10h.01" />
+                        <path d="M12 14h.01" />
+                        <path d="M8 14h.01" />
+                        <path d="M12 18h.01" />
+                        <path d="M8 18h.01" />
+                      </svg>
+                    </div>
+                    Salary Calculators
+                  </a>
 
-              </div>
+                  <a
+                    href="https://www.microdegree.work/blog"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "10px",
+                      padding: "12px 16px",
+                      textDecoration: "none",
+                      color: "#041b3f",
+                      fontSize: 13,
+                      fontWeight: 500,
+                      transition: "background 0.15s",
+                      background: hoveredItemIndex === 1 ? "#e8f0fe" : "transparent"
+                    }}
+                    onMouseEnter={() => setHoveredItemIndex(1)}
+                    onMouseLeave={() => setHoveredItemIndex(null)}
+                    role="menuitem"
+                  >
+                    <div
+                      style={{
+                        width: 30,
+                        height: 30,
+                        borderRadius: 7,
+                        background: "#e8f0fe",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 15,
+                        flexShrink: 0,
+                        color: "#041b3f",
+                      }}
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                        <polyline points="10 9 9 9 8 9" />
+                      </svg>
+                    </div>
+                    Blogs
+                  </a>
+
+                </div>
+              )}
 
             </div>
 
           </div>
 
         </div>
+
 
       </header>
 
@@ -446,7 +593,7 @@ export default function Hero2() {
           </span>
 
           <a
-            href="https://tally.so/r/xXa4E9"
+            href="https://tally.so/r/5BGPJd"
             target="_blank"
             rel="noopener noreferrer"
             className="font-bold"
@@ -455,7 +602,7 @@ export default function Hero2() {
               fontFamily: "'Inter', sans-serif",
             }}
           >
-            Register Now →
+            Join Community →
           </a>
 
         </p>
@@ -523,7 +670,7 @@ export default function Hero2() {
                 color: "rgb(10, 38, 82)",
               }}
             >
-              ಕನ್ನಡದ First
+              ಕನ್ನಡಿಗರ
             </span>
 
             <span
@@ -575,17 +722,17 @@ export default function Hero2() {
               type="button"
               onClick={() =>
                 window.open(
-                  "https://tally.so/r/xXa4E9",
+                  "https://tally.so/r/5BGPJd",
                   "_blank"
                 )
               }
-              className="bg-[rgb(4,27,63)] hover:bg-[#1E3A8A] transition-all duration-300 text-white font-semibold px-6 sm:px-8 py-3 rounded-2xl shadow-md hover:scale-105"
+              className="bg-[rgb(4,27,63)] hover:bg-[#1E3A8A] transition-all duration-300 text-white font-semibold px-6 sm:px-8 py-3 rounded-3xl shadow-md hover:scale-105"
               style={{
                 fontSize: "clamp(14px, 1.5vw, 18px)",
                 fontFamily: "'Inter', sans-serif",
               }}
             >
-              Register For Free
+              Join Our Community
             </button>
 
             <a
@@ -626,6 +773,16 @@ export default function Hero2() {
             </a>
 
           </div>
+
+          {/* ✅ Add this newsletter hint */}
+          <p className="newsletter-hint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth="2">
+              <rect x="2" y="6" width="20" height="16" rx="2" />
+              <path d="m2 7 10 7 10-7" />
+            </svg>
+            Get updates on Tech Harate, careers, webinars & free resources — straight to your inbox.
+          </p>
 
         </div>
 
