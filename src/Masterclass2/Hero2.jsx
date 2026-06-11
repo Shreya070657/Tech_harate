@@ -781,7 +781,7 @@ export default function Hero2() {
               <rect x="2" y="6" width="20" height="16" rx="2" />
               <path d="m2 7 10 7 10-7" />
             </svg>
-            Get updates on Tech Harate, careers, webinars & free resources — straight to your inbox.
+            Get updates on Meet Ups, Tech News, careers, webinars & free resources — straight to your inbox.
           </p>
 
         </div>

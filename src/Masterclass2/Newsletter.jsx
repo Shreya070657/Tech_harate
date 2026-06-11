@@ -42,7 +42,7 @@ const Newsletter = () => {
           }}
           onClick={handleSubscribe}
         >
-          SUBSCRIBE NOW
+          Join Our Community
         </button>
 
       </div>
