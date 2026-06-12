@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import heroBackground from "./Image/Hero_background.png";
+import heroBackgroundMob from "./Image/Hero_Back_Mob.jpg";
+import heroBackgroundIPad from "./Image/Background_iPad.png";
 import logo from "./Image/MicroDegree.png";
 export default function Hero2() {
   const [isOpen, setIsOpen] = useState(false);
@@ -78,18 +80,54 @@ export default function Hero2() {
         @media (max-width: 768px) {
 
           .banner-text {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: unset;
+            padding: 6px 12px;
+            line-height: 1.6;
+          }
 
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-
-            padding: 8px 12px;
+          .banner-text span,
+          .banner-text a {
+            white-space: normal;
+            word-break: break-word;
           }
 
           .banner-container {
-            padding: 6px 6px;
+            padding: 8px 8px;
+          }
+        }
+
+        /* ── IPAD BANNER FIX (769px – 1024px) ── */
+        @media (min-width: 769px) and (max-width: 1024px) {
+
+          .banner-text {
+            font-size: 15px;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: unset;
+            padding: 6px 16px;
+            line-height: 1.6;
+          }
+
+          .banner-text span,
+          .banner-text a {
+            white-space: normal;
+            word-break: break-word;
+          }
+
+          .banner-container {
+            padding: 6px 12px;
           }
         }
         .nav-right-wrapper {
@@ -226,11 +264,21 @@ export default function Hero2() {
         /* ── MOBILE HERO BACKGROUND FIX ── */
         @media (max-width: 768px) {
           .hero-section {
-            background-size: 100% auto !important;
-            background-position: bottom center !important;
+            background-image: linear-gradient(rgba(245,237,224,0.75), rgba(245,237,224,0.45)), url(${heroBackgroundMob}) !important;
+            background-size: cover !important;
+            background-position: center !important;
             background-color: #fdf6ec !important;
             min-height: unset !important;
             padding-bottom: calc(100vw * 0.02) !important;
+          }
+        }
+
+        /* ── IPAD HERO BACKGROUND (769px – 1024px) ── */
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .hero-section {
+            background-image: linear-gradient(rgba(245,237,224,0.60), rgba(245,237,224,0.35)), url(${heroBackgroundIPad}) !important;
+            background-size: cover !important;
+            background-position: center !important;
           }
         }
 
@@ -593,7 +641,7 @@ export default function Hero2() {
           </span>
 
           <a
-            href="https://tally.so/r/5BGPJd"
+            href="https://tally.so/r/xXa4E9"
             target="_blank"
             rel="noopener noreferrer"
             className="font-bold"
@@ -722,7 +770,7 @@ export default function Hero2() {
               type="button"
               onClick={() =>
                 window.open(
-                  "https://tally.so/r/5BGPJd",
+                  "https://tally.so/r/xXa4E9",
                   "_blank"
                 )
               }

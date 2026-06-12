@@ -405,7 +405,7 @@ const Details = () => {
                     type="button"
                     onClick={() =>
                       window.open(
-                        "https://tally.so/r/5BGPJd",
+                        "https://tally.so/r/xXa4E9",
                         "_blank"
                       )
                     }

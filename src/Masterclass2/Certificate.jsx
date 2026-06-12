@@ -85,7 +85,7 @@ const Certificate = () => {
           </p>
 
           <a
-            href="https://tally.so/r/dWkYZd"
+            href="https://tally.so/r/xXa4E9"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center bg-[#041B3F] hover:bg-[#1E3A8A] transition-all duration-300 text-white text-lg font-semibold px-10 py-5 rounded-full shadow-[0_15px_35px_rgba(29,78,216,0.20)] hover:scale-105"

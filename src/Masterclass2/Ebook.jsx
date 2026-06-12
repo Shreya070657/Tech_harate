@@ -8,17 +8,17 @@ const ebooks = [
   {
     id: 1,
     image: Ebookbg2,
-    file: '/Ebooks/restart-career.pdf',
+    file: '/Ebook/restart-career.pdf',
   },
   {
     id: 2,
     image: Ebookbg1,
-    file: '/Ebooks/100-applications.pdf',
+    file: '/Ebook/100-applications.pdf',
   },
   {
     id: 3,
     image: Ebookbg3,
-    file: '/Ebooks/survive-IT.pdf',
+    file: '/Ebook/survive-IT.pdf',
   },
 ];
 
