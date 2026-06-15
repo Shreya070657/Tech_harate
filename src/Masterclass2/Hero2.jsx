@@ -292,7 +292,7 @@ export default function Hero2() {
 
           {/* LOGO */}
 
-          <a href="/" className="flex flex-col items-start">
+          <a href="/" className="flex flex-col items-start ml-5 md:ml-0">
 
             <div
               style={{
@@ -369,30 +369,34 @@ export default function Hero2() {
             {/* CONTRIBUTE BUTTON */}
 
             <a
-              href="https://tally.so/r/Bz2BrN" target="_blank" rel="noopener noreferrer"
-              onMouseEnter={() => setIsContributeHovered(true)}
-              onMouseLeave={() => setIsContributeHovered(false)}
-              style={{
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                padding: "8px 18px",
-                border: "none",
-                borderRadius: "999px",
-                background: isContributeHovered ? "#041b3f" : "#e8f0fe",
-                color: isContributeHovered ? "#ffffff" : "#041b3f",
-                fontSize: "clamp(14px, 1.2vw, 16px)",
-                fontWeight: 700,
-                fontFamily: "'Inter', sans-serif",
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-                transition: "background 0.18s, color 0.18s, box-shadow 0.18s",
-                boxShadow: isContributeHovered ? "0 2px 10px rgba(26, 86, 219, 0.2)" : "none",
-              }}
-            >
+            href="https://tally.so/r/Bz2BrN"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex"
+            onMouseEnter={() => setIsContributeHovered(true)}
+            onMouseLeave={() => setIsContributeHovered(false)}
+            style={{
+              textDecoration: "none",
+              alignItems: "center",
+              gap: "6px",
+              padding: "8px 18px",
+              border: "none",
+              borderRadius: "999px",
+              background: isContributeHovered ? "#041b3f" : "#e8f0fe",
+              color: isContributeHovered ? "#ffffff" : "#041b3f",
+              fontSize: "clamp(14px, 1.2vw, 16px)",
+              fontWeight: 700,
+              fontFamily: "'Inter', sans-serif",
+              cursor: "pointer",
+              whiteSpace: "nowrap",
+              transition: "background 0.18s, color 0.18s, box-shadow 0.18s",
+              boxShadow: isContributeHovered
+                ? "0 2px 10px rgba(26, 86, 219, 0.2)"
+                : "none",
+            }}
+          >
 
-              <span className="nav-btn-label" style={{ color: "inherit", fontFamily: "inherit", fontWeight: "inherit" }}>
+              <span className="nav-btn-label hidden md:flex" style={{ color: "inherit", fontFamily: "inherit", fontWeight: "inherit" }}>
                 Apply as a Contributor
               </span>
 
@@ -498,7 +502,7 @@ export default function Hero2() {
                 >
 
                   <a
-                    href="https://www.microdegree.work/it-salary-growth-calculator"
+                    href="https://tally.so/r/Bz2BrN"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -515,6 +519,51 @@ export default function Hero2() {
                       background: hoveredItemIndex === 0 ? "#e8f0fe" : "transparent"
                     }}
                     onMouseEnter={() => setHoveredItemIndex(0)}
+                    onMouseLeave={() => setHoveredItemIndex(null)}
+                    role="menuitem"
+                  >
+                    <div
+                      style={{
+                        width: 30,
+                        height: 30,
+                        borderRadius: 7,
+                        background: "#e8f0fe",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 15,
+                        flexShrink: 0,
+                        color: "#041b3f",
+                      }}
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                      </svg>
+                    </div>
+                    Apply as a Contributor
+                  </a>
+
+                  <a
+                    href="https://www.microdegree.work/it-salary-growth-calculator"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "10px",
+                      padding: "12px 16px",
+                      textDecoration: "none",
+                      color: "#041b3f",
+                      fontSize: 13,
+                      fontWeight: 500,
+                      borderBottom: "0.5px solid #f0f0f0",
+                      transition: "background 0.15s",
+                      background: hoveredItemIndex === 1 ? "#e8f0fe" : "transparent"
+                    }}
+                    onMouseEnter={() => setHoveredItemIndex(1)}
                     onMouseLeave={() => setHoveredItemIndex(null)}
                     role="menuitem"
                   >
@@ -562,9 +611,9 @@ export default function Hero2() {
                       fontSize: 13,
                       fontWeight: 500,
                       transition: "background 0.15s",
-                      background: hoveredItemIndex === 1 ? "#e8f0fe" : "transparent"
+                      background: hoveredItemIndex === 2 ? "#e8f0fe" : "transparent"
                     }}
-                    onMouseEnter={() => setHoveredItemIndex(1)}
+                    onMouseEnter={() => setHoveredItemIndex(2)}
                     onMouseLeave={() => setHoveredItemIndex(null)}
                     role="menuitem"
                   >
