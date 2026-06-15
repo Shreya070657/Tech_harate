@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import ReviewImage from "./Image/ReviewImage.png";
+import ReviewBackMob from "./Image/Review_Back_Mob.jpg";
 
 const reviews = [
   {
@@ -158,6 +159,14 @@ const Reviews = () => {
           background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 100%);
         }
 
+        /* Mobile: height reduced so it doesn't fade too much */
+        @media (max-width: 639px) {
+          .reviews-section::before,
+          .reviews-section::after {
+            height: 75px;
+          }
+        }
+
         /* ensure content sits above the fades */
         .reviews-inner {
           position: relative;
@@ -168,18 +177,20 @@ const Reviews = () => {
       `}</style>
 
       <section
-        className="w-95% py-10 sm:py-16 lg:py-26 px-5 bg-white overflow-hidden reviews-section"
+        className="w-95% pt-[180px] pb-10 sm:py-16 lg:py-26 px-5 bg-white overflow-hidden reviews-section"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.55)), url(${ReviewImage})`,
-          backgroundSize: "110% 100%",
-          backgroundPosition: "top 125% left 95%",
+          backgroundImage: slidesToShow === 1
+            ? `linear-gradient(rgba(255,248,238,0.48), rgba(255,248,238,0.48)), url(${ReviewBackMob})`
+            : `linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.55)), url(${ReviewImage})`,
+          backgroundSize: slidesToShow === 1 ? "cover" : "110% 100%",
+          backgroundPosition: slidesToShow === 1 ? "top center" : "top 125% left 95%",
           backgroundRepeat: "no-repeat",
         }}
       >
         <div className="max-w-6xl mx-auto reviews-inner">
 
           {/* HEADING */}
-          <div className="text-center mb-14">
+          <div className="text-center mb-6 sm:mb-14">
             <h2 className="text-4xl md:text-5xl font-bold text-[#06164F] mb-4">
               What Our < span className="text-[#D68A2E]">Participants Say</span>
             </h2>
