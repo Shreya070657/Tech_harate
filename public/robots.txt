@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://techharate.com/sitemap.xml
+Sitemap: https://techharate.in/sitemap.xml
