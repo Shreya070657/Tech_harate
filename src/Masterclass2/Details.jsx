@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import img1 from "./Image/apr1.webp";
+import img5 from "./Image/May_Image.jpg";
 import img2 from "./Image/apr2.webp";
 import img3 from "./Image/apr3.webp";
 import img4 from "./Image/techharatemay.jpeg";
@@ -25,7 +26,7 @@ const Details = () => {
       ],
       time: "9:30 AM – 12:45 PM",
       location: "Jayanagar, Bengaluru",
-      image: img1,
+      image: img5,
     },
     {
       id: 1,
