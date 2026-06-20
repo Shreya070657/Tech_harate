@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
-import heroBackground from "./Image/Hero_background.png";
-import heroBackgroundMob from "./Image/Hero_Back_Mob.jpg";
-import heroBackgroundIPad from "./Image/Background_iPad.png";
+import heroBackground from "./Image/Hero_background.webp";
+import heroBackgroundMob from "./Image/Hero_Back_Mob.webp";
+import heroBackgroundIPad from "./Image/Background_iPad.webp";
 import logo from "./Image/MicroDegree.png";
 export default function Hero2() {
   const [isOpen, setIsOpen] = useState(false);
@@ -369,32 +369,32 @@ export default function Hero2() {
             {/* CONTRIBUTE BUTTON */}
 
             <a
-            href="https://tally.so/r/Bz2BrN"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:inline-flex"
-            onMouseEnter={() => setIsContributeHovered(true)}
-            onMouseLeave={() => setIsContributeHovered(false)}
-            style={{
-              textDecoration: "none",
-              alignItems: "center",
-              gap: "6px",
-              padding: "8px 18px",
-              border: "none",
-              borderRadius: "999px",
-              background: isContributeHovered ? "#041b3f" : "#e8f0fe",
-              color: isContributeHovered ? "#ffffff" : "#041b3f",
-              fontSize: "clamp(14px, 1.2vw, 16px)",
-              fontWeight: 700,
-              fontFamily: "'Inter', sans-serif",
-              cursor: "pointer",
-              whiteSpace: "nowrap",
-              transition: "background 0.18s, color 0.18s, box-shadow 0.18s",
-              boxShadow: isContributeHovered
-                ? "0 2px 10px rgba(26, 86, 219, 0.2)"
-                : "none",
-            }}
-          >
+              href="https://tally.so/r/Bz2BrN"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex"
+              onMouseEnter={() => setIsContributeHovered(true)}
+              onMouseLeave={() => setIsContributeHovered(false)}
+              style={{
+                textDecoration: "none",
+                alignItems: "center",
+                gap: "6px",
+                padding: "8px 18px",
+                border: "none",
+                borderRadius: "999px",
+                background: isContributeHovered ? "#041b3f" : "#e8f0fe",
+                color: isContributeHovered ? "#ffffff" : "#041b3f",
+                fontSize: "clamp(14px, 1.2vw, 16px)",
+                fontWeight: 700,
+                fontFamily: "'Inter', sans-serif",
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+                transition: "background 0.18s, color 0.18s, box-shadow 0.18s",
+                boxShadow: isContributeHovered
+                  ? "0 2px 10px rgba(26, 86, 219, 0.2)"
+                  : "none",
+              }}
+            >
 
               <span className="nav-btn-label hidden md:flex" style={{ color: "inherit", fontFamily: "inherit", fontWeight: "inherit" }}>
                 Apply as a Contributor

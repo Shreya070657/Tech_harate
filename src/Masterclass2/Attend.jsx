@@ -1,5 +1,5 @@
 import React from "react";
-import attend from "./Image/attend1.jpg";
+import attend from "./Image/attend1.webp";
 
 import {
   FaPodcast,
@@ -38,23 +38,23 @@ const Attend = () => {
 
   return (
     <section id="attend" className="relative w-full py-12 sm:py-16 lg:py-24 px-5 overflow-hidden bg-[#FAF7F2]">
-      
-      {/* Top fade */}
-    <div style={{
-      position: 'absolute', top: 0, left: 0, right: 0,
-      height: '80px',
-      background: 'linear-gradient(to bottom, #ffffff, transparent)',
-      zIndex: 1,
-      pointerEvents: 'none'
-    }} />
 
-    <div style={{
-      position: 'absolute', bottom: 0, left: 0, right: 0,
-      height: '80px',
-      background: 'linear-gradient(to top, #ffffff, transparent)',
-      zIndex: 1,
-      pointerEvents: 'none'
-    }} />
+      {/* Top fade */}
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0,
+        height: '80px',
+        background: 'linear-gradient(to bottom, #ffffff, transparent)',
+        zIndex: 1,
+        pointerEvents: 'none'
+      }} />
+
+      <div style={{
+        position: 'absolute', bottom: 0, left: 0, right: 0,
+        height: '80px',
+        background: 'linear-gradient(to top, #ffffff, transparent)',
+        zIndex: 1,
+        pointerEvents: 'none'
+      }} />
 
       {/* Right Side Sticker */}
       <img
@@ -80,7 +80,7 @@ const Attend = () => {
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto">
-        
+
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#E8D2A8] bg-[#F8EEDC] text-[#06164F] font-semibold mb-6 shadow-sm" style={{ fontSize: "clamp(12px, 1.2vw, 14px)", fontFamily: "'Inter', sans-serif" }}>
           <span>Why Attend?</span>
@@ -122,15 +122,14 @@ const Attend = () => {
 
                 {/* Icon */}
                 <div
-                  className={`w-16 h-16 rounded-3xl flex items-center justify-center text-2xl mb-6 transition-all duration-300 group-hover:scale-110 ${
-                    item.id === 1
-                      ? "bg-[#EEF2FF] text-[#06164F]"
-                      : item.id === 2
+                  className={`w-16 h-16 rounded-3xl flex items-center justify-center text-2xl mb-6 transition-all duration-300 group-hover:scale-110 ${item.id === 1
+                    ? "bg-[#EEF2FF] text-[#06164F]"
+                    : item.id === 2
                       ? "bg-[#FFF4E8] text-[#D68A2E]"
                       : item.id === 3
-                      ? "bg-[#ECFDF3] text-[#059669]"
-                      : "bg-[#EFF6FF] text-[#2563EB]"
-                  }`}
+                        ? "bg-[#ECFDF3] text-[#059669]"
+                        : "bg-[#EFF6FF] text-[#2563EB]"
+                    }`}
                 >
                   {item.icon}
                 </div>

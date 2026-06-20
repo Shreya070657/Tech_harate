@@ -2,10 +2,10 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import img1 from "./Image/apr1.webp";
-import img5 from "./Image/May_Image.jpg";
+import img5 from "./Image/May_Image.webp";
 import img2 from "./Image/apr2.webp";
 import img3 from "./Image/apr3.webp";
-import img4 from "./Image/techharatemay.jpeg";
+import img4 from "./Image/techharatemay.webp";
 import "./Details.css";
 
 const Details = () => {

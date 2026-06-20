@@ -1,7 +1,7 @@
 import React from 'react';
 
-import Ebookbg1 from './Image/0calls.png';
-import Ebookbg2 from './Image/restart-guide.png';
+import Ebookbg1 from './Image/0calls.webp';
+import Ebookbg2 from './Image/restart-guide.webp';
 import Ebookbg3 from './Image/Ebook.webp';
 
 const ebooks = [

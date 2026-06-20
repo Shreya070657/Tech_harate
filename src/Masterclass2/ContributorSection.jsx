@@ -1,5 +1,5 @@
 import React from "react";
-import EbookBg from "./Image/Contribg.png";
+import EbookBg from "./Image/Contribg.webp";
 
 export default function ContributorSection() {
   return (

@@ -1,17 +1,17 @@
 import React, { useState } from "react";
-import FagImage from "./Image/faqimage.png";
+import FagImage from "./Image/faqimage.webp";
 
 // FAQ Data (unchanged)
 const faqs = [
   {
     question: "Who can attend this Session?",
     answer:
-    "This session is designed for IT professionals, students, and tech enthusiasts who want to enhance their Cloud & DevOps and Generative AI skills with practical real-world knowledge. Professionals with 1 to 20 years of experience can attend to understand how AI is transforming modern workplaces and careers. Whether you are from Development, Testing, Cloud, DevOps, or Support backgrounds, this session will help you stay relevant in the evolving tech industry. No advanced AI background is required."
+      "This session is designed for IT professionals, students, and tech enthusiasts who want to enhance their Cloud & DevOps and Generative AI skills with practical real-world knowledge. Professionals with 1 to 20 years of experience can attend to understand how AI is transforming modern workplaces and careers. Whether you are from Development, Testing, Cloud, DevOps, or Support backgrounds, this session will help you stay relevant in the evolving tech industry. No advanced AI background is required."
   },
   {
     question: "Is this Session beginner friendly?",
     answer:
-    "Yes, this session is beginner friendly and designed in a practical, easy-to-understand format. Whether you are new to tech or already working in the IT industry, the concepts will be explained using real-world examples and live demonstrations. Experienced professionals can also benefit by understanding current AI trends, modern tools, and practical industry use cases."
+      "Yes, this session is beginner friendly and designed in a practical, easy-to-understand format. Whether you are new to tech or already working in the IT industry, the concepts will be explained using real-world examples and live demonstrations. Experienced professionals can also benefit by understanding current AI trends, modern tools, and practical industry use cases."
   },
   {
     question: "Will there be hands-on learning",
@@ -92,7 +92,7 @@ export default function Faq() {
         backgroundSize: "cover",
         backgroundPosition: "bottom center",  // ← change this
         backgroundRepeat: "no-repeat",
-        }}
+      }}
     >
       <style>{styles}</style>
       <div className="faq-overlay" />
@@ -107,32 +107,32 @@ export default function Faq() {
 
         {/* FAQ Items */}
         <div className="faq-list">
-        {faqs.map((faq, index) => {
-          const isOpen = openIndex === index;
-          return (
-            <div key={index} className="faq-card" data-open={isOpen ? "true" : "false"}>
-              <button
-                onClick={() => toggleFAQ(index)}
-                className="faq-header"
-                aria-expanded={isOpen}
-                aria-controls={`faq-content-${index}`}
-              >
-                <h3 className="faq-question">{faq.question}</h3>
-                <span className="faq-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                </span>
-              </button>
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div key={index} className="faq-card" data-open={isOpen ? "true" : "false"}>
+                <button
+                  onClick={() => toggleFAQ(index)}
+                  className="faq-header"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-content-${index}`}
+                >
+                  <h3 className="faq-question">{faq.question}</h3>
+                  <span className="faq-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                      <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                </button>
 
-              <div id={`faq-content-${index}`} className={`faq-content ${isOpen ? 'mt-3 pt-4' : ''}`} role="region" aria-labelledby={`faq-header-${index}`}>
-                <p className="text-gray-600 leading-7">{faq.answer}</p>
+                <div id={`faq-content-${index}`} className={`faq-content ${isOpen ? 'mt-3 pt-4' : ''}`} role="region" aria-labelledby={`faq-header-${index}`}>
+                  <p className="text-gray-600 leading-7">{faq.answer}</p>
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

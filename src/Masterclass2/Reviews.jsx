@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import ReviewImage from "./Image/ReviewImage.png";
-import ReviewBackMob from "./Image/Review_Back_Mob.jpg";
+import ReviewImage from "./Image/ReviewImage.webp";
+import ReviewBackMob from "./Image/Review_Back_Mob.webp";
 
 const reviews = [
   {

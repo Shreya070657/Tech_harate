@@ -1,5 +1,5 @@
 import React from 'react';
-import certImg from './Image/TechharateCertification.png';
+import certImg from './Image/TechharateCertification.webp';
 
 const Certificate = () => {
   return (
