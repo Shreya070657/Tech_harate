@@ -5,7 +5,7 @@ import img1 from "./Image/apr1.webp";
 import img5 from "./Image/May_Image.webp";
 import img2 from "./Image/apr2.webp";
 import img3 from "./Image/apr3.webp";
-import img4 from "./Image/techharatemay.webp";
+import img4 from "./Image/techharatejun.webp";
 import "./Details.css";
 
 const Details = () => {
