@@ -549,14 +549,23 @@ export default function ForumSection() {
           </div>
 
           <div
-            ref={listRef}
             style={{
+              position: "relative",
               backgroundColor: "#ffffff",
               borderRadius: "12px",
               border: "1px solid #e5e2d8",
               overflow: "hidden",
             }}
           >
+            <div
+              ref={listRef}
+              className="fsec-scroll"
+              onScroll={updateBottomFade}
+              style={{
+                maxHeight: "520px",
+                overflowY: "auto",
+              }}
+            >
             {loadingTopics ? (
               <div style={{ padding: "20px", color: "#5f5e5a", fontFamily: "'Inter', sans-serif" }}>
                 Loading discussions…
@@ -642,6 +651,23 @@ export default function ForumSection() {
                 );
               })
             )}
+            </div>
+
+            {showBottomFade ? (
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: "24px",
+                  background:
+                    "linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff)",
+                  pointerEvents: "none",
+                }}
+              />
+            ) : null}
           </div>
 
           <div style={{ textAlign: "center", marginTop: "18px" }}>
