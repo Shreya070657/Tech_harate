@@ -1,6 +1,7 @@
 
 import React, { useRef, useState } from "react";
 import Slider from "react-slick";
+import LazyImage from "../LazyImage";
 
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -184,7 +185,7 @@ function Highlights() {
                 className={`photo-card ${currentSlide === index ? "active-slide" : ""
                   }`}
               >
-                <img
+                <LazyImage
                   src={photo.url}
                   alt={`Event ${photo.id}`}
                   onClick={() => handleImageClick(photo.url)}
@@ -205,7 +206,7 @@ function Highlights() {
               ✕
             </button>
 
-            <img
+            <LazyImage
               src={previewImage}
               alt="Preview"
               className="max-h-[70vh] max-w-[75vw] rounded-2xl"

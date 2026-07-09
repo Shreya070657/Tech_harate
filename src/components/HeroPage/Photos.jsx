@@ -1,6 +1,7 @@
 
 import React, { useRef, useState } from "react";
 import SlickSlider from "react-slick";
+import LazyImage from "../LazyImage";
 
 const Slider = SlickSlider.default || SlickSlider;
 
@@ -210,7 +211,7 @@ function Photos() {
                 className={`photo-card ${currentSlide === index ? "active-slide" : ""
                   }`}
               >
-                <img
+                <LazyImage
                   src={photo.url}
                   alt={`Event ${photo.id}`}
                   onClick={() => handleImageClick(photo.url)}
@@ -231,7 +232,7 @@ function Photos() {
               ✕
             </button>
 
-            <img
+            <LazyImage
               src={previewImage}
               alt="Preview"
               className="max-h-[70vh] max-w-[75vw] rounded-2xl"

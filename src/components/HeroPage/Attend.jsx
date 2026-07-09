@@ -1,4 +1,5 @@
 import React from "react";
+import LazyImage from "../LazyImage";
 import attend from "../../assets/images/attend1.webp";
 
 import {
@@ -57,7 +58,7 @@ const Attend = () => {
       }} />
 
       {/* Right Side Sticker */}
-      <img
+      <LazyImage
         src={attend}
         alt="heritage"
         className="

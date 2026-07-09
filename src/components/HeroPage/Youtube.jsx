@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import LazyImage from "../LazyImage";
 import icon from '../../assets/images/channels4_profile.jpg'
 import BlankImage from '../../assets/images/BlankImage.png'
 
@@ -69,7 +70,7 @@ function Youtube() {
 
           {/* Left: Logo & Info */}
           <div className="flex items-center gap-6 flex-1">
-            <img
+            <LazyImage
               src={icon}
               alt="Tech Harate Channel"
               className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover flex-shrink-0 shadow-md"
@@ -137,7 +138,7 @@ function Youtube() {
                     />
                   ) : (
                     <div className="absolute inset-0">
-                      <img
+                      <LazyImage
                         src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
                         alt={video.title}
                         className="w-full h-full object-cover"

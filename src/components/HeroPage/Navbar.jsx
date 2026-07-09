@@ -298,6 +298,9 @@ export default function Navbar() {
               <img
                 src={logo}
                 alt="MicroDegree"
+                loading="eager"
+                decoding="sync"
+                height="15"
                 style={{
                   height: "15px",
                   width: "auto",

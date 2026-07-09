@@ -23,6 +23,7 @@ const Masterclass2 = () => {
       <Navbar />
       <Hero />
       <Details />
+      <ForumSection />
       <Attend />
       <Certificates />
       <VideoTestimonials />
@@ -32,7 +33,6 @@ const Masterclass2 = () => {
       <Wa />
       <ContributorSection />
       <Youtube />
-      <ForumSection />
       <Ebook />
       <Faq />
       <Newsletter />

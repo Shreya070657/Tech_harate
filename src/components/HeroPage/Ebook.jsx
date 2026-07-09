@@ -1,5 +1,6 @@
 
 import React from 'react';
+import LazyImage from '../LazyImage';
 
 import Ebookbg1 from '../../assets/images/0calls.webp';
 import Ebookbg2 from '../../assets/images/restart-guide.webp';
@@ -104,7 +105,7 @@ const Ebook = () => {
 
               {/* IMAGE */}
               <div className="ebook-image-wrap">
-                <img
+                <LazyImage
                   src={ebook.image}
                   alt="ebook"
                   className="ebook-image w-full aspect-[4/5] object-cover"

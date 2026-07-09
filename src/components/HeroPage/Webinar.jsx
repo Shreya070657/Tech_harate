@@ -1,4 +1,5 @@
 import React from "react";
+import LazyImage from "../LazyImage";
 
 import Image from "../../assets/images/webi.jpeg";
 import BlankImage from "../../assets/images/BlankImage.png";
@@ -567,7 +568,7 @@ const Webinar = () => {
             <div className="webinar-right">
 
 
-              <img
+              <LazyImage
                 src={Image}
                 alt="Webinar Poster"
                 className="webinar-image"

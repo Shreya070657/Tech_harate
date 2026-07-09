@@ -499,13 +499,14 @@ export default function ForumSection() {
                 className="leading-snug"
                 style={{
                   fontFamily: "'Sora', sans-serif",
-                  fontSize: "clamp(18px, 2.5vw, 22px)",
-                  fontWeight: 500,
-                  color: "#1a2a4a",
+                  fontSize: "clamp(24px, 2.5vw, 30px)",
+                  fontWeight: 800,
+                  color: "#06164F",
                   marginBottom: "5px",
                 }}
               >
-                Community forum
+                Community{" "}
+                <span className="text-[#D68A2E]">Forum</span>
               </h2>
               <p
                 style={{
@@ -566,91 +567,91 @@ export default function ForumSection() {
                 overflowY: "auto",
               }}
             >
-            {loadingTopics ? (
-              <div style={{ padding: "20px", color: "#5f5e5a", fontFamily: "'Inter', sans-serif" }}>
-                Loading discussions…
-              </div>
-            ) : visibleTopics.length === 0 ? (
-              <div style={{ padding: "20px", color: "#5f5e5a", fontFamily: "'Inter', sans-serif" }}>
-                No discussions yet. Start the first one.
-              </div>
-            ) : (
-              visibleTopics.map((topic, index) => {
-                const isLast = index === visibleTopics.length - 1;
+              {loadingTopics ? (
+                <div style={{ padding: "20px", color: "#5f5e5a", fontFamily: "'Inter', sans-serif" }}>
+                  Loading discussions…
+                </div>
+              ) : visibleTopics.length === 0 ? (
+                <div style={{ padding: "20px", color: "#5f5e5a", fontFamily: "'Inter', sans-serif" }}>
+                  No discussions yet. Start the first one.
+                </div>
+              ) : (
+                visibleTopics.map((topic, index) => {
+                  const isLast = index === visibleTopics.length - 1;
 
-                return (
-                  <div
-                    key={topic.id}
-                    className="fsec-row"
-                    style={{ borderBottom: isLast ? "none" : "1px solid #efece3" }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => openTopicDetail(topic.id)}
-                      style={{
-                        display: "flex",
-                        alignItems: "flex-start",
-                        gap: "12px",
-                        padding: "16px 20px",
-                        width: "100%",
-                        border: "none",
-                        backgroundColor: "transparent",
-                        cursor: "pointer",
-                        textAlign: "left",
-                        transition: "background-color 0.15s",
-                      }}
-                      onMouseEnter={(event) => (event.currentTarget.style.backgroundColor = "#FAFAF8")}
-                      onMouseLeave={(event) => (event.currentTarget.style.backgroundColor = "transparent")}
+                  return (
+                    <div
+                      key={topic.id}
+                      className="fsec-row"
+                      style={{ borderBottom: isLast ? "none" : "1px solid #efece3" }}
                     >
-                      <Avatar name={topic.authorName} seed={topic.authorId || topic.id} />
-
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <p
-                          style={{
-                            fontSize: "14px",
-                            fontWeight: 500,
-                            color: "#1a2a4a",
-                            fontFamily: "'Inter', sans-serif",
-                            lineHeight: 1.5,
-                            whiteSpace: "pre-wrap",
-                            overflowWrap: "anywhere",
-                            marginBottom: "4px",
-                          }}
-                        >
-                          {topic.body}
-                        </p>
-                        <p
-                          style={{
-                            fontSize: "12px",
-                            color: "#888780",
-                            fontFamily: "'Inter', sans-serif",
-                          }}
-                        >
-                          {[topic.authorName, topic.authorDesignation, formatTimeAgo(topic.created_at)]
-                            .filter(Boolean)
-                            .join(" · ")}
-                        </p>
-                      </div>
-
-                      <span
+                      <button
+                        type="button"
+                        onClick={() => openTopicDetail(topic.id)}
                         style={{
                           display: "flex",
-                          alignItems: "center",
-                          gap: "4px",
-                          fontSize: "12px",
-                          color: "#5f5e5a",
-                          fontFamily: "'Inter', sans-serif",
-                          flexShrink: 0,
+                          alignItems: "flex-start",
+                          gap: "12px",
+                          padding: "16px 20px",
+                          width: "100%",
+                          border: "none",
+                          backgroundColor: "transparent",
+                          cursor: "pointer",
+                          textAlign: "left",
+                          transition: "background-color 0.15s",
                         }}
+                        onMouseEnter={(event) => (event.currentTarget.style.backgroundColor = "#FAFAF8")}
+                        onMouseLeave={(event) => (event.currentTarget.style.backgroundColor = "transparent")}
                       >
-                        <MessageCircle size={13} strokeWidth={1.8} />
-                        {topic.replyCount}
-                      </span>
-                    </button>
-                  </div>
-                );
-              })
-            )}
+                        <Avatar name={topic.authorName} seed={topic.authorId || topic.id} />
+
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <p
+                            style={{
+                              fontSize: "14px",
+                              fontWeight: 500,
+                              color: "#1a2a4a",
+                              fontFamily: "'Inter', sans-serif",
+                              lineHeight: 1.5,
+                              whiteSpace: "pre-wrap",
+                              overflowWrap: "anywhere",
+                              marginBottom: "4px",
+                            }}
+                          >
+                            {topic.body}
+                          </p>
+                          <p
+                            style={{
+                              fontSize: "12px",
+                              color: "#888780",
+                              fontFamily: "'Inter', sans-serif",
+                            }}
+                          >
+                            {[topic.authorName, topic.authorDesignation, formatTimeAgo(topic.created_at)]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </p>
+                        </div>
+
+                        <span
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "4px",
+                            fontSize: "12px",
+                            color: "#5f5e5a",
+                            fontFamily: "'Inter', sans-serif",
+                            flexShrink: 0,
+                          }}
+                        >
+                          <MessageCircle size={13} strokeWidth={1.8} />
+                          {topic.replyCount}
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })
+              )}
             </div>
 
             {showBottomFade ? (

@@ -1,5 +1,6 @@
 
 import { ArrowRight } from "lucide-react";
+import LazyImage from "../LazyImage";
 
 export default function AnchorSection() {
   return (
@@ -46,7 +47,7 @@ export default function AnchorSection() {
 
           {/* Right Image */}
           <div className="order-1 lg:order-2 relative">
-            <img
+            <LazyImage
               src="/images/microdegree-event.jpg"
               alt="MicroDegree Event"
               className="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto rounded-2xl sm:rounded-3xl object-cover shadow-lg"

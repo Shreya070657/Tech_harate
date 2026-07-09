@@ -1,5 +1,6 @@
 
 import React from "react";
+import LazyImage from "../LazyImage";
 import a from "../../assets/images/coffee.webp";
 import b from "../../assets/images/meal.jpg";
 import kt from "../../assets/images/kt.jpg";
@@ -46,13 +47,13 @@ export default function Malnad() {
 
               {/* TOP IMAGES */}
               <div className="grid grid-cols-2 gap-4">
-                <img
+                <LazyImage
                   src={a}
                   alt="Filter Coffee"
                   className="w-full h-[180px] sm:h-[220px] lg:h-[200px] object-cover rounded-2xl"
                 />
 
-                <img
+                <LazyImage
                   src={b}
                   alt="Traditional Food"
                   className="w-full h-[180px] sm:h-[220px] lg:h-[200px] object-cover rounded-2xl"
@@ -60,7 +61,7 @@ export default function Malnad() {
               </div>
 
               {/* BOTTOM IMAGE */}
-              <img
+              <LazyImage
                 src={kt}
                 alt="Community Dining"
                 className="w-full h-[220px] sm:h-[260px] lg:h-[220px] object-cover rounded-2xl"

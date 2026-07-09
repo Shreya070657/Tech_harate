@@ -1,5 +1,6 @@
 
 import React from 'react';
+import LazyImage from '../LazyImage';
 import certImg from '../../assets/images/TechharateCertification.webp';
 
 const Certificate = () => {
@@ -106,7 +107,7 @@ const Certificate = () => {
               boxShadow: "0 8px 32px rgba(0,0,0,0.08)",
             }}
           >
-            <img
+            <LazyImage
               src={certImg}
               alt="Tech.ಹರಟೆ Participation Certificate"
               className="w-full h-auto rounded-[12px] shadow-[0_8px_25px_rgba(0,0,0,0.08)] select-none"

@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import LazyImage from "../LazyImage";
 
 import img1 from "../../assets/images/apr1.webp";
 import img5 from "../../assets/images/May_Image.webp";
@@ -240,7 +241,7 @@ const Details = () => {
 
                 <div className="relative w-full h-full overflow-hidden">
 
-                  <img
+                  <LazyImage
                     src={img4}
                     alt="event"
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -619,7 +620,7 @@ const Details = () => {
                         {/* IMAGE */}
                         <div className="relative overflow-hidden rounded-[16px] min-h-[160px] max-h-[200px]">
 
-                          <img
+                          <LazyImage
                             src={event.image}
                             alt={event.title}
                             className="absolute inset-0 h-full w-full object-cover hover:scale-105 transition duration-500"

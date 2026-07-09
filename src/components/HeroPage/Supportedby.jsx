@@ -1,5 +1,6 @@
 
 import React from "react";
+import LazyImage from "../LazyImage";
 
 const Supportedby = () => {
   return (
@@ -21,7 +22,7 @@ const Supportedby = () => {
             </h3>
 
             <div className="bg-white rounded-2xl shadow-md p-8 flex items-center justify-center">
-              <img
+              <LazyImage
                 src="https://dummyimage.com/300x120/000/fff&text=TIE+Mangaluru"
                 alt="Co-host Logo"
                 className="max-h-20 object-contain"
@@ -36,7 +37,7 @@ const Supportedby = () => {
             </h3>
 
             <div className="bg-white rounded-2xl shadow-md p-8 flex items-center justify-center">
-              <img
+              <LazyImage
                 src="https://dummyimage.com/300x120/000/fff&text=Wrkwrk"
                 alt="Venue Partner Logo"
                 className="max-h-20 object-contain"

@@ -1,4 +1,6 @@
 
+import LazyImage from "../LazyImage";
+
 export default function OpportunitySection() {
   return (
     <section className="bg-[#F7F7F7] py-12 px-4 md:py-20 md:px-6 lg:py-24">
@@ -44,19 +46,19 @@ export default function OpportunitySection() {
 
           {/* Images */}
           <div className="grid grid-cols-3 gap-4">
-            <img
+            <LazyImage
               src="/images/bangalore-city.jpg"
               alt=""
               className="rounded-[32px] h-24 sm:h-48 md:h-72 w-full object-cover"
             />
 
-            <img
+            <LazyImage
               src="/images/team.jpg"
               alt=""
               className="rounded-[32px] h-24 sm:h-48 md:h-72 w-full object-cover"
             />
 
-            <img
+            <LazyImage
               src="/images/event.jpg"
               alt=""
               className="rounded-[32px] h-24 sm:h-48 md:h-72 w-full object-cover"

@@ -4,6 +4,7 @@ import Testimonial1 from "../../assets/images/Testimonial1.mp4";
 import Testimonial2 from "../../assets/images/Testimonial2.mp4";
 import Testimonial3 from "../../assets/images/Testimonial3.mp4";
 import Testimonial4 from "../../assets/images/Testimonial4.mp4";
+import LazyVideo from "../LazyVideo";
 
 const VIDEOS_DATA = [
   { id: "video1", src: Testimonial3 },
@@ -134,7 +135,7 @@ const VideoCard = ({ video, isMobile, isActive, activeVideoId, setActiveVideoId,
         border: !isMobile && (isHovered || isManualPlay) ? "1px solid rgb(10, 38, 82)" : "1px solid transparent",
       }}
     >
-      <video
+      <LazyVideo
         ref={videoRef}
         src={video.src}
         className="w-full h-full object-cover"
