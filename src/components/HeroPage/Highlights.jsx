@@ -1,5 +1,5 @@
 
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Slider from "react-slick";
 import LazyImage from "../LazyImage";
 

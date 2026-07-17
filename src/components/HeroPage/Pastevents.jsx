@@ -1,4 +1,4 @@
-import React from "react";
+
 import { FaCalendarAlt, FaClock } from "react-icons/fa";
 
 const PastEvents = () => {

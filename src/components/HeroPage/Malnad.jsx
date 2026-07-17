@@ -1,5 +1,5 @@
 
-import React from "react";
+
 import LazyImage from "../LazyImage";
 import a from "../../assets/images/coffee.webp";
 import b from "../../assets/images/meal.jpg";

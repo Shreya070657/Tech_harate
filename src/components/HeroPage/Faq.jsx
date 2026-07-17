@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 import FagImage from "../../assets/images/faqimage.webp";
 
 // FAQ Data (unchanged)

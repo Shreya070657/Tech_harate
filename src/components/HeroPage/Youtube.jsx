@@ -1,8 +1,8 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 import LazyImage from "../LazyImage";
 import icon from '../../assets/images/channels4_profile.jpg'
-import BlankImage from '../../assets/images/BlankImage.png'
+
 
 function Youtube() {
   const videos = [

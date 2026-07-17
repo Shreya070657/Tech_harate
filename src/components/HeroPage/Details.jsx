@@ -1,6 +1,6 @@
 
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Fragment, useEffect, useState } from "react";
+
 import LazyImage from "../LazyImage";
 
 import img1 from "../../assets/images/apr1.webp";
@@ -11,7 +11,7 @@ import img4 from "../../assets/images/techharatejun.webp";
 import "./Details.css";
 
 const Details = () => {
-  const navigate = useNavigate();
+
   const [activeTab, setActiveTab] = useState("previous");
   const [openEventId, setOpenEventId] = useState(null);
 
@@ -270,7 +270,7 @@ const Details = () => {
                       { label: "Minutes", value: timeLeft.minutes },
                       { label: "Seconds", value: timeLeft.seconds },
                     ].map((item, idx) => (
-                      <React.Fragment key={item.label}>
+                      <Fragment key={item.label}>
 
                         <div className="text-center flex-1">
 
@@ -290,7 +290,7 @@ const Details = () => {
                           </span>
                         )}
 
-                      </React.Fragment>
+                      </Fragment>
                     ))}
 
                   </div>

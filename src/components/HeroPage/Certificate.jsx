@@ -1,5 +1,5 @@
 
-import React from 'react';
+
 import LazyImage from '../LazyImage';
 import certImg from '../../assets/images/TechharateCertification.webp';
 

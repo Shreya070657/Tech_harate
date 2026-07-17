@@ -1,5 +1,5 @@
 
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import Testimonial1 from "../../assets/images/Testimonial1.mp4";
 import Testimonial2 from "../../assets/images/Testimonial2.mp4";
 import Testimonial3 from "../../assets/images/Testimonial3.mp4";
@@ -27,8 +27,6 @@ const VideoCard = ({ video, isMobile, isActive, activeVideoId, setActiveVideoId,
       if (videoRef.current) {
         videoRef.current.currentTime = 0;
       }
-      setIsMuted(true);
-      setProgress(0);
     }
   }, [isPlaying]);
 
@@ -76,6 +74,8 @@ const VideoCard = ({ video, isMobile, isActive, activeVideoId, setActiveVideoId,
       if (isPlaying) {
         setActiveVideoId(null);
         setManualPlayId(null);
+        setIsMuted(true);
+        setProgress(0);
       } else {
         setActiveVideoId(video.id);
         setManualPlayId(video.id);
@@ -99,6 +99,8 @@ const VideoCard = ({ video, isMobile, isActive, activeVideoId, setActiveVideoId,
       setActiveVideoId(null);
       setManualPlayId(null);
     }
+    setIsMuted(true);
+    setProgress(0);
   };
 
   const handleTimeUpdate = () => {
@@ -211,7 +213,7 @@ const VideoCard = ({ video, isMobile, isActive, activeVideoId, setActiveVideoId,
   )
 }
 
-function VideoTestimonials({ showCTA = false }) {
+function VideoTestimonials() {
   const [isMobile, setIsMobile] = useState(false);
   const [activeVideoId, setActiveVideoId] = useState(null);
   const [manualPlayId, setManualPlayId] = useState(null);

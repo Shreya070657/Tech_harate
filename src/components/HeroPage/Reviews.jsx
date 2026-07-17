@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import ReviewImage from "../../assets/images/ReviewImage.webp";
 import ReviewBackMob from "../../assets/images/Review_Back_Mob.webp";
 
@@ -66,12 +66,7 @@ const Reviews = () => {
   }, []);
 
   const maxIdx = Math.max(0, reviews.length - slidesToShow);
-
-  useEffect(() => {
-    setCurrentIdx((prev) =>
-      Math.min(prev, Math.max(0, reviews.length - slidesToShow))
-    );
-  }, [slidesToShow]);
+  const displayIdx = Math.min(currentIdx, maxIdx);
 
   const goNext = () => {
     setCurrentIdx((prev) => (prev >= maxIdx ? 0 : prev + 1));
@@ -239,7 +234,7 @@ const Reviews = () => {
               <div
                 className="flex transition-transform duration-500 ease-out"
                 style={{
-                  transform: `translateX(-${currentIdx * (100 / slidesToShow)
+                  transform: `translateX(-${displayIdx * (100 / slidesToShow)
                     }%)`,
                 }}
               >
@@ -326,7 +321,7 @@ const Reviews = () => {
               <button
                 key={idx}
                 onClick={() => setCurrentIdx(idx)}
-                className={`transition-all rounded-full ${idx === currentIdx
+                className={`transition-all rounded-full ${idx === displayIdx
                   ? "bg-blue-500 w-7 h-3"
                   : "bg-gray-300 w-3 h-3"
                   }`}

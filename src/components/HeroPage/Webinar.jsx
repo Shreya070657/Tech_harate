@@ -1,4 +1,4 @@
-import React from "react";
+
 import LazyImage from "../LazyImage";
 
 import Image from "../../assets/images/webi.jpeg";

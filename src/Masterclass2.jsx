@@ -1,4 +1,4 @@
-import React from 'react'
+
 import Navbar from './components/HeroPage/Navbar'
 import Hero from './components/HeroPage/Hero2'
 import Details from './components/HeroPage/Details'

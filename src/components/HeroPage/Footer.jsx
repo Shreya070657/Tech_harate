@@ -1,7 +1,7 @@
 
 import React from "react"
 import { Link } from "react-router-dom"
-import { PhoneIcon, EnvelopeIcon } from "@heroicons/react/24/solid"
+import { EnvelopeIcon } from "@heroicons/react/24/solid"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faFacebook,

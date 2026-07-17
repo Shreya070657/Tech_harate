@@ -1,5 +1,5 @@
 
-import React from 'react';
+
 import LazyImage from '../LazyImage';
 
 import Ebookbg1 from '../../assets/images/0calls.webp';

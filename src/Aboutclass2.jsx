@@ -1,7 +1,7 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import About1 from "./components/about/About1";
 import CommunityEco from "./components/about/CommunityEco";
-import OpportunitySection from "./components/about/OpportunitySection";
+
 import WhoCanJoin from "./components/about/WhoCanJoin";
 import AnchorSection from "./components/about/AnchorSection";
 import MissionSection from "./components/about/MissionSection";

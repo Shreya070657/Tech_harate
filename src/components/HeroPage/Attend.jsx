@@ -1,4 +1,4 @@
-import React from "react";
+
 import LazyImage from "../LazyImage";
 import attend from "../../assets/images/attend1.webp";
 

@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import { memo } from 'react';
 
 const LazyImage = memo(({ src, alt, width, height, className, style, aboveFold = false, ...props }) => {
   return (

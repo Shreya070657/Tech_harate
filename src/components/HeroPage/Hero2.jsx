@@ -1,5 +1,5 @@
 
-import React from "react";
+
 import heroBackground from "../../assets/images/Hero_background.webp";
 import heroBackgroundMob from "../../assets/images/Hero_Back_Mob.webp";
 import heroBackgroundIPad from "../../assets/images/Background_iPad.webp";
