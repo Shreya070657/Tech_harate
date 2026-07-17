@@ -1,5 +1,5 @@
 
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Slider from "react-slick";
 import LazyImage from "../LazyImage";
 
@@ -23,42 +23,86 @@ import Q from "../../assets/images/apr4.webp";
 import R from "../../assets/images/apr5.webp";
 import S from "../../assets/images/apr6.webp";
 
+function PrevArrow({ className, style, onClick }) {
+  return (
+    <button
+      type="button"
+      className={className}
+      style={style}
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        onClick?.(event);
+      }}
+      aria-label="Previous highlight"
+    />
+  );
+}
+
+function NextArrow({ className, style, onClick }) {
+  return (
+    <button
+      type="button"
+      className={className}
+      style={style}
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        onClick?.(event);
+      }}
+      aria-label="Next highlight"
+    />
+  );
+}
+
 function Highlights() {
+  const sectionRef = useRef(null);
   const sliderRef = useRef(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [previewImage, setPreviewImage] = useState(null);
+  const [isInView, setIsInView] = useState(false);
 
-  const settings = {
-    dots: true,
-    infinite: true,
-    autoplay: true,
-    autoplaySpeed: 0,
-    speed: 14000,
-    cssEase: "linear",
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    arrows: true,
-    centerMode: true,
-    centerPadding: "0px",
-    pauseOnHover: false,
-    beforeChange: (_, next) => setCurrentSlide(next),
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 2,
-          centerMode: false,
+  const settings = useMemo(
+    () => ({
+      dots: true,
+      infinite: true,
+      autoplay: true,
+      autoplaySpeed: 0,
+      speed: 14000,
+      cssEase: "linear",
+      slidesToShow: 3,
+      slidesToScroll: 1,
+      arrows: true,
+      centerMode: true,
+      centerPadding: "0px",
+      pauseOnHover: false,
+      swipe: true,
+      touchMove: true,
+      // Continuous autoplay keeps slick "animating" for 14s; without this,
+      // arrow/dot/swipe handlers are ignored until the animation finishes.
+      waitForAnimate: false,
+      prevArrow: <PrevArrow />,
+      nextArrow: <NextArrow />,
+      beforeChange: (_, next) => setCurrentSlide(next),
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 2,
+            centerMode: false,
+          },
         },
-      },
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1,
-          centerMode: false,
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 1,
+            centerMode: false,
+          },
         },
-      },
-    ],
-  };
+      ],
+    }),
+    []
+  );
 
   // FIXED: unique IDs (important!)
   const photoData = [
@@ -80,6 +124,36 @@ function Highlights() {
     { id: 16, url: S },
   ];
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.25 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isInView) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        sliderRef.current?.slickPrev();
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        sliderRef.current?.slickNext();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isInView]);
+
   const handleImageClick = (url) => {
     if (window.innerWidth >= 1024) {
       setPreviewImage(url);
@@ -87,7 +161,11 @@ function Highlights() {
   };
 
   return (
-    <section className="photo-section py-6 sm:py-10 lg:py-16 relative overflow-hidden" style={{ backgroundColor: "#FAF3EC" }}>
+    <section
+      ref={sectionRef}
+      className="photo-section py-6 sm:py-10 lg:py-16 relative overflow-hidden"
+      style={{ backgroundColor: "#FAF3EC" }}
+    >
       {/* Top fade */}
       <div
         style={{
@@ -155,13 +233,23 @@ function Highlights() {
 
         .slick-prev,
         .slick-next {
-          z-index: 2;
+          z-index: 5;
+          width: 40px;
+          height: 40px;
+          pointer-events: auto;
         }
 
         .slick-prev:before,
         .slick-next:before {
           color: #000;
           font-size: 28px;
+          opacity: 1;
+        }
+
+        .slick-prev:focus-visible,
+        .slick-next:focus-visible {
+          outline: 2px solid #06164F;
+          outline-offset: 2px;
         }
 
         .slick-dots li button:before {
