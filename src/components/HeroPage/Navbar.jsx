@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import logo from "../../assets/images/MicroDegree.png";
 
-export default function Navbar() {
+export default function Navbar({ hideSubbrand = false }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isContributeHovered, setIsContributeHovered] = useState(false);
@@ -276,6 +276,7 @@ export default function Navbar() {
                 ಹರಟೆ
               </span>
             </div>
+            {!hideSubbrand && (
             <div
               style={{
                 display: "flex",
@@ -309,6 +310,7 @@ export default function Navbar() {
                 }}
               />
             </div>
+            )}
           </a>
 
           {/* RIGHT NAV */}

@@ -1,7 +1,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { MessageCircle, Plus, X } from "lucide-react";
 import { getTopicWithPosts, getTopics, submitReply, submitTopic } from "../../lib/forum";
+import { loadForumIdentity, persistForumIdentity } from "../../lib/forumIdentity";
 
 const ANIM_STYLE = `
   @keyframes fsec-fade-up {
@@ -40,9 +42,8 @@ const ANIM_STYLE = `
   }
 `;
 
-const AVATAR_COLORS = ["#c49a20", "#c94f0c", "#1a2a4a"];
+const AVATAR_COLORS = ["#06164F", "#D68A2E", "#1E3A8A"];
 const INITIAL_IDENTITY = { name: "", email: "", place: "", designation: "" };
-const FORUM_IDENTITY_KEY = "forumIdentity";
 
 function getInitials(name) {
   return (name || "AN")
@@ -78,27 +79,6 @@ function formatTimeAgo(value) {
   return `${Math.floor(diffDays / 7)}w ago`;
 }
 
-function loadStoredIdentity() {
-  try {
-    const raw = localStorage.getItem(FORUM_IDENTITY_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (!parsed?.email) return null;
-    return {
-      name: parsed.name || "",
-      email: parsed.email || "",
-      place: parsed.place || "",
-      designation: parsed.designation || "",
-    };
-  } catch {
-    return null;
-  }
-}
-
-function persistIdentity(identity) {
-  localStorage.setItem(FORUM_IDENTITY_KEY, JSON.stringify(identity));
-}
-
 function Avatar({ name, seed, size = 36 }) {
   return (
     <div
@@ -126,18 +106,8 @@ function Avatar({ name, seed, size = 36 }) {
 function CategoryBadge({ category }) {
   return (
     <span
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        padding: "4px 10px",
-        borderRadius: "999px",
-        backgroundColor: "#FAF3EC",
-        border: "1px solid #e5e2d8",
-        color: "#c94f0c",
-        fontSize: "12px",
-        fontFamily: "'Inter', sans-serif",
-        fontWeight: 500,
-      }}
+      className="inline-flex items-center px-3 py-1 rounded-full border border-[#E8D2A8] bg-[#F8EEDC] text-[#06164F] text-xs font-semibold"
+      style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {category}
     </span>
@@ -147,7 +117,7 @@ function CategoryBadge({ category }) {
 const overlayStyle = {
   position: "fixed",
   inset: 0,
-  backgroundColor: "rgba(10, 16, 32, 0.6)",
+  backgroundColor: "rgba(6, 22, 79, 0.55)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -156,22 +126,59 @@ const overlayStyle = {
 };
 
 const inputStyle = {
-  border: "1px solid #e1d9ce",
-  borderRadius: "10px",
+  border: "1px solid #E7E5E4",
+  borderRadius: "12px",
   padding: "10px 12px",
   fontSize: "14px",
   fontFamily: "'Inter', sans-serif",
+  color: "#111827",
 };
 
 const linkButtonStyle = {
   border: "none",
   background: "transparent",
-  color: "#c94f0c",
+  color: "#D68A2E",
   cursor: "pointer",
   fontSize: "12px",
   fontFamily: "'Inter', sans-serif",
   padding: 0,
   textDecoration: "underline",
+};
+
+const startDiscussionButtonStyle = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "6px",
+  backgroundColor: "#c94f0c",
+  color: "#FAF3EC",
+  borderRadius: "8px",
+  padding: "9px 16px",
+  fontSize: "13px",
+  fontFamily: "'Inter', sans-serif",
+  fontWeight: 500,
+  border: "none",
+  cursor: "pointer",
+  whiteSpace: "nowrap",
+  transition: "opacity 0.2s",
+};
+
+const primaryButtonStyle = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "6px",
+  backgroundColor: "rgb(4, 27, 63)",
+  color: "#ffffff",
+  borderRadius: "12px",
+  padding: "12px 22px",
+  fontSize: "15px",
+  fontFamily: "'Inter', sans-serif",
+  fontWeight: 600,
+  border: "none",
+  cursor: "pointer",
+  whiteSpace: "nowrap",
+  transition: "background-color 0.3s, transform 0.3s",
+  boxShadow: "0 4px 14px rgba(15, 23, 42, 0.12)",
 };
 
 export default function ForumSection() {
@@ -234,11 +241,10 @@ export default function ForumSection() {
 
   useEffect(() => {
     loadTopics();
-    const saved = loadStoredIdentity();
-    if (saved) {
-      setStoredIdentity(saved);
-      setIdentityData(saved);
-    }
+    const identity = loadForumIdentity();
+    if (!identity) return;
+    setStoredIdentity(identity);
+    setIdentityData(identity);
   }, []);
 
   useEffect(() => {
@@ -300,11 +306,16 @@ export default function ForumSection() {
   };
 
   const openTopicDetail = (topicId) => {
+    const identity = loadForumIdentity();
+    if (identity) {
+      setStoredIdentity(identity);
+      setIdentityData(identity);
+    }
     setActiveTopicId(topicId);
     setReplyContent("");
     setFormError("");
-    setShowIdentityForm(!storedIdentity);
-    setIdentityData(storedIdentity ?? INITIAL_IDENTITY);
+    setShowIdentityForm(!identity);
+    setIdentityData(identity ?? INITIAL_IDENTITY);
     setIsTopicDetailOpen(true);
     loadTopicDetails(topicId);
   };
@@ -352,7 +363,7 @@ export default function ForumSection() {
         email: identity.email,
       });
 
-      persistIdentity(identity);
+      persistForumIdentity(identity);
       setStoredIdentity(identity);
       await loadTopics();
       closeNewTopicModal();
@@ -428,7 +439,7 @@ export default function ForumSection() {
         ...identity,
       });
 
-      persistIdentity(identity);
+      persistForumIdentity(identity);
       setStoredIdentity(identity);
       setShowIdentityForm(false);
       setIdentityData(identity);
@@ -446,6 +457,7 @@ export default function ForumSection() {
                   ...post,
                   id: savedReply.id,
                   created_at: savedReply.created_at,
+                  authorId: savedReply.author_id,
                 }
                 : post
             ),
@@ -479,7 +491,7 @@ export default function ForumSection() {
     }
   };
 
-  const visibleTopics = useMemo(() => topics.slice(0, 6), [topics]);
+  const visibleTopics = useMemo(() => topics.slice(0, 4), [topics]);
 
   const originalPost = activeTopicDetails?.posts?.[0] ?? null;
   const threadReplies = activeTopicDetails?.posts?.slice(1) ?? [];
@@ -489,31 +501,64 @@ export default function ForumSection() {
       <style>{ANIM_STYLE}</style>
 
       <section
+        id="forum"
+        className="relative overflow-hidden py-6 sm:py-10 lg:py-16 px-4 sm:px-6"
         style={{ backgroundColor: "#FAF3EC" }}
-        className="py-12 px-4 md:py-20 md:px-6"
       >
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between mb-6">
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            height: "160px",
+            background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 100%)",
+            pointerEvents: "none",
+            zIndex: 1,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: "160px",
+            background: "linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0) 100%)",
+            pointerEvents: "none",
+            zIndex: 1,
+          }}
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8">
             <div>
+              <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#E8D2A8] bg-[#F8EEDC] text-[#06164F] text-sm font-semibold mb-6 shadow-sm">
+                <span>Community</span>
+              </div>
+
               <h2
-                className="leading-snug"
+                className="max-w-4xl leading-[1.05] font-bold tracking-[-2px] text-[#06164F]"
                 style={{
                   fontFamily: "'Sora', sans-serif",
-                  fontSize: "clamp(24px, 2.5vw, 30px)",
-                  fontWeight: 800,
-                  color: "#06164F",
-                  marginBottom: "5px",
+                  fontSize: "clamp(28px, 4.5vw, 42px)",
                 }}
               >
                 Community{" "}
                 <span className="text-[#D68A2E]">Forum</span>
               </h2>
+
+              <div className="flex items-center gap-3 mt-6 mb-4">
+                <div className="w-16 h-[2px] bg-[#D68A2E]/40" />
+                <div className="w-3 h-3 rotate-45 border-2 border-[#D68A2E]" />
+                <div className="w-16 h-[2px] bg-[#D68A2E]/40" />
+              </div>
+
               <p
+                className="max-w-2xl leading-7 text-[#64748B]"
                 style={{
                   fontFamily: "'Inter', sans-serif",
-                  fontSize: "13px",
-                  color: "#5f5e5a",
-                  lineHeight: 1.5,
+                  fontSize: "clamp(14px, 1.5vw, 17px)",
                 }}
               >
                 Join the conversation with fellow Kannada IT professionals
@@ -523,40 +568,19 @@ export default function ForumSection() {
             <div className="flex-shrink-0">
               <button
                 type="button"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  backgroundColor: "#c94f0c",
-                  color: "#FAF3EC",
-                  borderRadius: "8px",
-                  padding: "9px 16px",
-                  fontSize: "13px",
-                  fontFamily: "'Inter', sans-serif",
-                  fontWeight: 500,
-                  border: "none",
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                  transition: "opacity 0.2s",
-                }}
+                style={startDiscussionButtonStyle}
                 onClick={openNewTopicModal}
                 onMouseEnter={(event) => (event.currentTarget.style.opacity = "0.85")}
                 onMouseLeave={(event) => (event.currentTarget.style.opacity = "1")}
               >
-                <Plus size={14} strokeWidth={2.5} />
+                <Plus size={14} strokeWidth={2.5} color="#FAF3EC" />
                 Start a discussion
               </button>
             </div>
           </div>
 
           <div
-            style={{
-              position: "relative",
-              backgroundColor: "#ffffff",
-              borderRadius: "12px",
-              border: "1px solid #e5e2d8",
-              overflow: "hidden",
-            }}
+            className="relative overflow-hidden rounded-[24px] border border-gray-200/60 shadow-[0_10px_35px_rgba(15,23,42,0.04)] bg-white"
           >
             <div
               ref={listRef}
@@ -568,11 +592,17 @@ export default function ForumSection() {
               }}
             >
               {loadingTopics ? (
-                <div style={{ padding: "20px", color: "#5f5e5a", fontFamily: "'Inter', sans-serif" }}>
+                <div
+                  className="px-5 py-6 text-[#64748B]"
+                  style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px" }}
+                >
                   Loading discussions…
                 </div>
               ) : visibleTopics.length === 0 ? (
-                <div style={{ padding: "20px", color: "#5f5e5a", fontFamily: "'Inter', sans-serif" }}>
+                <div
+                  className="px-5 py-6 text-[#64748B]"
+                  style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px" }}
+                >
                   No discussions yet. Start the first one.
                 </div>
               ) : (
@@ -583,49 +613,36 @@ export default function ForumSection() {
                     <div
                       key={topic.id}
                       className="fsec-row"
-                      style={{ borderBottom: isLast ? "none" : "1px solid #efece3" }}
+                      style={{ borderBottom: isLast ? "none" : "1px solid rgba(229, 231, 235, 0.9)" }}
                     >
                       <button
                         type="button"
                         onClick={() => openTopicDetail(topic.id)}
-                        style={{
-                          display: "flex",
-                          alignItems: "flex-start",
-                          gap: "12px",
-                          padding: "16px 20px",
-                          width: "100%",
-                          border: "none",
-                          backgroundColor: "transparent",
-                          cursor: "pointer",
-                          textAlign: "left",
-                          transition: "background-color 0.15s",
+                        className="group w-full flex items-start gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4 text-left border-none bg-transparent cursor-pointer transition-all duration-300"
+                        style={{ backgroundColor: "transparent" }}
+                        onMouseEnter={(event) => {
+                          event.currentTarget.style.backgroundColor = "#FAFAF8";
                         }}
-                        onMouseEnter={(event) => (event.currentTarget.style.backgroundColor = "#FAFAF8")}
-                        onMouseLeave={(event) => (event.currentTarget.style.backgroundColor = "transparent")}
+                        onMouseLeave={(event) => {
+                          event.currentTarget.style.backgroundColor = "transparent";
+                        }}
                       >
                         <Avatar name={topic.authorName} seed={topic.authorId || topic.id} />
 
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <p
+                            className="text-sm sm:text-base font-semibold text-[#111827] leading-snug mb-1.5"
                             style={{
-                              fontSize: "14px",
-                              fontWeight: 500,
-                              color: "#1a2a4a",
                               fontFamily: "'Inter', sans-serif",
-                              lineHeight: 1.5,
                               whiteSpace: "pre-wrap",
                               overflowWrap: "anywhere",
-                              marginBottom: "4px",
                             }}
                           >
                             {topic.body}
                           </p>
                           <p
-                            style={{
-                              fontSize: "12px",
-                              color: "#888780",
-                              fontFamily: "'Inter', sans-serif",
-                            }}
+                            className="text-xs text-[#64748B]"
+                            style={{ fontFamily: "'Inter', sans-serif" }}
                           >
                             {[topic.authorName, topic.authorDesignation, formatTimeAgo(topic.created_at)]
                               .filter(Boolean)
@@ -634,17 +651,10 @@ export default function ForumSection() {
                         </div>
 
                         <span
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "4px",
-                            fontSize: "12px",
-                            color: "#5f5e5a",
-                            fontFamily: "'Inter', sans-serif",
-                            flexShrink: 0,
-                          }}
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] flex-shrink-0 mt-0.5"
+                          style={{ fontFamily: "'Inter', sans-serif" }}
                         >
-                          <MessageCircle size={13} strokeWidth={1.8} />
+                          <MessageCircle size={14} strokeWidth={1.8} className="text-[#D68A2E]" />
                           {topic.replyCount}
                         </span>
                       </button>
@@ -662,7 +672,7 @@ export default function ForumSection() {
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  height: "24px",
+                  height: "28px",
                   background:
                     "linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff)",
                   pointerEvents: "none",
@@ -671,22 +681,18 @@ export default function ForumSection() {
             ) : null}
           </div>
 
-          <div style={{ textAlign: "center", marginTop: "18px" }}>
-            {/* <a
-              href="/forum"
+          <div className="text-center mt-6">
+            <Link
+              to="/discussions"
+              className="inline-flex items-center font-semibold text-[#D68A2E] hover:opacity-80 transition-opacity"
               style={{
-                color: "#c94f0c",
-                fontWeight: 500,
-                fontSize: "13px",
                 fontFamily: "'Inter', sans-serif",
+                fontSize: "14px",
                 textDecoration: "none",
-                transition: "opacity 0.18s",
               }}
-              onMouseEnter={(event) => (event.currentTarget.style.opacity = "0.75")}
-              onMouseLeave={(event) => (event.currentTarget.style.opacity = "1")}
             >
-              View all discussions →
-            </a> */}
+              See more discussions →
+            </Link>
           </div>
         </div>
 
@@ -705,29 +711,29 @@ export default function ForumSection() {
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "18px" }}>
                 <div>
-                  <h3 style={{ margin: 0, color: "#1a2a4a", fontSize: "20px", fontFamily: "'Sora', sans-serif" }}>
+                  <h3 style={{ margin: 0, color: "#06164F", fontSize: "20px", fontFamily: "'Sora', sans-serif" }}>
                     Start a discussion
                   </h3>
-                  <p style={{ margin: "4px 0 0", color: "#5f5e5a", fontSize: "13px", fontFamily: "'Inter', sans-serif" }}>
+                  <p style={{ margin: "4px 0 0", color: "#64748B", fontSize: "13px", fontFamily: "'Inter', sans-serif" }}>
                     Share your thoughts with the community.
                   </p>
                 </div>
-                <button type="button" onClick={closeNewTopicModal} style={{ border: "none", background: "transparent", cursor: "pointer", color: "#5f5e5a" }}>
+                <button type="button" onClick={closeNewTopicModal} style={{ border: "none", background: "transparent", cursor: "pointer", color: "#64748B" }}>
                   <X size={20} />
                 </button>
               </div>
 
               {formError ? (
-                <div style={{ marginBottom: "12px", color: "#c94f0c", fontSize: "13px", fontFamily: "'Inter', sans-serif" }}>
+                <div style={{ marginBottom: "12px", color: "#D68A2E", fontSize: "13px", fontFamily: "'Inter', sans-serif" }}>
                   {formError}
                 </div>
               ) : null}
 
               <form onSubmit={handleNewTopicSubmit} style={{ display: "grid", gap: "12px" }}>
                 {!showIdentityForm && storedIdentity ? (
-                  <div style={{ fontSize: "13px", color: "#5f5e5a", fontFamily: "'Inter', sans-serif" }}>
+                  <div style={{ fontSize: "13px", color: "#64748B", fontFamily: "'Inter', sans-serif" }}>
                     Posting as{" "}
-                    <span style={{ fontWeight: 600, color: "#1a2a4a" }}>{storedIdentity.name || storedIdentity.email}</span>{" "}
+                    <span style={{ fontWeight: 600, color: "#06164F" }}>{storedIdentity.name || storedIdentity.email}</span>{" "}
                     <button
                       type="button"
                       onClick={() => {
@@ -741,7 +747,7 @@ export default function ForumSection() {
                   </div>
                 ) : (
                   <>
-                    <label style={{ display: "grid", gap: "6px", fontSize: "13px", color: "#1a2a4a", fontFamily: "'Inter', sans-serif" }}>
+                    <label style={{ display: "grid", gap: "6px", fontSize: "13px", color: "#06164F", fontFamily: "'Inter', sans-serif" }}>
                       <span>Name</span>
                       <input
                         value={identityData.name}
@@ -751,7 +757,7 @@ export default function ForumSection() {
                       />
                     </label>
 
-                    <label style={{ display: "grid", gap: "6px", fontSize: "13px", color: "#1a2a4a", fontFamily: "'Inter', sans-serif" }}>
+                    <label style={{ display: "grid", gap: "6px", fontSize: "13px", color: "#06164F", fontFamily: "'Inter', sans-serif" }}>
                       <span>Designation</span>
                       <input
                         value={identityData.designation}
@@ -761,7 +767,7 @@ export default function ForumSection() {
                       />
                     </label>
 
-                    <label style={{ display: "grid", gap: "6px", fontSize: "13px", color: "#1a2a4a", fontFamily: "'Inter', sans-serif" }}>
+                    <label style={{ display: "grid", gap: "6px", fontSize: "13px", color: "#06164F", fontFamily: "'Inter', sans-serif" }}>
                       <span>Email</span>
                       <input
                         type="email"
@@ -775,7 +781,7 @@ export default function ForumSection() {
                   </>
                 )}
 
-                <label style={{ display: "grid", gap: "6px", fontSize: "13px", color: "#1a2a4a", fontFamily: "'Inter', sans-serif" }}>
+                <label style={{ display: "grid", gap: "6px", fontSize: "13px", color: "#06164F", fontFamily: "'Inter', sans-serif" }}>
                   <span>Comment</span>
                   <textarea
                     value={newComment}
@@ -787,10 +793,10 @@ export default function ForumSection() {
                 </label>
 
                 <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "4px" }}>
-                  <button type="button" onClick={closeNewTopicModal} style={{ border: "1px solid #e1d9ce", backgroundColor: "#fff", color: "#1a2a4a", borderRadius: "10px", padding: "10px 14px", cursor: "pointer" }}>
+                  <button type="button" onClick={closeNewTopicModal} style={{ border: "1px solid #E7E5E4", backgroundColor: "#fff", color: "#06164F", borderRadius: "12px", padding: "10px 16px", cursor: "pointer", fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: "14px" }}>
                     Cancel
                   </button>
-                  <button type="submit" disabled={isSubmitting} style={{ border: "none", backgroundColor: "#c94f0c", color: "#fff", borderRadius: "10px", padding: "10px 14px", cursor: "pointer", opacity: isSubmitting ? 0.8 : 1 }}>
+                  <button type="submit" disabled={isSubmitting} style={{ border: "none", backgroundColor: "rgb(4, 27, 63)", color: "#fff", borderRadius: "12px", padding: "10px 16px", cursor: "pointer", fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: "14px", opacity: isSubmitting ? 0.8 : 1 }}>
                     {isSubmitting ? "Submitting..." : "Submit"}
                   </button>
                 </div>
@@ -818,7 +824,7 @@ export default function ForumSection() {
               <div
                 style={{
                   padding: "20px 24px 16px",
-                  borderBottom: "1px solid #efece3",
+                  borderBottom: "1px solid #E5E7EB",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "flex-start",
@@ -828,11 +834,11 @@ export default function ForumSection() {
               >
                 <div style={{ minWidth: 0 }}>
                   {detailsLoading && !activeTopicDetails ? (
-                    <div style={{ color: "#5f5e5a", fontSize: "14px", fontFamily: "'Inter', sans-serif" }}>
+                    <div style={{ color: "#64748B", fontSize: "14px", fontFamily: "'Inter', sans-serif" }}>
                       Loading discussion…
                     </div>
                   ) : activeTopicDetails?.error ? (
-                    <div style={{ color: "#c94f0c", fontSize: "14px", fontFamily: "'Inter', sans-serif" }}>
+                    <div style={{ color: "#D68A2E", fontSize: "14px", fontFamily: "'Inter', sans-serif" }}>
                       {activeTopicDetails.error}
                     </div>
                   ) : (
@@ -841,7 +847,7 @@ export default function ForumSection() {
                         <h3
                           style={{
                             margin: 0,
-                            color: "#1a2a4a",
+                            color: "#06164F",
                             fontSize: "20px",
                             fontFamily: "'Sora', sans-serif",
                             lineHeight: 1.3,
@@ -859,7 +865,7 @@ export default function ForumSection() {
                 <button
                   type="button"
                   onClick={closeTopicDetail}
-                  style={{ border: "none", background: "transparent", cursor: "pointer", color: "#5f5e5a", flexShrink: 0 }}
+                  style={{ border: "none", background: "transparent", cursor: "pointer", color: "#64748B", flexShrink: 0 }}
                 >
                   <X size={20} />
                 </button>
@@ -867,7 +873,7 @@ export default function ForumSection() {
 
               <div style={{ flex: 1, overflowY: "auto", padding: "16px 24px" }}>
                 {detailsLoading && !activeTopicDetails ? (
-                  <div style={{ color: "#5f5e5a", fontSize: "13px", fontFamily: "'Inter', sans-serif", padding: "12px 0" }}>
+                  <div style={{ color: "#64748B", fontSize: "13px", fontFamily: "'Inter', sans-serif", padding: "12px 0" }}>
                     Loading thread…
                   </div>
                 ) : activeTopicDetails?.error ? null : (
@@ -892,7 +898,7 @@ export default function ForumSection() {
                               style={{
                                 fontSize: "13px",
                                 fontWeight: 600,
-                                color: "#1a2a4a",
+                                color: "#06164F",
                                 fontFamily: "'Inter', sans-serif",
                                 marginBottom: "2px",
                               }}
@@ -901,6 +907,9 @@ export default function ForumSection() {
                             </div>
                             <div
                               style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "6px",
                                 fontSize: "12px",
                                 color: "#888780",
                                 fontFamily: "'Inter', sans-serif",
@@ -914,17 +923,17 @@ export default function ForumSection() {
                                 .filter(Boolean)
                                 .join(" · ")}
                             </div>
-                            <div
-                              style={{
-                                fontSize: "14px",
-                                color: "#1a2a4a",
-                                fontFamily: "'Inter', sans-serif",
-                                lineHeight: 1.6,
-                                whiteSpace: "pre-wrap",
-                              }}
-                            >
-                              {originalPost.content}
-                            </div>
+                              <div
+                                style={{
+                                  fontSize: "14px",
+                                  color: "#06164F",
+                                  fontFamily: "'Inter', sans-serif",
+                                  lineHeight: 1.6,
+                                  whiteSpace: "pre-wrap",
+                                }}
+                              >
+                                {originalPost.content}
+                              </div>
                           </div>
                         </div>
                       </div>
@@ -933,7 +942,7 @@ export default function ForumSection() {
                     {threadReplies.length === 0 ? (
                       <div
                         style={{
-                          color: "#5f5e5a",
+                          color: "#64748B",
                           fontSize: "13px",
                           fontFamily: "'Inter', sans-serif",
                           textAlign: "center",
@@ -948,7 +957,7 @@ export default function ForumSection() {
                           <div
                             key={post.id}
                             style={{
-                              border: "1px solid #efece3",
+                              border: "1px solid #E5E7EB",
                               borderRadius: "12px",
                               padding: "12px 14px",
                             }}
@@ -960,7 +969,7 @@ export default function ForumSection() {
                                   style={{
                                     fontSize: "13px",
                                     fontWeight: 600,
-                                    color: "#1a2a4a",
+                                    color: "#06164F",
                                     fontFamily: "'Inter', sans-serif",
                                   }}
                                 >
@@ -968,6 +977,9 @@ export default function ForumSection() {
                                 </div>
                                 <div
                                   style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: "6px",
                                     fontSize: "12px",
                                     color: "#888780",
                                     fontFamily: "'Inter', sans-serif",
@@ -978,17 +990,17 @@ export default function ForumSection() {
                                     .filter(Boolean)
                                     .join(" · ")}
                                 </div>
-                                <div
-                                  style={{
-                                    fontSize: "14px",
-                                    color: "#1a2a4a",
-                                    fontFamily: "'Inter', sans-serif",
-                                    lineHeight: 1.6,
-                                    whiteSpace: "pre-wrap",
-                                  }}
-                                >
-                                  {post.content}
-                                </div>
+                                  <div
+                                    style={{
+                                      fontSize: "14px",
+                                      color: "#06164F",
+                                      fontFamily: "'Inter', sans-serif",
+                                      lineHeight: 1.6,
+                                      whiteSpace: "pre-wrap",
+                                    }}
+                                  >
+                                    {post.content}
+                                  </div>
                               </div>
                             </div>
                           </div>
@@ -1001,23 +1013,23 @@ export default function ForumSection() {
 
               <div
                 style={{
-                  borderTop: "1px solid #efece3",
+                  borderTop: "1px solid #E5E7EB",
                   padding: "16px 24px 20px",
                   backgroundColor: "#fff",
                   flexShrink: 0,
                 }}
               >
                 {formError ? (
-                  <div style={{ marginBottom: "10px", color: "#c94f0c", fontSize: "13px", fontFamily: "'Inter', sans-serif" }}>
+                  <div style={{ marginBottom: "10px", color: "#D68A2E", fontSize: "13px", fontFamily: "'Inter', sans-serif" }}>
                     {formError}
                   </div>
                 ) : null}
 
                 <form onSubmit={handleTopicReplySubmit} style={{ display: "grid", gap: "10px" }}>
                   {!showIdentityForm && storedIdentity ? (
-                    <div style={{ fontSize: "13px", color: "#5f5e5a", fontFamily: "'Inter', sans-serif" }}>
+                    <div style={{ fontSize: "13px", color: "#64748B", fontFamily: "'Inter', sans-serif" }}>
                       Replying as{" "}
-                      <span style={{ fontWeight: 600, color: "#1a2a4a" }}>{storedIdentity.name || storedIdentity.email}</span>{" "}
+                      <span style={{ fontWeight: 600, color: "#06164F" }}>{storedIdentity.name || storedIdentity.email}</span>{" "}
                       <button
                         type="button"
                         onClick={() => {
@@ -1073,14 +1085,9 @@ export default function ForumSection() {
                       type="submit"
                       disabled={isSubmitting || detailsLoading}
                       style={{
-                        border: "none",
-                        backgroundColor: "#1a2a4a",
-                        color: "#fff",
-                        borderRadius: "10px",
-                        padding: "10px 16px",
-                        cursor: "pointer",
-                        fontFamily: "'Inter', sans-serif",
-                        fontSize: "13px",
+                        ...primaryButtonStyle,
+                        padding: "10px 18px",
+                        fontSize: "14px",
                         opacity: isSubmitting || detailsLoading ? 0.8 : 1,
                       }}
                     >
